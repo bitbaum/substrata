@@ -42,7 +42,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@better-auth/passkey": "^1.7.17",
+    "@better-auth/passkey": "^1.7.21",
     "@bitbaum/accountkit": "^0.32.1",
     "@bitbaum/ai-kit": "^1.29.0",
     "@bitbaum/bip-kit": "^0.9.1",
@@ -54,11 +54,11 @@
     "@bitbaum/searchkit": "^0.2.3",
     "@bitbaum/threadkit": "^0.1.2",
     "@bitbaum/whenkit": "^0.3.3",
-    "better-auth": "^1.7.17",
+    "better-auth": "^1.7.21",
     "d3-geo": "^3.1.2",
     "drizzle-orm": "^0.45.4",
     "listkit": "npm:@bitbaum/listkit@^0.2.2",
-    "next": "16.4.5",
+    "next": "16.4.6",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -70,7 +70,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.5.15",
+    "@electric-sql/pglite": "^0.5.16",
     "@tailwindcss/postcss": "^4",
     "@types/d3-geo": "^3.1.1",
     "@types/geojson": "^7946.0.16",
@@ -81,10 +81,10 @@
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
     "eslint": "^10",
-    "eslint-config-next": "^16.4.5",
+    "eslint-config-next": "^16.4.6",
     "espree": "^11.2.0",
-    "playwright-core": "^1.64.1",
-    "prettier": "3.9.10",
+    "playwright-core": "^1.65.0",
+    "prettier": "3.10.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"
