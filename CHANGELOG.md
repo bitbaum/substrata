@@ -2,6 +2,11 @@
 
 What changed on substrata.orangecat.ch, newest first, in the words of someone using it. Every entry corresponds to a merged pull request and the numbers are the ones in the commits; fixes are listed with the same weight as features. This file is what the fleet map (`loki.orangecat.ch/api/fleet/map`) reads, and `/changelog` on the site renders from the map.
 
+## 2026-11-15
+
+### Added
+- A microphone in every box where you type words outside the chat: muted sites and words and the sweep settings on your desk, the review form for a lead (headline, countries, bottlenecks, participants, quote) and the holdings list on X-ray. Speak instead of typing; the words are transcribed and nothing is kept.
+
 ## 2026-10-29
 
 ### Added
@@ -240,4 +245,4 @@ What changed on substrata.orangecat.ch, newest first, in the words of someone us
 
 ## 2026-08-27
 
-- Substrata starts as its own firm: the site, the feedback widget so it stays maintainable without a developer, CI, and sitekit as the site model and renderer. (#1)
+- Substrata starts as its own firm: the site, the feedback widget so it stays maintainable without a developer, CI, and sitekit as the site model and renderer.  (#1)
