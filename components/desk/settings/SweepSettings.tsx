@@ -6,6 +6,7 @@ import { whenLabel } from '@/lib/desk';
 import type { SweepSettings as Settings } from '@/lib/sweep';
 import { STATUS_WINDOW_DAYS, type NodeStatus } from '@/lib/sweep-queue';
 import { saveSweep, sweepOne } from '@/app/account/actions';
+import { TextBox } from '@/components/forms/TextBox';
 
 const STATUS_LABEL: Record<string, string> = {
   ok: 'Looked',
@@ -79,25 +80,25 @@ export function SweepSettings({
           ({BOTTLENECKS.length} ÷ {sweep.nodesPerRun} per run × {sweep.everyHours}h), plus whenever
           a reader&rsquo;s desk finds one stale.
         </p>
-        <label className="settings-field settings-wide">
-          <span>Event words — a page must be about one of these (one per line)</span>
-          <textarea
+        <div className="settings-wide">
+          <TextBox
+            label="Event words — a page must be about one of these (one per line)"
             name="eventWords"
             rows={5}
             defaultValue={sweep.eventWords.join('\n')}
             disabled={!reviewer}
           />
-        </label>
-        <label className="settings-field settings-wide">
-          <span>Blocked sites, on top of the built-in list (one per line)</span>
-          <textarea
+        </div>
+        <div className="settings-wide">
+          <TextBox
+            label="Blocked sites, on top of the built-in list (one per line)"
             name="blockedHosts"
             rows={4}
             defaultValue={sweep.blockedHosts.join('\n')}
             disabled={!reviewer}
             placeholder="example.com"
           />
-        </label>
+        </div>
         {reviewer ? (
           <div className="settings-wide">
             <button type="submit" className="research-button">
