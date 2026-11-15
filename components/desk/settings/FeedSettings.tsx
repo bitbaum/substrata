@@ -4,6 +4,7 @@ import { WINDOWS, WINDOW_LABEL } from '@/lib/follows';
 import { ON_DEMAND_NODES } from '@/lib/sweep-store';
 import { FORMS } from '@/lib/filings';
 import { LEAD_EXPIRY_DAYS } from '@/lib/lead-expiry';
+import { TextBox } from '@/components/forms/TextBox';
 
 /** Feed defaults, freshness and profile: the rest of the reader's own settings form. */
 export function FeedSettings({ follows }: { follows: Follows }) {
@@ -114,24 +115,24 @@ export function FeedSettings({ follows }: { follows: Follows }) {
             <span>Rows per page</span>
             <input type="number" name="pageSize" min={10} max={100} defaultValue={desk.pageSize} />
           </label>
-          <label className="settings-field settings-wide">
-            <span>Muted sites — one per line</span>
-            <textarea
+          <div className="settings-wide">
+            <TextBox
+              label="Muted sites — one per line"
               name="mutedHosts"
               rows={4}
               defaultValue={desk.mutedHosts.join('\n')}
               placeholder="finance.yahoo.com"
             />
-          </label>
-          <label className="settings-field settings-wide">
-            <span>Muted words — a row whose headline contains one is hidden</span>
-            <textarea
+          </div>
+          <div className="settings-wide">
+            <TextBox
+              label="Muted words — a row whose headline contains one is hidden"
               name="mutedWords"
               rows={4}
               defaultValue={desk.mutedWords.join('\n')}
               placeholder={'stock\nforecast'}
             />
-          </label>
+          </div>
         </div>
       </section>
 

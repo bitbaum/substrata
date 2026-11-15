@@ -4,6 +4,7 @@ import type { DraftEvent } from '@/lib/event-draft';
 import type { LeadWithDraft } from '@/lib/event-draft-store';
 import { BOTTLENECK_NAMES } from '@/lib/event-rules';
 import { DateInput } from '@/components/ui/date-input';
+import { TextBox } from '@/components/forms/TextBox';
 
 function hostOf(url: string): string {
   try {
@@ -91,10 +92,14 @@ export function LeadDraft({ lead, problem }: { lead: LeadWithDraft; problem?: st
               Date it happened
               <DateInput type="date" name="date" defaultValue={event.date} required />
             </label>
-            <label>
-              Headline
-              <input name="headline" defaultValue={event.headline} maxLength={120} required />
-            </label>
+            <TextBox
+              label="Headline"
+              name="headline"
+              multiline={false}
+              defaultValue={event.headline}
+              maxLength={120}
+              required
+            />
             <div className="review-row">
               <label>
                 Kind
@@ -116,23 +121,32 @@ export function LeadDraft({ lead, problem }: { lead: LeadWithDraft; problem?: st
                   ))}
                 </select>
               </label>
-              <label>
-                Countries
-                <input name="jurisdictions" defaultValue={event.jurisdictions.join(', ')} />
-              </label>
+              <TextBox
+                label="Countries"
+                name="jurisdictions"
+                multiline={false}
+                defaultValue={event.jurisdictions.join(', ')}
+              />
             </div>
-            <label>
-              Bottlenecks, one per line
-              <textarea name="bottlenecks" rows={2} defaultValue={event.bottlenecks.join('\n')} />
-            </label>
-            <label>
-              Participants, one per line (directory names only)
-              <textarea name="participants" rows={2} defaultValue={event.participants.join('\n')} />
-            </label>
-            <label>
-              Quote, word for word from the page
-              <textarea name="quote" rows={3} defaultValue={event.quote} required />
-            </label>
+            <TextBox
+              label="Bottlenecks, one per line"
+              name="bottlenecks"
+              rows={2}
+              defaultValue={event.bottlenecks.join('\n')}
+            />
+            <TextBox
+              label="Participants, one per line (directory names only)"
+              name="participants"
+              rows={2}
+              defaultValue={event.participants.join('\n')}
+            />
+            <TextBox
+              label="Quote, word for word from the page"
+              name="quote"
+              rows={3}
+              defaultValue={event.quote}
+              required
+            />
             <label className="review-check">
               <input type="checkbox" name="primary" defaultChecked={event.primary} />
               The source is the organisation’s own page or an official record
