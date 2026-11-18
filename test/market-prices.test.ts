@@ -223,6 +223,12 @@ test('the scheduled prices run enforces a runtime budget within the 300s box wra
     facts.includes('opts.signal?.aborted'),
     'refreshMarketFacts must abort when signal is aborted',
   );
+  // Both EDGAR reads at once (companyfacts JSON + proxy DOM) can push the app
+  // past its 1 GB cap (OOM kill, timer curl exit 52); they stay sequential.
+  assert.ok(
+    !/Promise\.all\(\s*\[\s*fundamentals/.test(facts),
+    'refreshMarketFacts must read fundamentals and holders one after the other',
+  );
 
   const route = readFileSync(new URL('../app/api/cron/prices/route.ts', import.meta.url), 'utf8');
   assert.ok(route.includes('request.signal'), 'the route must forward the request abort signal');

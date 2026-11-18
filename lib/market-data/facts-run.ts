@@ -40,10 +40,14 @@ export async function refreshMarketFacts(opts: {
       ? AbortSignal.any([opts.signal, timeoutSignal])
       : timeoutSignal;
     const reqDeps = { signal: companySignal, timeoutMs: Math.min(15_000, remainingMs) };
-    const [f, h] = await Promise.all([
-      fundamentals(c, reqDeps, FRESH_MS),
-      holders(c, reqDeps, FRESH_MS),
-    ]);
+    // One read at a time, never both at once: the company-facts JSON (up to
+    // 16 MB, parsed whole) and the proxy statement (a multi-MB HTML page parsed
+    // into a DOM) held together can push the app past its 1 GB unit cap; the
+    // kernel then kills it mid-run and the timer's curl gets an empty reply (52).
+    const f = await fundamentals(c, reqDeps, FRESH_MS);
+    const h = companySignal.aborted
+      ? ({ unavailable: true, reason: 'could not be read: the run ran out of time' } as const)
+      : await holders(c, reqDeps, FRESH_MS);
     // A typed "not available" (no XBRL at the SEC) is a stored answer, not a failure.
     const failed = [f, h].filter((x) => 'unavailable' in x && /could not be read/.test(x.reason));
     if (failed.length) out.failed += 1;
