@@ -1,9 +1,11 @@
 import { database } from './db';
+import { searchNotes } from '@/lib/search-note';
 import {
   DEFAULT_SWEEP_SETTINGS,
   nodes,
   parseSweepSettings,
   sweep,
+  type SweepOptions,
   type SweepSettings,
 } from './sweep';
 
@@ -24,9 +26,10 @@ import {
 async function sweepAndStore(
   node: { name: string; term: string },
   settings: SweepSettings,
+  options: SweepOptions = {},
 ): Promise<{ found: number; blind: boolean }> {
   const db = database();
-  const candidates = await sweep(node, settings);
+  const candidates = await sweep(node, settings, options);
   const blind = candidates.some((c) => c.status === 'could_not_look');
   let found = 0;
 
@@ -125,12 +128,21 @@ export async function runScheduledSweep({
   const runId = run.rows[0].id;
 
   const outcome: SweepOutcome = { swept: [], found: 0, couldNotLook: 0 };
+  const notes = searchNotes();
 
   for (const node of queue) {
     if (Date.now() - started > budgetMs || signal?.aborted) {
       break;
     }
-    const { found, blind } = await sweepAndStore(node, settings);
+    const remainingMs = Math.max(0, budgetMs - (Date.now() - started));
+    if (remainingMs < 10_000) {
+      break;
+    }
+    const { found, blind } = await sweepAndStore(node, settings, {
+      signal,
+      timeoutMs: remainingMs,
+      onSearch: notes.add,
+    });
     if (blind) outcome.couldNotLook += 1;
     outcome.found += found;
     outcome.swept.push(node.name);
@@ -138,9 +150,10 @@ export async function runScheduledSweep({
 
   await db.query(
     `UPDATE research_sweep_runs
-        SET finished_at = now(), nodes_swept = $2, candidates_found = $3, could_not_look = $4
+        SET finished_at = now(), nodes_swept = $2, candidates_found = $3, could_not_look = $4,
+            search_note = $5
       WHERE id = $1`,
-    [runId, outcome.swept.length, outcome.found, outcome.couldNotLook],
+    [runId, outcome.swept.length, outcome.found, outcome.couldNotLook, notes.note],
   );
 
   return outcome;

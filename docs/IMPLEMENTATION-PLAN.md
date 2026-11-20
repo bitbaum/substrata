@@ -41,7 +41,9 @@ Atlas and World are one map with two views (`/atlas`, `/atlas?view=world`).
 ## Gaps a stranger can fill
 
 `Inquire` posts to `/api/contributions` (existing inbox, rate-limited, not
-published). Use it wherever a row is thin or empty. GitHub correction remains
+published). Its message box is chatkit's `Composer`, the one Ask uses, so a
+reader can dictate; "Send evidence" beside Ask (`ContributeForm`) is the same
+box with an explicit consent tick. Use it wherever a row is thin or empty. GitHub correction remains
 for sourced errors.
 
 ## Packages in this layer
@@ -50,7 +52,10 @@ for sourced errors.
   The UI is not a shared package (`SHARED.md`). Substrata's companion is a
   thread that *calls* that engine. Health exposes `ai: configured`.
 - Comments: `threadkit` (permission is participation). Storage is Postgres
-  `research_page_messages`. AI fact-check is an `ai` participant.
+  `research_page_messages`. AI fact-check is an `ai` participant. The thread
+  and its box are `@bitbaum/chatkit`'s `CommentThread`
+  (`components/portal/PageDiscussion.tsx`), so the box is chatkit's Composer
+  with the microphone (`/api/transcribe`).
 - Map: a canvas globe on `d3-geo` and `topojson-client`
   (`components/portal/Globe.tsx`, `globe-*.ts`).
 

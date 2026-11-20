@@ -2,7 +2,7 @@
   "blocks": {
     "shell": {
       "package": "@bitbaum/sitekit",
-      "exception": "Substrata's desktop needs a persistent research/map workspace sidebar, mobile tabs, reviewer controls and a command palette. The shared masthead would duplicate those controls and cannot represent this navigation model; SiteKit still renders its typed hosted-content sections below."
+      "exception": "Substrata's desktop needs a persistent research/map workspace sidebar, mobile tabs, reviewer controls and a command palette. The shared masthead would duplicate those controls and cannot represent this navigation model; SiteKit still renders its typed hosted-content sections below, and the footer is SiteKit's SiteFooter."
     },
     "identity": {
       "package": "@bitbaum/accountkit",
@@ -14,7 +14,7 @@
       ]
     },
     "publishing": {
-      "package": "bip-kit",
+      "package": "@bitbaum/bip-kit",
       "exception": "BipKit's release roadmap and changelog templates do not model Substrata's evidence-led research updates. BipKit is used for authored learning and notes articles; the custom roadmap remains a research feed, not a product release log."
     },
     "design": {
@@ -32,6 +32,18 @@
         {
           "file": "lib/byok-ask.ts",
           "symbols": ["complete"]
+        },
+        {
+          "file": "lib/chat-agent/turn.ts",
+          "symbols": ["completeStream", "createLinkCooldown", "freeChain", "usableChain"]
+        },
+        {
+          "file": "lib/chat-web.ts",
+          "symbols": ["readPage", "webSearch"]
+        },
+        {
+          "file": "lib/quality/page-text.ts",
+          "symbols": ["defaultLookup", "validateFetchTarget"]
         }
       ]
     },
@@ -40,7 +52,23 @@
       "bindings": [
         {
           "file": "components/portal/ResearchChat.tsx",
-          "symbols": ["ChatScreen", "ChatThread", "Composer"]
+          "symbols": ["ChatApp", "localConversationStore"]
+        },
+        {
+          "file": "app/_home/AskBox.tsx",
+          "symbols": ["Composer"]
+        },
+        {
+          "file": "components/portal/Inquire.tsx",
+          "symbols": ["Composer"]
+        },
+        {
+          "file": "components/portal/chat/ContributeForm.tsx",
+          "symbols": ["Composer"]
+        },
+        {
+          "file": "components/portal/PageDiscussion.tsx",
+          "symbols": ["CommentThread"]
         }
       ]
     },
@@ -50,11 +78,15 @@
         {
           "file": "app/[...path]/page.tsx",
           "symbols": ["SiteSections"]
+        },
+        {
+          "file": "components/portal/Shell.tsx",
+          "symbols": ["SiteFooter"]
         }
       ]
     },
     "articles": {
-      "package": "bip-kit",
+      "package": "@bitbaum/bip-kit",
       "bindings": [
         {
           "file": "app/notes/[slug]/page.tsx",
@@ -76,6 +108,18 @@
         {
           "file": "components/portal/chat/chartRenderers.tsx",
           "symbols": ["BarChart", "LineChart", "ShareBars", "StatTiles", "Timeline"]
+        },
+        {
+          "file": "components/portal/Status.tsx",
+          "symbols": ["Meter"]
+        },
+        {
+          "file": "components/quality/Trend.tsx",
+          "symbols": ["LineChart"]
+        },
+        {
+          "file": "lib/profile/modules/quantities.tsx",
+          "symbols": ["Meter"]
         }
       ]
     },
@@ -86,6 +130,42 @@
           "file": "components/ui/date-input.tsx",
           "symbols": ["DateInput"],
           "usageFiles": ["components/review/LeadDraft.tsx"]
+        },
+        {
+          "file": "lib/entry/vocab.ts",
+          "symbols": ["isISODate"]
+        },
+        {
+          "file": "lib/registry/schema.ts",
+          "symbols": ["isISODate"]
+        },
+        {
+          "file": "lib/graph/validate.ts",
+          "symbols": ["isISODate"]
+        },
+        {
+          "file": "lib/event-rules.ts",
+          "symbols": ["isISODate"]
+        },
+        {
+          "file": "lib/event-draft.ts",
+          "symbols": ["isISODate"]
+        },
+        {
+          "file": "lib/quality/checks-corpus.ts",
+          "symbols": ["isISODate"]
+        },
+        {
+          "file": "lib/quality/checks-misc.ts",
+          "symbols": ["isISODate"]
+        },
+        {
+          "file": "lib/market-data/prices/compute.ts",
+          "symbols": ["addDays", "daysBetween"]
+        },
+        {
+          "file": "lib/starters.ts",
+          "symbols": ["daysBetween", "isISODate"]
         }
       ]
     },
@@ -95,6 +175,22 @@
         {
           "file": "components/portal/Board.tsx",
           "symbols": ["writeQuery"]
+        },
+        {
+          "file": "lib/universe/directory.ts",
+          "symbols": ["parseQuery", "applyQuery", "ListSpec"]
+        },
+        {
+          "file": "app/data/series/page.tsx",
+          "symbols": ["parseQuery", "applyQuery", "matches", "ListSpec"]
+        },
+        {
+          "file": "lib/list-more.ts",
+          "symbols": ["writeQuery"]
+        },
+        {
+          "file": "lib/careers-query.ts",
+          "symbols": ["likeContains"]
         }
       ]
     },
@@ -108,11 +204,15 @@
         {
           "file": "lib/search/build.ts",
           "symbols": ["createVocabulary"]
+        },
+        {
+          "file": "components/shell/CommandPalette.tsx",
+          "symbols": ["useSearchAsYouType"]
         }
       ]
     },
     "threads": {
-      "package": "threadkit",
+      "package": "@bitbaum/threadkit",
       "bindings": [
         {
           "file": "lib/page-thread.ts",

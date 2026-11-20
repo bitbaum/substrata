@@ -93,6 +93,25 @@ test('the long tail is one keystroke away: the palette holds every nav path', ()
   for (const path of navPaths()) assert.ok(offered.has(path), `${path} is not in the palette`);
   const anonymous = paletteEntries({ signedIn: false, reviewer: false }).map((e) => e.href);
   assert.ok(!anonymous.includes(ACCOUNT_NAV.inbox.href), 'the inbox is offered to non-reviewers');
+  // Signed out, the desk says what it is and offers sign-in: it must be findable.
+  assert.ok(
+    anonymous.includes(ACCOUNT_NAV.desk.href),
+    'the desk is hidden from signed-out readers',
+  );
+});
+
+test('/portal and /desk lead to the desk, and the top bar links it for everyone', async () => {
+  // @ts-expect-error -- next.config.mjs is plain JavaScript with no declaration file.
+  const config = (await import('../next.config.mjs')).default;
+  const redirects = await config.redirects();
+  for (const source of ['/portal', '/portal/:path*', '/desk']) {
+    const entry = redirects.find((r: { source: string }) => r.source === source);
+    assert.equal(entry?.destination, ACCOUNT_NAV.desk.href, `${source} does not reach the desk`);
+    assert.equal(entry?.permanent, true, `${source} is not a permanent (308) redirect`);
+  }
+  const topBar = readFileSync(join(ROOT, 'components/shell/TopBar.tsx'), 'utf8');
+  assert.ok(topBar.includes('ACCOUNT_NAV.desk.href'), 'the top bar has no desk link');
+  assert.ok(!/signedIn\s*&&/.test(topBar), 'the desk link is behind a session again');
 });
 
 test('the palette ranks label matches first and needs every word', () => {
@@ -206,4 +225,21 @@ test('rule 2: every toggle that controls a panel says whether it is open', () =>
 test('rule 6: no internal href is typed into the shell; it comes from config/site-nav', () => {
   for (const file of SHELL_FILES)
     assert.doesNotMatch(source(file), /href="\//, `${file} has a literal internal href`);
+});
+
+test('the mobile tab bar is suppressed on auth pages so it never covers sign-in controls', () => {
+  const appFrame = source('components/shell/AppFrame.tsx');
+  assert.match(appFrame, /isAuth/, 'AppFrame must detect auth pages');
+  assert.match(
+    appFrame,
+    /!isAuth\s*&&\s*\(?\s*<MobileTabBar/,
+    'AppFrame must hide MobileTabBar on auth pages',
+  );
+  assert.match(appFrame, /is-auth/, 'AppFrame must apply is-auth class to shell on auth pages');
+  const css = readFileSync(join(ROOT, 'app/styles/shell-overlays.css'), 'utf8');
+  assert.match(
+    css,
+    /\.shell\.is-auth\s+\.shell-tabbar\s*\{\s*display:\s*none;?\s*\}/,
+    'shell-overlays.css must hide .shell-tabbar on .shell.is-auth',
+  );
 });

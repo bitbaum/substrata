@@ -13,6 +13,7 @@ import { Empty } from '@/components/portal/Empty';
 import { XRAY_PLACEHOLDER } from '@/lib/xray/examples';
 import type { PortfolioXray } from '@/lib/xray/portfolio';
 import { XrayReport, type Filing } from './XrayReport';
+import { TextBox } from '@/components/forms/TextBox';
 
 export type XrayResponse = PortfolioXray & { filings: Filing[] | null; filingDays: number };
 
@@ -22,7 +23,7 @@ export function XrayClient({ sample, signedIn }: { sample: string; signedIn: boo
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<XrayResponse | null>(null);
   const answer = useRef<HTMLDivElement>(null);
-  const box = useRef<HTMLTextAreaElement>(null);
+  const box = useRef<HTMLTextAreaElement | HTMLInputElement>(null);
 
   // A list pasted before the page finished loading is in the box but not in
   // state, which left the button grey with holdings on screen. Adopt it.
@@ -78,22 +79,18 @@ export function XrayClient({ sample, signedIn }: { sample: string; signedIn: boo
           void run(text);
         }}
       >
-        <label className="xray-label" htmlFor="xray-input">
-          Holdings, one per line — ticker, optional exchange, optional weight
-        </label>
-        <textarea
+        <TextBox
           id="xray-input"
-          ref={box}
-          className="xray-input"
+          label="Holdings, one per line — ticker, optional exchange, optional weight"
+          inputRef={box}
           value={text}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && text.trim()) void run(text);
+          onValueChange={setText}
+          onSubmit={() => {
+            if (text.trim()) void run(text);
           }}
           placeholder={XRAY_PLACEHOLDER}
           rows={6}
-          spellCheck={false}
-          autoComplete="off"
+          inputProps={{ spellCheck: false, autoComplete: 'off' }}
         />
         <div className="xray-actions">
           <button type="submit" className="research-button" disabled={busy || !text.trim()}>

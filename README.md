@@ -55,13 +55,17 @@ palette.
   browser). **768–1023px**: the rail, icon over label; each section opens a
   flyout. **<768px**: four tabs and "More" at the bottom, above the
   safe-area inset; the Ask button sits above the tab bar.
-- **Top bar**: search (opens the palette), `Join`, and the account menu.
+- **Top bar**: search (opens the palette), `Desk`, `Join`, and the account menu.
+  `/portal` and `/desk` redirect to the desk at `/account`.
   Personal pages — Desk, Settings, the reviewer Inbox — and sign-in/out live
   in the account menu, never in the research list.
 - **⌘K / Ctrl+K / "/"** opens the command palette: every page (including the
   reader views, data and project pages that have no sidebar row) plus live
-  results from the search index; Enter on the last row opens `/search`.
-- **Footer**: About, Notes, Changelog, Roadmap, Join, Source, Correction.
+  results from the search index, typed through `@bitbaum/searchkit/react`'s
+  `useSearchAsYouType` (the last answer stays while a newer one loads, and a
+  failed search says so); Enter on the last row opens `/search`.
+- **Footer**: sitekit's `SiteFooter` (application appearance): About, Notes,
+  Changelog, Roadmap, Join, Source, Correction, and the freshness badge.
 
 `test/nav.test.ts` holds the sections, tabs and this table together and checks
 nav contract rules 1, 2 and 6 in the shell's source.
@@ -79,7 +83,9 @@ scheduled feed (run tables `research_*_runs`) and committed dataset (its own
 `checkedOn`/`generatedAt` date) against the cadence or maximum age declared in
 `config/substrata-freshness.ts`. `test/freshness.test.ts` fails the build when a
 committed dataset is past its maximum age, so stale data cannot be deployed as
-current; the endpoint returns 503 when anything is stale or failing. The review
+current; the endpoint reports `ok: false` when anything is stale or failing. A
+failing feed carries its reason as `note` (each feed's `failedMeans`, or that
+the last failed run did not finish). The review
 queue is judged on OPEN leads only: a sweep lead nobody reviews within 30 days
 (`LEAD_EXPIRY_DAYS`, `lib/lead-expiry.ts`) expires at read time — kept in the
 table, listed at `/data/freshness/expired`, out of the queue — so a stale queue
@@ -95,7 +101,11 @@ Network checks (links with 3 tries, quotes still on the page, SEC ticker file,
 OpenFIGI mapping, USGS values on the chapter PDF) run every six hours on a
 rotation (`/api/cron/quality`, timer `appcron-substrata-quality`) into
 `research_quality_checks`; each run's scorecard goes to `research_quality_runs`
-for the trend (`scripts/db/014-quality.sql`). On demand: `pnpm run quality`
+for the trend (`scripts/db/014-quality.sql`). Every check that opens a link
+from the corpus fetches through `guardedFetch` (`lib/quality/page-text.ts`): ai-kit's `validateFetchTarget` on
+each redirect hop, so a source link that redirects into a private network is
+refused (`test/quality-network.test.ts`); the SEC ticker file and OpenFIGI
+calls go to their own fixed hosts. On demand: `pnpm run quality`
 (pure), `-- --network` (one slice), `-- --all` (everything), `-- --json out.json`.
 No AI anywhere in it.
 
@@ -188,6 +198,9 @@ and `pnpm run research:accept-events` carries it into
 `config/substrata-events-accepted.json` for a commit. The front page also shows
 up to four recent unchecked finds that report a change, labelled as not yet
 checked.
+
+How every scheduled run works, what it needs, where it leaves a trace and how
+to tell why it stopped: `docs/operations/auto-updates.md`.
 
 There is no hand-run CLI and no committed worklist any more (removed
 2026-09-25): SearXNG is only reachable from the box, and a second queue in git
