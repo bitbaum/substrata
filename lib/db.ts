@@ -18,6 +18,13 @@ export function accountsDatabase() {
     query_timeout: 6000,
   }));
 }
+/**
+ * A query that has not answered in a minute is cancelled by the server and
+ * given up on here, so a stalled database ends a cron run with a logged 503
+ * instead of holding the request until the timer's curl gives up at 300s with
+ * nothing said (appcron-substrata-science, 2026-11-20 23:02 UTC).
+ */
+export const QUERY_TIMEOUT_MS = 60_000;
 export function database() {
   if (!process.env.DATABASE_URL) throw new Error('Substrata database not configured');
   return (globalDb.substrataPool ??= new Pool({
@@ -25,5 +32,7 @@ export function database() {
     max: 5,
     connectionTimeoutMillis: 5000,
     idleTimeoutMillis: 30000,
+    statement_timeout: QUERY_TIMEOUT_MS - 5000,
+    query_timeout: QUERY_TIMEOUT_MS,
   }));
 }
