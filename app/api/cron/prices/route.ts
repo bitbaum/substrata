@@ -21,9 +21,18 @@ export const PRICES_PORTION_MS = 140_000;
  * holders snapshots oldest first (research_market_fact_runs). Requires
  * scripts/db/016-market-data.sql.
  */
+/** Why a step threw, for the app journal and the 503 body (the caller holds the secret). */
+function why(error: unknown): string {
+  if (!(error instanceof Error)) return 'unknown error';
+  return `${error.name}: ${error.message}`.slice(0, 300);
+}
+
 export async function POST(request: Request) {
   const secret = process.env.CRON_SECRET;
-  if (!secret) return Response.json({ error: 'Price fetch is not configured.' }, { status: 503 });
+  if (!secret) {
+    console.error('market data run refused: CRON_SECRET is not set in the app environment');
+    return Response.json({ error: 'Price fetch is not configured.' }, { status: 503 });
+  }
   if (request.headers.get('authorization') !== `Bearer ${secret}`) {
     return Response.json({ error: 'Not authorised.' }, { status: 401 });
   }
@@ -32,18 +41,30 @@ export async function POST(request: Request) {
   const signal = request.signal ? AbortSignal.any([request.signal, runTimeout]) : runTimeout;
   const pricesTimeout = AbortSignal.timeout(PRICES_PORTION_MS);
   const pricesSignal = AbortSignal.any([signal, pricesTimeout]);
+  // Each half reports its own failure: the timer's curl only sees the status,
+  // so the journal line has to say which half threw and why (2026-11-20: a 503
+  // whose log said only "Error").
+  let prices: Awaited<ReturnType<typeof fetchAllPrices>>;
   try {
-    const prices = await fetchAllPrices(
+    prices = await fetchAllPrices(
       {},
       { deadline: started + PRICES_PORTION_MS, signal: pricesSignal },
     );
-    const facts = await refreshMarketFacts({
-      deadline: started + PRICES_RUN_BUDGET_MS,
-      signal,
-    });
+  } catch (error) {
+    console.error(`market data run failed at prices: ${why(error)}`);
+    return Response.json(
+      { error: 'Market data run failed.', stage: 'prices', reason: why(error) },
+      { status: 503 },
+    );
+  }
+  try {
+    const facts = await refreshMarketFacts({ deadline: started + PRICES_RUN_BUDGET_MS, signal });
     return Response.json({ ok: true, prices, facts });
   } catch (error) {
-    console.error('market data run failed', error instanceof Error ? error.name : 'unknown');
-    return Response.json({ error: 'Market data run failed.' }, { status: 503 });
+    console.error(`market data run failed at facts: ${why(error)}`);
+    return Response.json(
+      { error: 'Market data run failed.', stage: 'facts', reason: why(error), prices },
+      { status: 503 },
+    );
   }
 }

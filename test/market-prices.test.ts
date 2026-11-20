@@ -259,3 +259,31 @@ test('the scheduled prices run enforces a runtime budget within the 300s box wra
     'fetchPrices must check abort signal across adapters and alts',
   );
 });
+
+test('a failed prices run says which half threw and why', async () => {
+  const { POST } = await import('../app/api/cron/prices/route');
+  const saved = { secret: process.env.CRON_SECRET, db: process.env.DATABASE_URL };
+  const errors: string[] = [];
+  const log = console.error;
+  console.error = (...a: unknown[]) => void errors.push(a.join(' '));
+  process.env.CRON_SECRET = 'test-secret';
+  delete process.env.DATABASE_URL;
+  try {
+    const res = await POST(
+      new Request('http://127.0.0.1/api/cron/prices', {
+        method: 'POST',
+        headers: { authorization: 'Bearer test-secret' },
+      }),
+    );
+    assert.equal(res.status, 503);
+    const body = (await res.json()) as { stage: string; reason: string };
+    assert.equal(body.stage, 'prices');
+    assert.match(body.reason, /database not configured/);
+    assert.ok(errors.some((e) => /failed at prices: .*database not configured/.test(e)));
+  } finally {
+    console.error = log;
+    if (saved.secret === undefined) delete process.env.CRON_SECRET;
+    else process.env.CRON_SECRET = saved.secret;
+    if (saved.db !== undefined) process.env.DATABASE_URL = saved.db;
+  }
+});
