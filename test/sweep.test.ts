@@ -188,3 +188,30 @@ test('sweep reads candidate pages concurrently rather than serially', () => {
     'candidate pages must be fetched concurrently with Promise.all',
   );
 });
+
+test('a failed sweep says why in the journal and the 503 body', async () => {
+  const { POST } = await import('../app/api/cron/sweep/route');
+  const saved = { secret: process.env.CRON_SECRET, db: process.env.DATABASE_URL };
+  const errors: string[] = [];
+  const log = console.error;
+  console.error = (...a: unknown[]) => void errors.push(a.join(' '));
+  process.env.CRON_SECRET = 'test-secret';
+  delete process.env.DATABASE_URL;
+  try {
+    const res = await POST(
+      new Request('http://127.0.0.1/api/cron/sweep', {
+        method: 'POST',
+        headers: { authorization: 'Bearer test-secret' },
+      }),
+    );
+    assert.equal(res.status, 503);
+    const body = (await res.json()) as { reason: string };
+    assert.match(body.reason, /database not configured/);
+    assert.ok(errors.some((e) => /sweep failed: .*database not configured/.test(e)));
+  } finally {
+    console.error = log;
+    if (saved.secret === undefined) delete process.env.CRON_SECRET;
+    else process.env.CRON_SECRET = saved.secret;
+    if (saved.db !== undefined) process.env.DATABASE_URL = saved.db;
+  }
+});
