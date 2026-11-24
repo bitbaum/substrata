@@ -24,6 +24,8 @@ import {
 import { ownerName, parseForm4 } from '../lib/market-data/holders/insiders';
 import { buildHolders } from '../lib/market-data/holders/build';
 import { holders } from '../lib/market-data/holders/read';
+import { htmlToText } from '../lib/sources/html-text';
+import { squash } from '../lib/event-rules';
 import { resetSnapshots } from '../lib/market-data/snapshots';
 import { ownershipView } from '../lib/ownership';
 import { resetPacing } from '../lib/sources/http';
@@ -198,4 +200,24 @@ test('the company page’s ownership view carries the same typed remainder', () 
   assert.equal(v.remainder?.label, 'Other holders (each below 5%; not itemised in filings)');
   assert.equal(v.remainder?.short, 'Others, each below 5%');
   assert.equal(v.remainder?.percent, Number(v.rest!.toFixed(2)));
+});
+
+test('a proxy page as text without a DOM: tags out, cells apart, entities decoded, the table still reads', () => {
+  const html = `<html><head><title>DEF 14A</title><style>td{x:1}</style><script>var a="<td>9%</td>";</script></head>
+<body><!-- note --><p>SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS</p>
+<p>The table shows ownership as of March&nbsp;23, 2026.</p>
+<table><tr><td>Name</td><td>Shares</td><td>Percent</td></tr>
+<tr><td>The Vanguard Group&#8217;s funds<sup>(1)</sup></td><td>2,190,123,456</td><td>8.9%</td></tr>
+<tr><td>BlackRock, Inc.<sup>(2)</sup></td><td>1,880,000,000</td><td>7.6&#x25;</td></tr>
+<tr><td>All directors &amp; executive officers as a group (15 persons)</td><td>890,000,000</td><td>3.6%</td></tr>
+</table><p>* Less than 1%.</p></body></html>`;
+  const text = htmlToText(html);
+  assert.doesNotMatch(text, /<|td\{|var a|note|DEF 14A/);
+  assert.match(text, /Group’s funds \(1\) 2,190,123,456 8\.9%/);
+  assert.match(text, /directors & executive officers/);
+  const t = parseProxyTable(squash(text));
+  assert.deepEqual(
+    t?.rows.map((r) => r.percent),
+    [8.9, 7.6, 3.6],
+  );
 });
