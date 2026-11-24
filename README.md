@@ -235,8 +235,8 @@ pnpm run verify     # format check + type-check + lint + tests
 
 ## Deployment
 
-A green, non-draft pull request merges itself (`.github/workflows/auto-merge.yml`,
-which calls the fleet's sweep in `bitbaum/fleet`). The push to `main` deploys:
+A non-draft pull request is merged by the fleet forge merge check
+(`forge/verify`), which verifies it on its merge result. The push to `main` deploys:
 CD is the shared self-host pipeline
 (`bitbaum/loki/.github/workflows/selfhost-deploy.yml`), which waits
 for this commit's CI, builds, rsyncs to bitbaum and health-checks before
