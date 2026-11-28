@@ -7,8 +7,9 @@
  */
 import { ownershipOf } from '@/config/substrata-ownership';
 import { squash } from '@/lib/event-rules';
-import { readDocument, type DocumentDeps } from '@/lib/sources/document';
+import type { DocumentDeps } from '@/lib/sources/document';
 import { listFilings, type Filing } from '@/lib/sources/edgar';
+import { htmlToText } from '@/lib/sources/html-text';
 import { bodyText, sourceFetch } from '@/lib/sources/http';
 import type { MarketCompany } from '../identity';
 import { cachedSnapshot } from '../snapshots';
@@ -50,8 +51,11 @@ export async function gatherHolders(
   const proxyFiling = filings.find((f) => f.form === 'DEF 14A');
   let proxy: HoldersInput['proxy'] = null;
   if (proxyFiling && !deps.signal?.aborted) {
-    const doc = await readDocument(proxyFiling.url, deps);
-    const table = doc.ok ? parseProxyTable(squash(doc.text)) : null;
+    // Tags stripped, not a DOM: a multi-MB proxy parsed by linkedom + Readability
+    // left so much garbage that the daily run pushed the app past its unit's
+    // MemoryHigh and the whole site stalled (lib/sources/html-text.ts).
+    const html = await text(proxyFiling.url, deps);
+    const table = html ? parseProxyTable(squash(htmlToText(html))) : null;
     if (table?.rows.length) proxy = { table, url: proxyFiling.url, filed: proxyFiling.filed };
   }
   const schedules: HoldersInput['schedules'] = [];
