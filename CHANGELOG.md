@@ -2,6 +2,14 @@
 
 What changed on substrata.orangecat.ch, newest first, in the words of someone using it. Every entry corresponds to a merged pull request and the numbers are the ones in the commits; fixes are listed with the same weight as features. This file is what the fleet map (`loki.orangecat.ch/api/fleet/map`) reads, and `/changelog` on the site renders from the map.
 
+## 2026-11-28
+
+### Added
+- The data quality page checks every number series for values that are almost surely a publisher's mistake, such as a 0 among prices near 200, or a single figure whose sign flipped. The checks are the same ones Solon uses (`@bitbaum/datakit`), and today all 78 series with three or more points pass.
+
+### Fixed
+- Every quote behind the key-number series was re-read on its page today: 573 of 574 were found, and the one BLS employment page that did not answer is listed as unconfirmed. The claims that rest on those series, and the EU and OFAC sanctions regimes (49 and 23), are current again; both had passed their 30- and 60-day limits.
+
 ## 2026-11-15
 
 ### Added

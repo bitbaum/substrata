@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-09-26",
+ "retrieved": "2026-11-28",
  "eu": {
   "source": "EU Sanctions Map",
   "api": "https://www.sanctionsmap.eu/api/v1/regime",
@@ -93,8 +93,8 @@
     "legalActs": [
      {
       "title": "Council Regulation concerning restrictive measures in view of the situation in Belarus and the involvement of Belarus in the Russian aggression against Ukraine",
-      "number": "24.04.2026 consolidated basic legal act - (EC) No 765/2006",
-      "url": "http://data.europa.eu/eli/reg/2006/765/2026-04-24"
+      "number": "24.07.2026 consolidated basic legal act - (EC) No 765/2006",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02006R0765-20260724"
      },
      {
       "title": "Council Decision concerning restrictive measures in view of the situation in Belarus and the involvement of Belarus in the Russian aggression against Ukraine",
@@ -103,8 +103,8 @@
      },
      {
       "title": "Council Decision concerning restrictive measures in view of the situation in Belarus and the involvement of Belarus in the Russian aggression against Ukraine",
-      "number": "24.04.2026 consolidated basic legal act - 2012/642/CFSP",
-      "url": "http://data.europa.eu/eli/dec/2012/642/2026-04-24"
+      "number": "24.07.2026 consolidated basic legal act - 2012/642/CFSP",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02012D0642-20260724"
      },
      {
       "title": "Council Regulation concerning restrictive measures in view of the situation in Belarus and the involvement of Belarus in the Russian aggression against Ukraine",
@@ -515,12 +515,22 @@
      {
       "title": "Council Decision concerning restrictive measures against the Democratic People's Republic of Korea and repealing Decision 2013/183/CFSP",
       "number": "17.12.2025 consolidated basic legal act - (CFSP) 2016/849",
-      "url": "http://data.europa.eu/eli/dec/2016/849/2025-12-17"
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016D0849-20251217"
      },
      {
       "title": "Council Regulation concerning restrictive measures against the Democratic People's Republic of Korea and repealing Regulation (EC) No 329/2007",
       "number": "17.12.2025 consolidated basic legal act - (EU) 2017/1509",
-      "url": "http://data.europa.eu/eli/reg/2017/1509/2025-12-17"
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02017R1509-20251217"
+     },
+     {
+      "title": "Council Decision concerning restrictive measures against the Democratic People’s Republic of Korea",
+      "number": "12.10.2026 amendments not yet included in the consolidated legal act - (CFSP) 2026/2283",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602283"
+     },
+     {
+      "title": "Council Implementing Regulation concerning restrictive measures against the Democratic People’s Republic of Korea",
+      "number": "12.10.2026 amendments not yet included in the consolidated legal act - (CFSP) 2026/2278",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602278"
      }
     ],
     "measures": [
@@ -1052,13 +1062,13 @@
     "legalActs": [
      {
       "title": "Council Decision concerning restrictive measures directed against certain persons and entities in view of the situation in Iran",
-      "number": "01.04.2026 consolidated basic legal act - 2011/235/CFSP",
-      "url": "http://data.europa.eu/eli/dec/2011/235/2026-04-01"
+      "number": "24.07.2026 consolidated basic legal act - 2011/235/CFSP",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011D0235-20260724"
      },
      {
       "title": "Council Regulation concerning restrictive measures directed against certain persons, entities and bodies in view of the situation in Iran",
-      "number": "01.04.2026 consolidated basic legal act - (EU) No 359/2011",
-      "url": "http://data.europa.eu/eli/reg/2011/359/2026-04-01"
+      "number": "24.07.2026 consolidated basic legal act - (EU) No 359/2011",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R0359-20260724"
      },
      {
       "title": "Council Implementing Decision concerning restrictive measures directed against certain persons, entities and bodies in view of the situation in Iran",
@@ -1100,18 +1110,13 @@
     "legalActs": [
      {
       "title": "Council Decision concerning restrictive measures against Iran and repealing Common Position 2007/140/CFSP",
-      "number": "01.04.2026 consolidated basic legal act - 2010/413/CFSP",
-      "url": "http://data.europa.eu/eli/dec/2010/413/2026-04-01"
+      "number": "01.08.2026 consolidated basic legal act - 2010/413/CFSP",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02010D0413-20260801"
      },
      {
       "title": "Council Regulation concerning restrictive measures against Iran and repealing Regulation No 961/2010",
-      "number": "01.04.2026 consolidated basic legal act - (EU) No 267/2012",
-      "url": "http://data.europa.eu/eli/reg/2012/267/2026-04-01"
-     },
-     {
-      "title": "Council Regulation concerning restrictive measures against Iran and repealing Regulation No 961/2010",
-      "number": "23.04.2026 amendments not yet included in the consolidated basic legal act - (EU) No 267/2012",
-      "url": "http://data.europa.eu/eli/reg/2026/759/corrigendum/2026-04-23/oj"
+      "number": "01.08.2026 consolidated basic legal act - (EU) No 267/2012",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02012R0267-20260801"
      }
     ],
     "measures": [
@@ -1166,18 +1171,18 @@
     "iso2": "ir",
     "adoptedBy": "EU",
     "title": "Restrictive measures in view of Iran’s military support to Russia’s war of aggression against Ukraine and to armed groups and entities in the Middle East and the Red Sea region",
-    "amended": "2026-06-08",
+    "amended": "2026-10-08",
     "url": "https://www.sanctionsmap.eu/#/main/details/56/",
     "legalActs": [
      {
       "title": "Council Regulation concerning restrictive measures in view of Iran’s military support to Russia’s war of aggression against Ukraine and to armed groups and entities in the Middle East and the Red Sea region",
-      "number": "08.06.2026 consolidated basic legal act - (EU) 2023/1529",
-      "url": "http://data.europa.eu/eli/reg/2023/1529/2026-06-08"
+      "number": "01.08.2026 consolidated basic legal act - (EU) 2023/1529",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02023R1529-20260801"
      },
      {
       "title": "Council Decision concerning restrictive measures in view of Iran’s military support to Russia’s war of aggression against Ukraine and to armed groups and entities in the Middle East and the Red Sea region",
-      "number": "08.06.2026 consolidated basic legal act - (CFSP) 2023/1532",
-      "url": "http://data.europa.eu/eli/dec/2023/1532/2026-06-08"
+      "number": "01.08.2026 consolidated basic legal act - (CFSP) 2023/1532",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02023D1532-20260801"
      }
     ],
     "measures": [
@@ -1324,8 +1329,8 @@
      },
      {
       "title": "Council Decision  concerning restrictive measures in view of the situation in Lebanon",
-      "number": "29.07.2025 consolidated basic legal act - (CFSP) 2021/1277",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02021D1277-20250729"
+      "number": "21.07.2026 consolidated basic legal act - (CFSP) 2021/1277",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02021D1277-20260721"
      }
     ],
     "measures": [
@@ -1364,13 +1369,13 @@
      },
      {
       "title": "Council Decision concerning restrictive measures in view of the situation in Libya",
-      "number": "31.07.2025 consolidated basic legal act - (CFSP) 2015/1333",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02015D1333-20250731"
+      "number": "07.08.2026 consolidated basic legal act - (CFSP) 2015/1333",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02015D1333-20260807"
      },
      {
       "title": "Council Regulation concerning restrictive measures in view of the situation in Libya",
-      "number": "31.07.2025 consolidated basic legal act - (EU) 2016/44",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0044-20250731"
+      "number": "16.06.2026 consolidated basic legal act - (EU) 2016/44",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0044-20260616"
      }
     ],
     "measures": [
@@ -1420,13 +1425,13 @@
      },
      {
       "title": "Council Regulation concerning restrictive measures in view of the situation in Libya and repealing Regulation (EU) No 204/2011",
-      "number": "31.07.2025 consolidated basic legal act - (EU) 2016/44",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0044-20250731"
+      "number": "16.06.2026 consolidated basic legal act - (EU) 2016/44",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0044-20260616"
      },
      {
       "title": "Council Decision concerning restrictive measures in view of the situation in Libya, and repealing Decision 2011/137/CFSP",
-      "number": "31.07.2025 consolidated basic legal act - (CFSP) 2015/1333",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02015D1333-20250731"
+      "number": "07.08.2026 consolidated basic legal act - (CFSP) 2015/1333",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02015D1333-20260807"
      },
      {
       "title": "Resolution 2441 (2018)",
@@ -1580,12 +1585,12 @@
      {
       "title": "Council Regulation concerning restrictive measures in view of actions destabilising the Republic of Moldova",
       "number": "23.04.2026 consolidated basic legal act - (EU) 2023/888",
-      "url": "http://data.europa.eu/eli/reg/2023/888/2026-04-23"
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02023R0888-20260615"
      },
      {
       "title": "Council Decision concerning restrictive measures in view of actions destabilising the Republic of Moldova",
       "number": "23.04.2026 consolidated basic legal act - (CFSP) 2023/891",
-      "url": "http://data.europa.eu/eli/dec/2023/891/2026-04-23"
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02023D0891-20260615"
      }
     ],
     "measures": [
@@ -1706,7 +1711,7 @@
     "iso2": "ni",
     "adoptedBy": "EU",
     "title": "Restrictive measures in view of the situation in Nicaragua",
-    "amended": "2025-09-30",
+    "amended": "2026-10-09",
     "url": "https://www.sanctionsmap.eu/#/main/details/48/",
     "legalActs": [
      {
@@ -1771,18 +1776,18 @@
     "legalActs": [
      {
       "title": "Council Decision concerning restrictive measures in view of the situation in Russia",
-      "number": "13.07.2026 consolidated basic legal act - (CFSP) 2024/1484",
-      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A02024D1484-20260713"
+      "number": "28.09.2026 consolidated basic legal act - (CFSP) 2024/1484",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02024D1484-20260928"
      },
      {
       "title": "Council Regulation concerning restrictive measures in view of the situation in Russia",
-      "number": "15.06.2026 - consolidated basic legal act - 2024/1485",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02024R1485-20260615"
+      "number": "28.09.2026 - consolidated basic legal act - 2024/1485",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02024R1485-20260928"
      },
      {
       "title": "Council Implementing Regulation concerning restrictive measures in view of the situation in Russia",
-      "number": "13.07.2026 - amendments not yet included in the consolidated legal act - 2026/1708",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601708"
+      "number": "28.09.2026 amendments not yet included in the consolidated legal act (CFSP) 2024/1484",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602193"
      }
     ],
     "measures": [
@@ -1809,18 +1814,28 @@
     "iso2": "ru",
     "adoptedBy": "EU",
     "title": "Restrictive measures in view of Russia's destabilising activities",
-    "amended": "2026-06-15",
+    "amended": "2026-10-08",
     "url": "https://www.sanctionsmap.eu/#/main/details/63/",
     "legalActs": [
      {
       "title": "Council Regulation concerning restrictive measures in view of Russia’s destabilising activities",
-      "number": "15.06.2026 consolidated basic legal act - (EU) 2024/2642",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02024R2642-20260615"
+      "number": "24.09.2026 consolidated basic legal act - (EU) 2024/2642",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02024R2642-20260924"
      },
      {
       "title": "Council Decision concerning restrictive measures in view of Russia’s destabilising activities",
-      "number": "15.06.2026 consolidated basic legal act - (CFSP) 2024/2643",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02024D2643-20260615"
+      "number": "13.07.2026 consolidated basic legal act - (CFSP) 2024/2643",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02024D2643-20260924"
+     },
+     {
+      "title": "Council Decision concerning restrictive measures in view of Russia's destabilising activities",
+      "number": "24.09.2026 amendments not yet included in the consolidated legal act",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602164"
+     },
+     {
+      "title": "Council Implementing Regulation concerning restrictive measures in view of Russia's destabilising activities",
+      "number": "24.09.2026 amendments not yet included in the consolidated legal act - (CFSP) 2024/2642",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602165"
      }
     ],
     "measures": [
@@ -1839,7 +1854,7 @@
     "iso2": "ru",
     "adoptedBy": "EU",
     "title": "Restrictive measures in view of Russia's actions destabilising the situation in Ukraine (sectoral restrictive measures)",
-    "amended": "2026-04-23",
+    "amended": "2026-06-25",
     "url": "https://www.sanctionsmap.eu/#/main/details/26/",
     "legalActs": [
      {
@@ -1851,16 +1866,6 @@
       "title": "Council Regulation concerning restrictive measures in view of Russia's actions destabilising the situation in Ukraine",
       "number": "24.07.2026 consolidated basic legal act - (EU) No 833/2014",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014R0833-20260724"
-     },
-     {
-      "title": "Council Regulation concerning restrictive measures in view of Russia's actions destabilising the situation in Ukraine",
-      "number": "23.07.2026 amendments not yet included in the consolidated legal act (2026/1848)",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601848"
-     },
-     {
-      "title": "Council Decision concerning restrictive measures in view of Russia's actions destabilising the situation in Ukraine",
-      "number": "23.07.2026 amendments not yet included in the consolidated legal act - (CFSP) 2026/1849",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601849"
      },
      {
       "title": "Council Regulation concerning restrictive measures in view of Russia’s actions destabilising the situation in Ukraine",
@@ -2277,13 +2282,13 @@
     "legalActs": [
      {
       "title": "Council Decision concerning restrictive measures in view of the situation in South Sudan and repealing Decision 2014/449/CFSP",
-      "number": "10.07.25 consolidated basic legal act - (CFSP) 2015/740",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02015D0740-20250710"
+      "number": "24.06.2026 consolidated basic legal act - (CFSP) 2015/740",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02015D0740-20260624"
      },
      {
       "title": "Council Regulation concerning restrictive measures in respect of the situation in South Sudan, and repealing Regulation (EU) No 748/2014",
-      "number": "10.07.25 consolidated basic legal act - (EU) 2015/735",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02015R0735-20250710"
+      "number": "24.06.2026 consolidated basic legal act - (EU) 2015/735",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02015R0735-20260624"
      },
      {
       "title": "Resolution 2206 (2015)",
@@ -2351,13 +2356,13 @@
     "legalActs": [
      {
       "title": "Council Decision concerning restrictive measures in view of the situation in Sudan and repealing Decision 2011/423/CFSP",
-      "number": "07.05.2026 consolidated basic legal act - 2014/450/CFSP",
-      "url": "http://data.europa.eu/eli/dec/2014/450/2026-05-07"
+      "number": "22.06.2026 consolidated basic legal act - 2014/450/CFSP",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014D0450-20260622"
      },
      {
       "title": "Council Regulation concerning restrictive measures in view of the situation in Sudan and repealing Regulations (EC) No 131/2004 and (EC) No 1184/2005",
-      "number": "07.05.2026 consolidated basic legal act - (EU) No 747/2014",
-      "url": "http://data.europa.eu/eli/reg/2014/747/2026-05-07"
+      "number": "22.06.2026 consolidated basic legal act - (EU) No 747/2014",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014R0747-20260622"
      },
      {
       "title": "Resolution 1591 (2005)",
@@ -2435,13 +2440,13 @@
     "legalActs": [
      {
       "title": "Council Regulation concerning restrictive measures in view of activities undermining the stability and political transition of Sudan",
-      "number": "23.06.2026 consolidated basic legal act (EU) 2023/2147",
-      "url": "http://data.europa.eu/eli/reg/2023/2147/2026-06-23"
+      "number": "15.07.2026 consolidated basic legal act (EU) 2023/2147",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02023R2147-20260715"
      },
      {
       "title": "Council Decision concerning restrictive measures in view of activities undermining the stability and political transition of Sudan",
-      "number": "23.06.2026 consolidated basic legal act - (CFSP) 2023/2135",
-      "url": "http://data.europa.eu/eli/dec/2023/2135/2026-06-23"
+      "number": "15.07.2026 consolidated basic legal act - (CFSP) 2023/2135",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02023D2135-20260715"
      }
     ],
     "measures": [
@@ -2464,14 +2469,14 @@
     "url": "https://www.sanctionsmap.eu/#/main/details/32/",
     "legalActs": [
      {
-      "title": "Council Decision concerning restrictive measures against Syria",
-      "number": "24.9.2025 consolidated basic legal act - 2013/255/CFSP",
-      "url": "http://data.europa.eu/eli/dec/2013/255/2025-09-24"
+      "title": "Council Decision concerning restrictive measures in view of the situation in Syria",
+      "number": "20.05.2026 consolidated basic legal act - 2013/255/CFSP",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02013D0255-20260520"
      },
      {
       "title": "Council Regulation concerning restrictive measures in view of the situation in Syria",
-      "number": "24.9.2025 consolidated basic legal act - (EU) No 36/2012",
-      "url": "http://data.europa.eu/eli/reg/2012/36/2025-09-24"
+      "number": "20.05.2025 consolidated basic legal act - (EU) No 36/2012",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02012R0036-20260520"
      }
     ],
     "measures": [
@@ -2482,34 +2487,6 @@
      {
       "type": "Asset freeze and prohibition to make funds available",
       "text": "All assets of the listed persons and entities should be frozen. It is also prohibited to make any funds or assets directly or indirectly available to them."
-     },
-     {
-      "type": "Financial measures",
-      "text": "Member States shall not enter into new commitments for grants, financial assistance or concessional loans to the Government of Syria."
-     },
-     {
-      "type": "Financial measures",
-      "text": "It is prohibited to provide insurance and re-insurance to the Government of Syria."
-     },
-     {
-      "type": "Financial measures",
-      "text": "It is prohibited to open new branches, subsidiaries, or representative offices of Syrian banks in the territories of Member States. It is also prohibited to establish new joint ventures, take an ownership interest, open new bank accounts or establish new correspondent banking relationships with Syrian banks. Exemptions apply for activities linked to the delivery of humanitarian assistance, reconstruction purposes and certain activities related to the energy, transport and financial sector."
-     },
-     {
-      "type": "Financial measures",
-      "text": "It is prohibited to sell or purchase, or provide brokering or assistance in the issuance of Syrian public or public-guaranteed bonds issued after 1 December 2011 to and from the Government of Syria."
-     },
-     {
-      "type": "Financial measures",
-      "text": "Disbursements or payments by the European Investment Bank (EIB) under or in connection with any existing loan agreements entered into between Syria and the EIB are prohibited. The continuation by the EIB of any existing Technical Assistance Service Contracts for sovereign projects located in Syria is also prohibited."
-     },
-     {
-      "type": "Financial measures",
-      "text": "Member States shall not enter into new long-term commitments for public and private provided financial support for trade with Syria."
-     },
-     {
-      "type": "Inspections",
-      "text": "Member States shall inspect the cargo of vessels and aircraft bound for Syria, if they have information that the cargo contains prohibited items. Upon discovery, Member States shall seize and dispose prohibited items."
      },
      {
       "type": "Prohibition to satisfy claims",
@@ -2526,14 +2503,6 @@
      {
       "type": "Cultural property",
       "text": "It is prohibited to import, export, transfer or provide related brokering services for cultural property and other items of archaeological, historical, cultural, rare scientific and religious importance, including those listed in Annex XI of Council Regulation (EU) No 36/2012, which have been illegally removed from Syria on or after 15 March 2011."
-     },
-     {
-      "type": "Gold, precious metals, diamonds",
-      "text": "It is prohibited to export, import or broker gold, precious metals and diamonds, as listed in Annex VIII of Council Regulation (EU) No 36/2012, to, from or for Government of Syria."
-     },
-     {
-      "type": "Luxury goods",
-      "text": "It is prohibited to export luxury goods as listed in Annex X of Council Regulation (EU) No 36/2012 to Syria."
      }
     ]
    },
@@ -2721,18 +2690,43 @@
     "iso2": "ua",
     "adoptedBy": "EU",
     "title": "Restrictive measures in respect of actions undermining or threatening the territorial integrity, sovereignty and independence of Ukraine",
-    "amended": "2026-06-15",
+    "amended": "2026-09-22",
     "url": "https://www.sanctionsmap.eu/#/main/details/36/",
     "legalActs": [
      {
       "title": "Council Decision concerning restrictive measures in respect of actions undermining or threatening the territorial integrity, sovereignty and independence of Ukraine",
-      "number": "07.08.2026 consolidated basic legal act - 2014/145/CFSP",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014D0145-20260807"
+      "number": "15.10.2026 consolidated basic legal act - 2014/145/CFSP",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014D0145-20261015"
      },
      {
       "title": "Council Regulation concerning restrictive measures in respect of actions undermining or threatening the territorial integrity, sovereignty and independence of Ukraine",
-      "number": "07.08.2026 consolidated legal act - (EU) No 269/2014",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014R0269-20260807"
+      "number": "15.10.2026 consolidated legal act - (EU) No 269/2014",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014R0269-20261015"
+     },
+     {
+      "title": "Council Decision concerning restrictive measures in respect of actions  undermining or threatening the territorial integrity, sovereignty and independence of Ukraine",
+      "number": "12.10.2026 amendments not yet included in the consolidated legal act - (CFSP) 2026/2291",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602291"
+     },
+     {
+      "title": "Council Decision  concerning restrictive measures in respect of actions  undermining or threatening the territorial integrity, sovereignty and independence of Ukraine",
+      "number": "12.10.2026 amendments not yet included in the consolidated legal act - (CFSP) 2026/2279",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602279"
+     },
+     {
+      "title": "Council Implementing Regulation concerning restrictive measures in respect of actions undermining or threatening the territorial integrity, sovereignty and independence of Ukraine",
+      "number": "12.10.2026 amendments not yet included in the consolidated legal act  - (CFSP) 2026/2281",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602281"
+     },
+     {
+      "title": "Council decision concerning restrictive measures in respect of actions  undermining or threatening the territorial integrity, sovereignty and independence of Ukraine",
+      "number": "15.10.2026 amendments not yet included in the consolidated legal act - (CFSP)  2026/2332",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602332"
+     },
+     {
+      "title": "Council Implementing Regulation concerning restrictive measures in respect of actions  undermining or threatening the territorial integrity, sovereignty and independence of Ukraine",
+      "number": "15.10.2026 amendments not yet included in the consolidated legal act - (CFSP) 2026/2333",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602333"
      }
     ],
     "measures": [
@@ -2751,7 +2745,7 @@
     "iso2": "ua",
     "adoptedBy": "EU",
     "title": "Restrictive measures in response to the illegal annexation of Crimea and Sevastopol",
-    "amended": "2026-06-17",
+    "amended": "2026-06-15",
     "url": "https://www.sanctionsmap.eu/#/main/details/37/",
     "legalActs": [
      {
