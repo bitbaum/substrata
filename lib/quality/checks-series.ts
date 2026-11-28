@@ -9,6 +9,7 @@ import { DATASETS } from '@/config/substrata-freshness';
 import { ageDays } from '@/lib/freshness/status';
 import { lookedAt } from '@/lib/freshness/unconfirmed';
 import { bottleneckHref, seriesHref } from '@/lib/links';
+import { HOLD_AT, assessSeries } from '@bitbaum/datakit';
 import { judge, type CheckResult } from './types';
 
 const BOTTLENECK_SLUGS = new Set(BOTTLENECKS.map((b) => b.slug));
@@ -55,6 +56,35 @@ export function numbersIn(quote: string): number[] {
 export function quoteCarries(quote: string, value: number): boolean {
   const tolerance = Math.max(1e-9, Math.abs(value) * 0.005);
   return numbersIn(quote).some((n) => SCALES.some((k) => Math.abs(n * k - value) <= tolerance));
+}
+
+/** A point's date as a year with its fraction (2025-03-31 → 2025.25), so periods can be spaced. */
+export function yearOf(date: string): number | null {
+  const m = /^(\d{4})(?:-Q([1-4])|-(\d{2})(?:-(\d{2}))?)?$/.exec(date);
+  if (!m) return null;
+  const year = Number(m[1]);
+  if (m[2]) return year + (Number(m[2]) - 1) / 4;
+  if (m[3]) return year + (Number(m[3]) - 1) / 12 + (m[4] ? (Number(m[4]) - 1) / 365 : 0);
+  return year;
+}
+
+/**
+ * The points the shared checks (@bitbaum/datakit) hold to be almost surely a mistake beside
+ * the rest of their own series: a zero where nothing is near zero, a lone opposite sign, a
+ * value outside what can be. The same checks Solon applies to every figure it shows.
+ */
+export function likelyErrors(
+  points: readonly { date: string; value: number }[],
+): { date: string; value: number; check: string; expected: number | null }[] {
+  const dated = points
+    .map((p) => ({ p, period: yearOf(p.date) }))
+    .filter((d): d is { p: (typeof points)[number]; period: number } => d.period !== null);
+  return assessSeries(dated.map((d) => ({ period: d.period, value: d.p.value })))
+    .filter((f) => f.likelihood >= HOLD_AT)
+    .map((f) => {
+      const at = dated.find((d) => d.period === f.period)!;
+      return { date: at.p.date, value: f.value, check: f.check, expected: f.expected };
+    });
 }
 
 export function seriesChecks(now = new Date()): CheckResult[] {
@@ -111,6 +141,39 @@ export function seriesChecks(now = new Date()): CheckResult[] {
               row,
               problem: `the quote does not state ${p.value}`,
               link: p.source,
+              page: seriesHref(s.id),
+            },
+    ),
+    judge(
+      {
+        dataset: 'series',
+        criterion: 'correctness',
+        check: 'series/no-likely-error',
+        label:
+          'No point is almost surely a mistake beside the rest of its series (@bitbaum/datakit: a zero where nothing is near zero, a lone opposite sign)',
+      },
+      series.flatMap(
+        (
+          s,
+        ): {
+          s: (typeof series)[number];
+          error: ReturnType<typeof likelyErrors>[number] | null;
+        }[] => {
+          if (s.points.length < 3) return [];
+          const errors = likelyErrors(s.points);
+          return errors.length === 0 ? [{ s, error: null }] : errors.map((error) => ({ s, error }));
+        },
+      ),
+      ({ s, error }) =>
+        error === null
+          ? null
+          : {
+              row: `${s.id} ${error.date}`,
+              problem: `${error.value} is far from the rest of the series (${error.check}${
+                error.expected === null
+                  ? ''
+                  : `, about ${Number(error.expected.toPrecision(3))} expected`
+              })`,
               page: seriesHref(s.id),
             },
     ),
