@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { SCIENCE } from '@/config/substrata-science';
 import { resolveIn } from '../../entities/registry';

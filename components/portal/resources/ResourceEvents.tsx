@@ -3,7 +3,7 @@
  * feeds or whose headline names it, then the sweep's unread leads on those
  * bottlenecks — labelled as leads, never counted as events.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { EventList } from '@/components/portal/EventList';
 import { LeadList, type Lead } from '@/app/markets/[slug]/_sections/leads';

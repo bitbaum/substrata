@@ -2,6 +2,11 @@
 
 What changed on substrata.orangecat.ch, newest first, in the words of someone using it. Every entry corresponds to a merged pull request and the numbers are the ones in the commits; fixes are listed with the same weight as features. This file is what the fleet map (`loki.orangecat.ch/api/fleet/map`) reads, and `/changelog` on the site renders from the map.
 
+## 2026-11-29
+
+### Fixed
+- Pages no longer load the pages they link to before you tap. Until now, opening the home page made 27 extra requests to the server for links that scrolled into view; a sister site built the same way stopped answering under a handful of readers for that reason. Following a link works as before.
+
 ## 2026-11-28
 
 ### Added

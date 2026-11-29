@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { after } from 'next/server';
 
 import { authEnabled, currentSession, isReviewer, signInHref } from '@/lib/auth';

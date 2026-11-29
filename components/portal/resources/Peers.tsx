@@ -3,7 +3,7 @@
  * significant in, from the same USGS/EIA column. Replaced "Similar
  * geologies", which matched on a shared resource name (Russia ↔ Timor-Leste).
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Figure } from '../Figure';
 import { peersFor } from '@/lib/resources/peers';
 import { formatShare, ordinal } from '@/lib/resources/format';

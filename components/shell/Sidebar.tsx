@@ -14,7 +14,7 @@
  * hover to reveal a tooltip. Each opens a flyout with the section's pages.
  * That is what replaced the tablet's old lone "MENU" in an empty header.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 
 import { HOME_LINK, NAV_SECTIONS, RESEARCH_NAV, currentHref, sectionFor } from '@/config/site-nav';

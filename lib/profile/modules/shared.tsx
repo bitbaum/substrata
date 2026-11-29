@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { PageDiscussion } from '@/components/portal/PageDiscussion';
 import { GRAPH_KINDS, neighbors, type GraphKind } from '../../graph';

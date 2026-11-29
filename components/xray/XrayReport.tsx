@@ -5,7 +5,7 @@
  * by country, then each holding with the evidence for every route, then the
  * news on those rails and what could not be read.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useState } from 'react';
 
 import { HORIZON_LABEL } from '@/config/substrata-assessment';

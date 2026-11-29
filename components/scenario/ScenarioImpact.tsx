@@ -3,7 +3,7 @@
  * long relief takes. Every time figure here is a labelled judgement or a
  * sourced quantity; there is no computed recovery date.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { JUDGED_BY } from '@/config/substrata-about';
 import { Figure } from '@/components/portal/Figure';

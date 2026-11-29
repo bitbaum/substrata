@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { EventList } from '@/components/portal/EventList';
 import { Empty } from '@/components/portal/Shell';

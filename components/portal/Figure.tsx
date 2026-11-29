@@ -25,7 +25,7 @@
  * link must itself go somewhere that backs the number.
  */
 import React, { useId } from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { CheckThis } from './CheckThis';
 

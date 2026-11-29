@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 
 /**
  * One block of a role view: what it is, why it is here for this reader, and

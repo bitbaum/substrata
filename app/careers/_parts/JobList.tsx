@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { FAMILY_BY_ID } from '@/config/careers-roles';
 import { SENIORITY_LABEL } from '@/lib/careers';

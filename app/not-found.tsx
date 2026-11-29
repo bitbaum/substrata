@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { Empty, Page, Shell } from '@/components/portal/Shell';
 import { PageHeader } from '@/components/portal/PageHeader';

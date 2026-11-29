@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { hostOf } from '../../desk';
 import { GRAPH_KINDS, neighbors, type GraphEdge, type GraphKind } from '../../graph';

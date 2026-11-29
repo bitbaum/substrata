@@ -9,7 +9,7 @@
  * "More" lights up when the page is not one of the four, so the bar still
  * answers "where am I" from every page.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { MOBILE_TABS, currentHref } from '@/config/site-nav';
 import { NavIcon } from './NavIcon';

@@ -3,7 +3,7 @@
  * the resource picker in the bar, the legend on the map, and the country —
  * or the way to find one — in the panel.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { AtlasBar, AtlasPick } from '@/components/portal/AtlasBar';
 import { AtlasSheet } from '@/components/portal/AtlasSheet';

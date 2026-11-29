@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import type { EvidenceCandidate } from '@/config/substrata-evidence';
 import type { Bottleneck } from '@/lib/bottlenecks';

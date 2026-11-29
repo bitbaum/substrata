@@ -10,7 +10,7 @@
  *
  * A server component: no snap state, no script.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import type { ReactNode } from 'react';
 
 import { chainHref, type ChainFlow } from '@/app/atlas/chain-data';

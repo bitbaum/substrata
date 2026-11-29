@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import type { MarketParticipant } from '@/lib/participants';
 import { correctionUrl } from '@/lib/site';

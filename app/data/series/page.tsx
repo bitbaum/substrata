@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { applyQuery, matches, parseQuery, type ListSpec } from 'listkit';
 
 import { Figure } from '@/components/portal/Figure';

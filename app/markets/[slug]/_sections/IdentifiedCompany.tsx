@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { EntityProfile, type ExtraSection } from '@/components/portal/EntityProfile';
 import { TIERS, themeById } from '@/config/universe-themes';

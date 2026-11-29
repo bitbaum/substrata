@@ -3,7 +3,7 @@
  * view needs — a bottleneck for chains, a resource to paint the world by.
  * A plain GET form underneath, so it works before (and without) JavaScript.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import type { ReactNode } from 'react';
 
 import { AutoSubmitForm } from './AutoSubmitForm';

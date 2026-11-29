@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { eventsNewestFirst } from '@/config/substrata-events';
 import { portalTotals } from '@/lib/bottlenecks';
 import { byRelevance } from '@/lib/series';

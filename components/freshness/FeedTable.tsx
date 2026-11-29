@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { Figure } from '@/components/portal/Figure';
 import type { FeedRow } from '@/lib/freshness/read';

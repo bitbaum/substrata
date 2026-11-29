@@ -6,7 +6,7 @@
  * control, not 240 tab stops). Matches the start of any word of the name,
  * forgives a slip ("Liechtenstien", "Sinagpore"), and also takes an ISO code.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useId, useMemo, useState } from 'react';
 import { createSearch, type SearchSpec } from '@bitbaum/searchkit';
 

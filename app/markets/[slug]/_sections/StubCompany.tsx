@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { EntityProfile } from '@/components/portal/EntityProfile';
 import { stubEvidence } from '@/lib/entities/stub-evidence';

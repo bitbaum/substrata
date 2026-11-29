@@ -2,7 +2,7 @@
  * Steps one and two of a scenario: the direct hits, and what lies downstream
  * of them through recorded dependencies — each with the rows that justify it.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { Figure } from '@/components/portal/Figure';
 import { bottleneckHref, marketHref } from '@/lib/links';

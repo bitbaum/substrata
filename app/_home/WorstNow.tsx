@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import type { WorstNow as Board } from '@/lib/worst-now';
 import { WHEN_LABEL } from '@/lib/labels';

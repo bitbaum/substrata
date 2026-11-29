@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import type { CompanyProfile } from '@/lib/company-profile';
 import { companyExposure, headline } from '@/lib/company-exposure';

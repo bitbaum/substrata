@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { Heading } from '@/components/portal/Shell';
 import { closeLabel, sparkPath, type MarketRow } from '@/lib/home-markets';

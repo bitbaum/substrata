@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { DetailsOpenWide } from '@/components/portal/DetailsOpenWide';
 import { EventList } from '@/components/portal/EventList';

@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { Figure } from '@/components/portal/Figure';
 import { formatPoint, isPlanned, periodLabel, KIND_LABEL, type Series } from '@/lib/series';

@@ -3,7 +3,7 @@
  * the steps in the order material moves, numbered as the globe labels them,
  * each with where it is made — and what the lines do and do not mean.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { placesLine, type ChainRoute } from '@/app/atlas/chain-route';
 import { chainHref } from '@/app/atlas/chain-data';

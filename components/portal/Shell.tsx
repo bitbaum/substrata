@@ -9,7 +9,7 @@
  * page passed, so a sub-page like /careers/paths marks its own row.
  */
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 import type { SiteChrome } from 'sitekit';
 import { SiteFooter } from 'sitekit/react';
 

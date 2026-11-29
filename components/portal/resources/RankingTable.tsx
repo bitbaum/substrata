@@ -2,7 +2,7 @@
  * The world ranking for one resource: production (latest and prior year),
  * share and rank, reserves with share and rank, and the OECD restriction count.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Figure } from '../Figure';
 import type { ResourceRanking } from '@/lib/resources/ranking';
 import { USGS } from '@/lib/resources/usgs';

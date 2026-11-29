@@ -6,7 +6,7 @@
  * /api/xray, and the answer is kept in this component's state only — no
  * URL, no storage, gone on reload.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useEffect, useRef, useState } from 'react';
 
 import { Empty } from '@/components/portal/Empty';

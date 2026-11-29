@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { businessGroups } from '@/lib/company-page/business';
 import { resolveEntity } from '@/lib/entities/registry';

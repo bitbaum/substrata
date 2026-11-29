@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { SCIENCE_QUERIES } from '@/config/substrata-pipeline';
 import type { ExtraSection } from '@/components/portal/EntityProfile';

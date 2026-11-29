@@ -3,7 +3,7 @@
  * the exporting state restricts, which sanctions name it, and what the sources
  * say holds production back. Each block is sourced or says "not recorded".
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { facilitiesFor, corpusProducersFor } from '@/lib/resources/producers';
 import {
   restrictionsFor,

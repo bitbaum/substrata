@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { Empty } from '@/components/portal/Shell';
 import { ReadinessFigure } from '@/components/portal/Status';

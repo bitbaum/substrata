@@ -3,7 +3,7 @@
  * then a plain GET form to build your own, so the resulting URL is the
  * scenario and works without JavaScript.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { PRESETS } from '@/lib/scenario/presets';
 import {

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import type { CompanyProfile } from '@/lib/company-profile';
 import { buildFeed, whenLabel, type DeskItem } from '@/lib/desk';

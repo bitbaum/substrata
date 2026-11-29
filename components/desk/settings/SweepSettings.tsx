@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { BOTTLENECKS } from '@/lib/bottlenecks';
 import { bottleneckHref } from '@/lib/links';

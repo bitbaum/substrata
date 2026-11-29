@@ -3,7 +3,7 @@
  * onto its figures and what surrounds them. Replaces the directory chips,
  * which said a country "has" a resource without saying how much.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Figure } from '../Figure';
 import { ResourceFigures } from './ResourceFigures';
 import { ResourceContext } from './ResourceContext';

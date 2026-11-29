@@ -12,7 +12,7 @@
  */
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { writeQuery, type ListQuery, type ListResult, type ParamsLike } from 'listkit';
 
 import type { Horizon } from '@/config/substrata-assessment';

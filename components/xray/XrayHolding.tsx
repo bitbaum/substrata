@@ -4,7 +4,7 @@
  * One holding: its companies, what they hold, what they rest on, and — one
  * click open — the recorded rows and source sentences behind every route.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { Figure } from '@/components/portal/Figure';
 import { bottleneckHref, marketHref } from '@/lib/links';
