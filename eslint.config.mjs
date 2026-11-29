@@ -24,6 +24,25 @@ const eslintConfig = defineConfig([
     files: ['**/*.js', '**/*.mjs'],
     languageOptions: { parser: espree },
   },
+  // One link for the site: components/link.tsx does not preload its target
+  // (a preloading link cost the server ~27 requests a visit; see that file).
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    ignores: ['components/link.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'next/link',
+              message: "Import Link from '@/components/link' (it does not preload).",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // packages/* lint themselves with their own config (they are standalone).
   globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'packages/**']),
 ]);

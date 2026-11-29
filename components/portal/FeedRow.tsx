@@ -3,7 +3,7 @@
  * entry) or a sweep find (labelled not yet checked, opens the page itself,
  * with Check this). The front page and /events render the same row.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { CheckThis } from './CheckThis';
 import { EffectMark } from './EventList';

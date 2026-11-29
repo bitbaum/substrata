@@ -8,7 +8,7 @@
  */
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import type { LoopLayer } from '@/config/substrata-programmes';
 import { slugOf } from '@/lib/bottlenecks';

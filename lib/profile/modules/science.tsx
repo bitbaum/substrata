@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { SeverityBar } from '@/components/portal/Status';
 import { SCIENCE, readinessLabel } from '@/config/substrata-science';

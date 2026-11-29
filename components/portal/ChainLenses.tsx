@@ -8,7 +8,7 @@
  *
  * The lenses themselves are built from records in app/atlas/lenses/.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import type { Lens, LensId } from '@/app/atlas/lenses';
 import type { ChainAction } from '@/app/atlas/chain-actions';

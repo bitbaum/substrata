@@ -4,7 +4,7 @@
  * maker, in place (MakerHead + MakerDetailPanel). The diagram itself is
  * AtlasChain.tsx; this is the reading beside it.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { STAGE_LABEL } from '@/config/substrata-stages';
 import { bottleneckHref } from '@/lib/links';

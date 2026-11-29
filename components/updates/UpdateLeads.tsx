@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import type { UpdateLead } from '@/lib/update-shared';
 import { whenLabel } from '@/lib/when';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Inquire } from './Inquire';
 import { ROLE_WORDS, countryDossier } from '@/lib/geo';
 import { worldInsights } from '@/lib/geo-insights';

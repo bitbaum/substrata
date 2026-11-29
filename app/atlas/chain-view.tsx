@@ -4,7 +4,7 @@
  * laptop) the reading: either what the chain tells us, six ways, or — when
  * `?maker=` names one of its makers — that maker, in place.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { AtlasBar, AtlasPick } from '@/components/portal/AtlasBar';
 import { AtlasChain } from '@/components/portal/AtlasChain';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { facetCounts, openJobs, parseJobFilter, type JobRow } from '@/lib/careers-query';
 import { LEARNING_PATHS } from '@/lib/learning-paths';
 import type { FreshnessReport } from '@/lib/freshness/read';

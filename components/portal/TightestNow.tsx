@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { STAGES } from '@/config/substrata-stages';
 import type { Bottleneck } from '@/lib/bottlenecks';

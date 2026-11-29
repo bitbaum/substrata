@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { whenLabel } from '@/lib/desk';
 import type { Freshness } from '@/lib/sweep-queue';

@@ -3,7 +3,7 @@
  * there and at what capacity, as USGS prints it, and how precisely the dot is
  * placed — with both sources one tap away.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { countryName } from '@/app/atlas/chain-data';
 import { PRECISION_LABEL, SITES_SOURCE, type Site } from '@/lib/resources/sites';

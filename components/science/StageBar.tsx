@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { PIPELINE_STAGES } from '@/config/substrata-pipeline';
 import { Figure } from '@/components/portal/Figure';

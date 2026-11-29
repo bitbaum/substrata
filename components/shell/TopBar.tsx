@@ -9,7 +9,7 @@
  * Below 768px there is no sidebar, so the bar carries the wordmark and the
  * search collapses to a 44px icon; Join moves into the "More" sheet.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useSyncExternalStore, type ReactNode } from 'react';
 
 import { ACCOUNT_NAV, HOME_LINK, NAV_ACTION, isCurrent } from '@/config/site-nav';

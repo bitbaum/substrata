@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { countryName } from '@/lib/careers-geo';
 import { KIND_LABEL, type LearningPath } from '@/lib/learning-paths';
 

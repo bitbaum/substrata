@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { developmentProfile } from '@/lib/development';
 import { Figure } from './Figure';
 import { Page, Shell, SectionHeader } from './Shell';

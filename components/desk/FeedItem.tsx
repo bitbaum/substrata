@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { EVENT_EFFECT_LABEL } from '@/config/substrata-events';
 import { FORM_LABEL } from '@/lib/filings';

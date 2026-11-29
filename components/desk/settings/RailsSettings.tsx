@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { TECHNOLOGIES } from '@/config/substrata-taxonomy';
 import { STAGES, STAGE_LABEL } from '@/config/substrata-stages';

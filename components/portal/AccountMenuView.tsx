@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { signOutOfSubstrata } from '@/lib/account-actions';
 import { signInHref } from '@/lib/sign-in-href';

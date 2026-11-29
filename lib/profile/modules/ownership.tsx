@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { ShareBars } from '@bitbaum/chartkit/react';
 import { Ticker } from '@/components/exposure/Ticker';

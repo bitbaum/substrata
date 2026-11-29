@@ -10,7 +10,7 @@
  * of one record. Every node stays on the map: a step re-centres the route on
  * itself; a maker opens in the panel beside it.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { Figure } from './Figure';
 import { ChainLinks } from './ChainLinks';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { openJobs, type JobRow } from '@/lib/careers-query';
 import { boardFor, liveBoards } from '@/lib/job-boards';

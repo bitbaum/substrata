@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { LAB_TYPE_LABEL, labById, type Lab } from '@/config/substrata-labs';
 import { relationEvidence, relationsTo, type PrintedEvidence } from '../../graph/index';

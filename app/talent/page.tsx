@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Figure } from '@/components/portal/Figure';
 import { JUDGED_BY } from '@/config/substrata-about';
 import { Page, Shell, SectionHeader } from '@/components/portal/Shell';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { INDUSTRIES, TECHNOLOGIES } from '@/config/substrata-taxonomy';
 import { BOTTLENECKS } from '@/lib/bottlenecks';

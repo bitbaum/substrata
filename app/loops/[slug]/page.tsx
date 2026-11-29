@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Figure } from '@/components/portal/Figure';
 import { JUDGED_BY } from '@/config/substrata-about';
 import { LOOP_PERIOD_ESTIMATE } from '@/config/substrata-programmes';

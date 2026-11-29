@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { StateBadge } from '@/components/freshness/StateBadge';
 import type { FeedRow } from '@/lib/freshness/read';

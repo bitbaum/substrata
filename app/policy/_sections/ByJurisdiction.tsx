@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { INSTRUMENTS, LISTED_JURISDICTIONS } from '@/config/substrata-policy';
 import { Heading } from '@/components/portal/Shell';

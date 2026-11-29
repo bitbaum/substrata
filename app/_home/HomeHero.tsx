@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import type { HomeAsk } from '@/lib/home-asks';
 import { AskBox } from './AskBox';

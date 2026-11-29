@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { HORIZON_LABEL } from '@/config/substrata-assessment';
 import { STAGE_LABEL } from '@/config/substrata-stages';

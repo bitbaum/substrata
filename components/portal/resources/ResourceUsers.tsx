@@ -5,7 +5,7 @@
  * anatomy with the company rows on a country: name, the line under it, the
  * figure on the right.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Meter } from '@bitbaum/chartkit/react';
 
 import { HORIZON_LABEL } from '@/config/substrata-assessment';

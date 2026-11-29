@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { authLabelsFor, isDeliverable, signInMethods } from '@bitbaum/accountkit/auth';

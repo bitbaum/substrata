@@ -9,7 +9,7 @@
  * of the rows below it. No account actions here: those live in the account
  * menu in the top bar on every width, as in Loki's MobileNavSheet.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useRef } from 'react';
 
 import {

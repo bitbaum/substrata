@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { areaBySlug } from '@/lib/registry/areas';
 import { gapsOf } from '@/lib/registry/gaps';

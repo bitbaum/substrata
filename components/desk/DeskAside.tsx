@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import type { Bottleneck } from '@/lib/bottlenecks';
 import type { DeskSettings } from '@/lib/follows';

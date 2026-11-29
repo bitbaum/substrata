@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/link';
 import type { RenderLink } from '@bitbaum/chatkit/react';
 
 /** Same-site links stay in the app (client navigation); everything else opens beside it. */

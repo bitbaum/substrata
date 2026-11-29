@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { hostOf } from '@/lib/desk';
 import { GRADE } from '@/lib/company-page/business';

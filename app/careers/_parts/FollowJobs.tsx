@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { FAMILY_BY_ID, type RoleFamilyId } from '@/config/careers-roles';
 import type { JobFollows } from '@/lib/job-follows';
 import type { MarketParticipant } from '@/lib/participants';

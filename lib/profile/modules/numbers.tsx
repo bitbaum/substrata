@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { LineChart, Sparkline } from '@bitbaum/chartkit/react';
 import { Figure } from '@/components/portal/Figure';

@@ -3,7 +3,7 @@
  * pasted weight and the country the most weight rests on alone. The tables
  * below hold the same numbers; this says which one matters most, first.
  */
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { Figure } from '@/components/portal/Figure';
 import { bottleneckHref } from '@/lib/links';

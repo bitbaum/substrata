@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Meter } from '@bitbaum/chartkit/react';
 
 import { Figure } from '@/components/portal/Figure';

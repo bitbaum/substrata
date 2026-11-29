@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { Highlight } from '@/components/portal/Highlight';
 import { SearchBox } from '@/components/portal/SearchBox';

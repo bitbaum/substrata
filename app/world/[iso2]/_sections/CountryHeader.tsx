@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { StatTiles } from '@bitbaum/chartkit/react';
 import { policyHref } from '@/lib/links';

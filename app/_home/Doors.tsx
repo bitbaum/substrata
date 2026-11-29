@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { AUDIENCES, audienceHref } from '@/config/audiences';
 import { Heading } from '@/components/portal/Shell';
