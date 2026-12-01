@@ -43,7 +43,7 @@ test('every profile gets work, own and buy, in that order', () => {
 
 test('a listed company names its tickers and links each to its source', () => {
   const [slug, listing] = Object.entries(LISTINGS.listings).find(
-    ([, l]) => l.status === 'listed' && l.primary,
+    ([slug, l]) => slug !== 'asml' && l.status === 'listed' && l.primary,
   )!;
   assert.equal(listing.status, 'listed');
   const own = takePartRoutes({ ...base, slug, listing, hasFilings: true })[1];
@@ -51,6 +51,21 @@ test('a listed company names its tickers and links each to its source', () => {
   assert.match(own.text, new RegExp(ticker));
   assert.ok(own.links.some((l) => l.href === listing.primary!.source && l.external));
   assert.ok(own.links.some((l) => l.href === '#filings'));
+});
+
+test('ASML exposes both venues and a dated issuer-sourced fund holding', () => {
+  const own = takePartRoutes({
+    ...base,
+    slug: 'asml',
+    name: 'ASML',
+    listing: LISTINGS.listings.asml,
+  })[1];
+  assert.match(own.text, /Euronext Amsterdam \(ASML, EUR\).*Nasdaq \(ASML, USD\)/);
+  const sources = own.links.filter((link) => link.label.includes('issuer fact sheet'));
+  assert.ok(sources.every((link) => link.external));
+  assert.match(sources[0].label, /SMH.*4\.5%.*2026-10-31/);
+  assert.match(sources[1].label, /IE00BMC38736.*8\.64%.*2026-10-31/);
+  assert.ok(own.links.some((link) => link.href === '#price'));
 });
 
 test('a subsidiary says it is reached only through its parent', () => {

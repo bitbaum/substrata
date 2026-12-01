@@ -92,7 +92,8 @@ function quantityLayer(label: string, c: Choropleth): MapLayerData {
     const estimate = v.estimated ? ' (USGS estimate)' : '';
     if (v.status !== 'value' || v.value === null || v.value <= 0) {
       bins[iso] = NOT_A_NUMBER;
-      labels[iso] = `${v.text} — not a number on this scale`;
+      labels[iso] =
+        v.status === 'none' ? `${c.label}: none reported${estimate}` : `${c.label}: ${v.text}`;
       hatched = true;
       continue;
     }

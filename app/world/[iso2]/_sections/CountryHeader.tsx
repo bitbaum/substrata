@@ -2,6 +2,7 @@ import Link from '@/components/link';
 
 import { StatTiles } from '@bitbaum/chartkit/react';
 import { policyHref } from '@/lib/links';
+import { depositSurveys } from '@/lib/resources/deposits';
 import { formatShare, ordinal } from '@/lib/resources/format';
 import type { CountryProfile } from '@/lib/world/profile';
 
@@ -16,12 +17,16 @@ export function CountryHeader({ p }: { p: CountryProfile }) {
   // are all small is introduced by what the directory names it for.
   const lead = p.produces.find((r) => r.significant);
   const named = p.unmeasured.map((u) => u.label.toLowerCase());
+  const deposits = depositSurveys(p.iso2);
   const parts = [
     lead
       ? `${lead.share !== null ? `${formatShare(lead.share)} of world ${lead.label.toLowerCase()}` : `${ordinal(lead.rank)} in ${lead.label.toLowerCase()}`} (${lead.seriesLabel.toLowerCase()}, ${lead.year})`
       : named.length > 0
         ? `named in the directory for ${named.join(', ')}`
         : '',
+    deposits.length > 0
+      ? `documented ${deposits.map((d) => d.label.toLowerCase()).join(', ')} deposits`
+      : '',
     p.companies.length > 0
       ? `${p.companies.length} ${p.companies.length === 1 ? 'company' : 'companies'} in the corpus`
       : '',
@@ -54,6 +59,12 @@ export function CountryHeader({ p }: { p: CountryProfile }) {
         Shares and ranks computed from USGS, EIA and WNA tables; rules from the policy register;
         measures from the OECD inventory.{' '}
         <Link href={`/atlas?view=world&country=${p.iso2}`}>On the map →</Link>
+        {deposits.length > 0 && (
+          <>
+            {' '}
+            · <Link href="#mineral-deposits">See documented deposits ↓</Link>
+          </>
+        )}
         {p.eu && (
           <>
             {' '}

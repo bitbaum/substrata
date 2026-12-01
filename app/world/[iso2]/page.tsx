@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { EntityProfile } from '@/components/portal/EntityProfile';
+import { ResourceDeposits } from '@/components/portal/resources/ResourceDeposits';
+import { depositSurveys } from '@/lib/resources/deposits';
 import { Page, Shell } from '@/components/portal/Shell';
 import { resolveIn } from '@/lib/entities/registry';
 import { formatShare } from '@/lib/resources/format';
@@ -57,7 +59,21 @@ export default async function CountryPage({ params }: RouteParams) {
           <span>{p.region}</span>
         </nav>
         <CountryHeader p={p} />
-        <EntityProfile entity={entity} />
+        <EntityProfile
+          entity={entity}
+          extra={
+            depositSurveys(id).length
+              ? [
+                  {
+                    id: 'mineral-deposits',
+                    title: 'Documented mineral deposits',
+                    importance: 11,
+                    node: <ResourceDeposits iso2={id} />,
+                  },
+                ]
+              : []
+          }
+        />
       </Page>
     </Shell>
   );
