@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from '@/components/link';
+import { connectionsOf } from '@/lib/relations/registry';
 
 import { Heading } from '@/components/portal/Shell';
 import { modulesFor } from '@/lib/profile/modules';
@@ -64,6 +66,14 @@ export function EntityProfile({
 
   return (
     <>
+      {connectionsOf(entity.id).length > 0 && (
+        <Link
+          className="link-target text-accent hover:underline"
+          href={`/connections?entity=${encodeURIComponent(entity.id)}`}
+        >
+          Explore connections →
+        </Link>
+      )}
       {rendered.map(({ module, output }) => {
         const index = module.ownsHeading ? undefined : String(++counter).padStart(2, '0');
         return (

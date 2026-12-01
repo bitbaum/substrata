@@ -1,0 +1,99 @@
+.connection-map {
+  max-width: 60rem;
+  margin: auto;
+}
+.connection-map h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 600;
+  margin: 0.5em 0;
+}
+.connection-map nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.connection-map nav a,
+.connection-map summary {
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
+}
+.connection-map nav a {
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+}
+.connection-map [aria-current='page'] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.connection-tree {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) 2fr;
+  align-items: start;
+  margin: 2rem 0;
+}
+.connection-root,
+.connection-tree li {
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+.connection-root {
+  border-inline-start: 4px solid currentColor;
+}
+.connection-root strong,
+.connection-node {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.connection-tree small {
+  letter-spacing: 0.04em;
+}
+.connection-tree ul {
+  border-inline-start: 1px solid currentColor;
+  margin: 1.5rem 0 0 1rem;
+  padding-left: 1rem;
+}
+.connection-tree li {
+  position: relative;
+  margin: 0 0 0.8rem;
+}
+.connection-tree li::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: 1.6rem;
+  width: 1rem;
+  border-top: 1px solid currentColor;
+}
+.connection-tree details {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+.connection-tree summary {
+  padding-left: 0;
+}
+.connection-tree details a {
+  display: inline-block;
+  margin-right: 0.6rem;
+  text-decoration: underline;
+  padding: 0.5rem 0;
+}
+.connection-node {
+  padding: 0.4rem 0;
+}
+.connection-map a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 650px) {
+  .connection-tree {
+    grid-template-columns: 1fr;
+  }
+  .connection-tree ul {
+    margin-top: 0;
+    padding-top: 1rem;
+  }
+}
