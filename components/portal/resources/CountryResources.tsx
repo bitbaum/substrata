@@ -6,9 +6,10 @@
 import Link from '@/components/link';
 import { Figure } from '../Figure';
 import { ResourceFigures } from './ResourceFigures';
+import { ResourceDeposits } from './ResourceDeposits';
 import { ResourceContext } from './ResourceContext';
 import { countryResources, leadOf, type ResourceFacts } from '@/lib/resources/country';
-import { formatShare, ordinal } from '@/lib/resources/format';
+import { formatShare, formatValue, ordinal } from '@/lib/resources/format';
 import { ENERGY_GAPS } from '@/lib/resources/usgs';
 
 /** Open the first few; the rest stay one click away. */
@@ -16,8 +17,25 @@ const OPEN = 1;
 
 function Headline({ facts }: { facts: ResourceFacts }) {
   const lead = leadOf(facts.production) ?? facts.production[0];
+  if (
+    (!lead || lead.current.rank === null) &&
+    facts.reserves?.current.status === 'value' &&
+    facts.reserves.current.value !== null
+  ) {
+    const reserves = facts.reserves;
+    return (
+      <span className="resource-unit">
+        {formatValue(facts.reserves.current.value)} {reserves.unitLabel} of reserves,{' '}
+        {reserves.year}
+      </span>
+    );
+  }
   if (!lead || lead.current.rank === null)
-    return <span className="resource-unit">{lead ? lead.current.text : 'reserves only'}</span>;
+    return (
+      <span className="resource-unit">
+        {lead ? `${lead.label}: ${lead.current.text}` : 'reserves only'}
+      </span>
+    );
   return (
     <span className="resource-unit">
       <Figure method="world-rank" inLink>
@@ -46,10 +64,11 @@ export function CountryResources({ iso2, selected }: { iso2: string; selected?: 
     : measured;
   return (
     <section className="mt-5 country-resources">
-      <h3>Natural resources, measured</h3>
+      <h3>Natural resources</h3>
       {measured.length === 0 ? (
         <p className="resource-empty">
-          No USGS, EIA or WNA production or reserves table lists this country individually.
+          No separate production or reserves figures are available in the USGS, EIA and WNA tables
+          used here.
         </p>
       ) : (
         <>
@@ -80,6 +99,7 @@ export function CountryResources({ iso2, selected }: { iso2: string; selected?: 
           ))}
         </>
       )}
+      <ResourceDeposits iso2={iso2} />
       {unmeasured.length > 0 && (
         <p className="resource-line">
           Also named in the directory, with no production table for this country:{' '}

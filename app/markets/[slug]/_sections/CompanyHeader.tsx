@@ -68,8 +68,11 @@ export function CompanyHeader({
         <Quote slug={p.slug} />
       </Suspense>
       <p className="mt-2 text-sm">
-        <a href="#take-part" className="text-xs text-accent hover:underline">
-          Work there, own part of it, buy from it ↓
+        <a
+          href={listed ? '#market-access' : '#take-part'}
+          className="link-target text-accent hover:underline"
+        >
+          {listed ? 'Where it trades and how to get exposure ↓' : 'Ways to take part ↓'}
         </a>
       </p>
       {!listed && <ChainRole p={p} profile={profile} />}

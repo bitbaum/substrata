@@ -23,7 +23,11 @@ export function TakePartSection({ routes }: { routes: TakePartRoute[] }) {
       </p>
       <dl className="divide-y divide-subtle border-y border-subtle">
         {routes.map((route) => (
-          <div key={route.kind} className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
+          <div
+            key={route.kind}
+            id={route.kind === 'own' ? 'market-access' : undefined}
+            className="grid scroll-mt-24 gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]"
+          >
             <dt className="font-mono text-xs uppercase tracking-caps text-fg-tertiary sm:pt-0.5">
               {TAKE_PART_LABEL[route.kind]}
             </dt>

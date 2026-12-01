@@ -7,6 +7,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
+import { mapLayer } from '../app/atlas/map-layer';
+import { depositSurveys } from '../lib/resources/deposits';
 import { countryResources } from '../lib/resources/country';
 import { peersFor } from '../lib/resources/peers';
 import { countryHeadline } from '../lib/resources/headline';
@@ -15,6 +17,21 @@ import { sanctionsOn, euRegimesFor } from '../lib/resources/sanctions';
 import { usgsStatements } from '../lib/resources/statements';
 import { rankingCsv, resourceRanking } from '../lib/resources/ranking';
 import { countryDossier } from '../lib/geo';
+
+test('Greenland rare-earth deposits are recorded separately from production and reserves', () => {
+  const survey = depositSurveys('GL').find((row) => row.resource === 'rare-earths');
+  assert.ok(survey);
+  assert.ok(survey.sites.includes('Sarfartoq'));
+  assert.match(survey.source, /geus\.dk/);
+  const figures = countryResources('gl').measured.find((row) => row.resource === 'rare-earths');
+  assert.equal(figures?.production[0]?.current.status, 'none');
+  assert.equal(figures?.reserves?.current.value, 1_500_000);
+  assert.match(
+    mapLayer('rare-earths', 'production', ['gl']).labels.gl,
+    /production: none reported/i,
+  );
+  assert.match(mapLayer('rare-earths', 'reserves', ['gl']).labels.gl, /1,500,000/);
+});
 
 test("Russia's peers come from production rankings, not a shared resource name", () => {
   const groups = peersFor('ru', { resources: 50 });

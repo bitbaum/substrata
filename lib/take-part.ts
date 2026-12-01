@@ -9,6 +9,7 @@
  * section that renders these leads with the not-advice line (see
  * `config/substrata-take-part.ts`).
  */
+import { MARKET_ACCESS } from '@/config/substrata-market-access';
 import type { Listing } from './listings';
 import { terminalTicker } from './listings';
 
@@ -65,7 +66,7 @@ function work({ slug, name, hiring }: TakePartInput): TakePartRoute {
   };
 }
 
-function own({ name, listing, hasFilings }: TakePartInput): TakePartRoute {
+function own({ slug, name, listing, hasFilings }: TakePartInput): TakePartRoute {
   const filings: TakePartLink[] = hasFilings
     ? [{ label: 'Its SEC filings', href: '#filings', external: false }]
     : [];
@@ -93,10 +94,27 @@ function own({ name, listing, hasFilings }: TakePartInput): TakePartRoute {
     listing.status === 'parent'
       ? `Not listed on its own: it is part of ${listing.parent}, whose shares trade publicly${quoted}. Owning those is owning the whole group, of which this is one part.`
       : `Its shares trade publicly${quoted}, bought and sold through a broker that reaches that exchange.`;
+  const access = listing.status === 'listed' ? MARKET_ACCESS[slug] : undefined;
+  const venues = access?.venues.map(
+    (venue) => `${venue.exchange} (${venue.ticker}, ${venue.currency})`,
+  );
   return {
     kind: 'own',
-    text: where,
+    text: !access
+      ? where
+      : `${name} ordinary shares trade on ${venues?.join(' and ')}. Broker access and product eligibility depend on residency, account and local rules. Confirm both with your broker before relying on a route. Fund holdings below are issuer snapshots. Fund weights change, and holding a fund gives exposure to its full portfolio.`,
     links: [
+      ...(access
+        ? [
+            { label: access.issuer.label, href: access.issuer.url, external: true },
+            ...access.funds.map((fund) => ({
+              label: `${fund.name} (${fund.identifier}) · ${fund.weight}% ${name} on ${fund.asOf} · issuer fact sheet`,
+              href: fund.url,
+              external: true,
+            })),
+            { label: 'View recorded share prices', href: '#price', external: false },
+          ]
+        : []),
       ...refs.map((r) => ({
         label: `${terminalTicker(r)} listing record`,
         href: r.source,
