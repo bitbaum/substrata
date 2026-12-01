@@ -75,6 +75,9 @@ export interface Relation {
 
 /** A relation as read from one end: the other end, and how it reads in that direction. */
 export interface Connection {
+  /** Canonical endpoint/type triple, shared by both readings of this relationship. */
+  relationId: string;
+  direction: 'forward' | 'inverse';
   kind: RelationKind;
   /** The entity at the other end. */
   other: EntityId;

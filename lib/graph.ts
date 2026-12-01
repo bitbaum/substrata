@@ -9,14 +9,12 @@
  * `produced by` cannot disagree because they are one declaration, and every
  * edge says how well the join itself is evidenced.
  */
-import { entityId, type EntityKind } from './entities/types';
+import type { Connection } from './relations/types';
+import { ENTITY_KINDS, entityId, type EntityKind } from './entities/types';
 import { resolveEntity } from './entities/registry';
 import { connectionsOf } from './relations/registry';
 
-export type GraphKind = Extract<
-  EntityKind,
-  'country' | 'company' | 'bottleneck' | 'science' | 'capital' | 'policy' | 'loop'
->;
+export type GraphKind = EntityKind;
 
 export type GraphNode = {
   kind: GraphKind;
@@ -25,7 +23,7 @@ export type GraphNode = {
   href: string;
 };
 
-export type GraphEdge = {
+export type GraphEdge = Pick<Connection, 'relationId' | 'direction' | 'kind'> & {
   from: GraphNode;
   to: GraphNode;
   rel: string;
@@ -37,15 +35,7 @@ export type GraphEdge = {
   scope?: string;
 };
 
-export const GRAPH_KINDS: GraphKind[] = [
-  'country',
-  'company',
-  'bottleneck',
-  'science',
-  'capital',
-  'policy',
-  'loop',
-];
+export const GRAPH_KINDS: readonly GraphKind[] = ENTITY_KINDS;
 
 export function neighbors(kind: GraphKind, id: string): GraphEdge[] {
   const self = resolveEntity(entityId(kind, id.toLowerCase()));
@@ -57,9 +47,12 @@ export function neighbors(kind: GraphKind, id: string): GraphEdge[] {
     if (!other) return [];
     return [
       {
+        relationId: connection.relationId,
+        direction: connection.direction,
+        kind: connection.kind,
         from,
         to: {
-          kind: other.kind as GraphKind,
+          kind: other.kind,
           id: other.key,
           // Labels come from the registry, so a country is its name rather than
           // the ISO code the old graph printed.
