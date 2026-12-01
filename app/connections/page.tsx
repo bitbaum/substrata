@@ -3,6 +3,7 @@ import { Page, Shell } from '@/components/portal/Shell';
 import { resolveEntity } from '@/lib/entities/registry';
 import { connectionsOf } from '@/lib/relations/registry';
 import { notFound } from 'next/navigation';
+import { EntityIndex } from './EntityIndex';
 import './tree.css';
 
 export const metadata = { title: 'Connection map' };
@@ -10,10 +11,24 @@ export const metadata = { title: 'Connection map' };
 export default async function Connections({
   searchParams,
 }: {
-  searchParams: Promise<{ entity?: string; relation?: string; page?: string }>;
+  searchParams: Promise<{
+    entity?: string;
+    q?: string;
+    kind?: string;
+    relation?: string;
+    page?: string;
+  }>;
 }) {
   const params = await searchParams;
-  const entity = resolveEntity(params.entity ?? 'company:asml');
+  if (!params.entity)
+    return (
+      <Shell>
+        <Page>
+          <EntityIndex query={params.q} kind={params.kind} page={params.page} />
+        </Page>
+      </Shell>
+    );
+  const entity = resolveEntity(params.entity);
   if (!entity) notFound();
   const edges = connectionsOf(entity.id);
   const relations = [...new Set(edges.map((e) => e.label))].sort();
@@ -32,7 +47,10 @@ export default async function Connections({
     <Shell>
       <Page>
         <div className="connection-map">
-          <Link href={entity.href}>← {entity.name} profile</Link>
+          <nav aria-label="Map navigation">
+            <Link href="/connections">All entities</Link>
+            <Link href={entity.href}>{entity.name} profile</Link>
+          </nav>
           <h1>Connection map</h1>
           <nav aria-label="Filter relationships">
             <Link aria-current={!relation ? 'page' : undefined} href={url(entity.id)}>
