@@ -85,6 +85,30 @@ test('Ask can walk a bottleneck downstream to the companies resting on it', asyn
   assert.ok(foundry.companies_resting_on_it.some((c: { company: string }) => c.company === 'AMD'));
 });
 
+test('Ask traces a maker downstream from sourced outputs, without inferring a supplier contract', async () => {
+  const env = { ledger: emptyLedger() };
+  const trace = async (name: string) => {
+    const { result } = await runTool('trace_dependencies', { name, direction: 'downstream' }, env);
+    return JSON.parse(result);
+  };
+  const asml = await trace('ASML');
+  assert.equal(asml.direction, 'downstream');
+  assert.ok(
+    asml.recorded_outputs.some(
+      (row: { bottleneck: string; source: string }) =>
+        row.bottleneck === 'EUV lithography scanners' && row.source,
+    ),
+  );
+  assert.ok(
+    asml.reached.some(
+      (row: { reaches: string }) => row.reaches === 'Leading-edge foundry capacity',
+    ),
+  );
+  const trumpf = await trace('TRUMPF');
+  assert.deepEqual(trumpf.recorded_outputs, []);
+  assert.deepEqual(trumpf.reached, []);
+});
+
 test('an unknown name is a usable miss', async () => {
   const { result } = await runTool(
     'trace_dependencies',

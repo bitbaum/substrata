@@ -83,7 +83,7 @@ export const DEPENDENCY_TOOLS: readonly ChatTool[] = [
   {
     name: 'trace_dependencies',
     description:
-      'Follow the sourced dependency rows from a company or bottleneck. "upstream" = what it rests on, hop by hop (e.g. NVIDIA → advanced packaging → HBM → wafers); "downstream" = what rests on a bottleneck and which companies depend on or sell into it. Every hop carries its source URL and verbatim sentence.',
+      'Follow the sourced dependency rows from a company or bottleneck. "upstream" = what it rests on, hop by hop (e.g. NVIDIA → advanced packaging → HBM → wafers); "downstream" = what rests on a bottleneck or the sourced outputs a company makes, and which companies depend on or sell into them. Every hop carries its source URL and verbatim sentence.',
     parameters: {
       type: 'object',
       properties: {
@@ -100,10 +100,34 @@ export const DEPENDENCY_TOOLS: readonly ChatTool[] = [
       const company = b ? undefined : findCompany(name);
       if (company) {
         const direct = companyEdges(company.name);
+        const page = `/markets/${company.slug}`;
+        if (direction === 'downstream') {
+          const outputs = company.produces.filter(
+            (row) => !row.supplier && row.verification === 'sourced' && row.source,
+          );
+          return {
+            company: company.name,
+            page,
+            direction,
+            recorded_outputs: outputs.map((row) => ({
+              bottleneck: row.bottleneck,
+              source: row.source,
+              companies_on_it: participants(companiesOn(row.bottleneck)),
+            })),
+            reached: walkFrom(
+              outputs.map((row) => row.bottleneck),
+              direction,
+              env.ledger,
+            ),
+            note: outputs.length
+              ? 'These are documented production roles and downstream dependencies. They do not establish customer contracts or sourcing shares.'
+              : 'No sourced maker role is recorded for this company. A supplier role alone does not establish its downstream customers.',
+          };
+        }
         const needs = direct.filter((d) => d.kind === 'needs').map((d) => d.on);
         return {
           company: company.name,
-          page: `/markets/${company.slug}`,
+          page,
           direct: direct.map((d) => dependencyRow(d, env.ledger)),
           further_upstream: walkFrom(needs, 'upstream', env.ledger),
           note: direct.length ? NOTE : 'No dependency row is recorded for this company.',

@@ -6,6 +6,7 @@
  */
 import Link from '@/components/link';
 
+import { AskAbout } from '@/components/portal/AskAbout';
 import { AtlasBar, AtlasPick } from '@/components/portal/AtlasBar';
 import { AtlasChain } from '@/components/portal/AtlasChain';
 import {
@@ -95,6 +96,7 @@ export function ChainView({
               <ChainHead chain={chain} story={story} />
               <RouteStrip route={route} topic={topic} lens={lens} />
               <MakersLine flow={flow} />
+              <AskAbout name={chain.name} kind="chain" />
             </>
           }
         >

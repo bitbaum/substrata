@@ -147,7 +147,11 @@ export function planLookups(
     calls.push(
       call('trace_dependencies', {
         name: bottleneck ?? company,
-        direction: bottleneck && !company ? 'downstream' : 'upstream',
+        direction: /\bupstream\b/.test(q)
+          ? 'upstream'
+          : /\bdownstream\b/.test(q) || (bottleneck && !company)
+            ? 'downstream'
+            : 'upstream',
       }),
     );
   }
