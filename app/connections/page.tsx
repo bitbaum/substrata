@@ -76,7 +76,7 @@ export default async function Connections({
                 const other = resolveEntity(edge.other);
                 if (!other) return null;
                 return (
-                  <li key={JSON.stringify([edge.other, edge.label, edge.scope, edge.sources])}>
+                  <li key={edge.relationId}>
                     <small>
                       {edge.label} → {other.kind}
                     </small>

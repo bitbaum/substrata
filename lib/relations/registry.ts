@@ -178,15 +178,24 @@ function connectionIndex(): Map<EntityId, Connection[]> {
   };
   for (const relation of allRelations()) {
     const { kind, evidence, sources, quote, scope } = relation;
-    const said = { evidence, sources, ...(quote ? { quote } : {}), ...(scope ? { scope } : {}) };
+    const relationId = JSON.stringify([relation.from, kind, relation.to]);
+    const said = {
+      relationId,
+      evidence,
+      sources,
+      ...(quote ? { quote } : {}),
+      ...(scope ? { scope } : {}),
+    };
     put(relation.from, {
       kind,
+      direction: 'forward',
       other: relation.to,
       label: RELATION_LABEL[kind].forward,
       ...said,
     });
     put(relation.to, {
       kind,
+      direction: 'inverse',
       other: relation.from,
       label: RELATION_LABEL[kind].inverse,
       ...said,
