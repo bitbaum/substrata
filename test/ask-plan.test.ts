@@ -20,6 +20,18 @@ import { listingLine } from '../lib/chat-tools/exposure';
 
 const leads = async () => [];
 
+test('the planner honors explicit trace directions for companies and bottlenecks', () => {
+  for (const [question, direction] of [
+    ['Trace downstream dependencies of ASML', 'downstream'],
+    ['Trace upstream dependencies of EUV lithography scanners', 'upstream'],
+  ]) {
+    const plan = planLookups(question, readerContext({}), {});
+    const trace = plan.calls.find((call) => call.name === 'trace_dependencies');
+    assert.ok(trace, question);
+    assert.equal(JSON.parse(trace.args).direction, direction, question);
+  }
+});
+
 /** A model that asks for a tool on every turn it is offered tools — the worst case. */
 function greedyModel(log: { tools: boolean; system: string }[]): ModelTurn {
   return async ({ messages, tools, onText }) => {

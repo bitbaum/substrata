@@ -7,6 +7,7 @@ import { MARKET_PARTICIPANTS, participantBySlug } from '@/lib/participants';
 import { marketsBy } from '@/lib/links';
 import { companyProfile } from '@/lib/company-profile';
 import { COMPANY_SECTION_IMPORTANCE } from '@/lib/company-sections';
+import { AskAbout } from '@/components/portal/AskAbout';
 import { Page, Shell } from '@/components/portal/Shell';
 import { currentSession } from '@/lib/auth';
 import { database } from '@/lib/db';
@@ -97,7 +98,8 @@ export default async function ParticipantPage({ params }: RouteParams) {
     const identified = identifiedOf(slug);
     const entry = identified ? universeEntry(slug) : undefined;
     const stub = stubOf(slug);
-    if (!stub && !(identified && entry)) notFound();
+    const researchCompany = identified && entry ? identified : stub;
+    if (!researchCompany) notFound();
     return (
       <Shell>
         <Page sections>
@@ -109,10 +111,11 @@ export default async function ParticipantPage({ params }: RouteParams) {
               Markets
             </Link>
           </nav>
+          <AskAbout name={researchCompany.name} kind="company" />
           {identified && entry ? (
             <IdentifiedCompany entity={identified} entry={entry} />
           ) : (
-            <StubCompany entity={stub!} />
+            <StubCompany entity={researchCompany} />
           )}
         </Page>
       </Shell>
@@ -243,6 +246,8 @@ export default async function ParticipantPage({ params }: RouteParams) {
           following={following}
           listed={listed}
         />
+
+        <AskAbout name={p.name} kind="company" />
 
         {!listed && news && <div className="mb-10">{news}</div>}
 
