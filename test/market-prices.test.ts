@@ -198,7 +198,7 @@ test('the Ask gets strings to copy and a line chart chatkit accepts', async () =
 });
 
 import { readFileSync } from 'node:fs';
-import { PRICES_RUN_BUDGET_MS } from '../app/api/cron/prices/route';
+import { PRICES_HARD_DEADLINE_MS, PRICES_RUN_BUDGET_MS } from '../app/api/cron/prices/route';
 
 test('the scheduled prices run enforces a runtime budget within the 300s box wrapper', () => {
   // The box wrapper invokes curl with --max-time 300s; an unbounded run that takes
@@ -258,4 +258,9 @@ test('the scheduled prices run enforces a runtime budget within the 300s box wra
     chain.includes('deps.signal?.aborted'),
     'fetchPrices must check abort signal across adapters and alts',
   );
+});
+
+test('the prices route answers before the timer wrapper gives up', () => {
+  assert.ok(PRICES_HARD_DEADLINE_MS > PRICES_RUN_BUDGET_MS, 'hard stop is after the soft budget');
+  assert.ok(PRICES_HARD_DEADLINE_MS <= 270_000, 'hard stop is well inside the 300s curl limit');
 });
