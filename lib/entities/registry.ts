@@ -6,61 +6,13 @@
  * the assistant, the graph and the profile pages all read this, so they cannot
  * disagree about what exists or what it is called.
  */
-import { DERIVED_SOURCES, ENTITY_SOURCES } from './sources';
-import { isIdentified, isStub, type Entity, type EntityKind } from './types';
+import { directoryIndex, indexOf, labelKey, type EntityIndex } from './directory';
+import { DERIVED_SOURCES } from './sources/derived';
+import type { Entity } from './types';
 
-/**
- * The corpus, built once and indexed.
- *
- * This is derived from static config, so it cannot change within a process, and
- * rebuilding it per call was costing 22ms — on every call, including every one
- * of the lookups below, which then linear-scanned the result. A single entity
- * lookup cost 19ms. That is invisible at 268 entities and fatal at ten times
- * that: the cost is the rebuild multiplied by the scan, so it grows with the
- * square of the corpus while feeling fine right up until it does not.
- *
- * Built eagerly on first use, then served from maps.
- */
-interface EntityIndex {
-  all: Entity[];
-  byId: Map<string, Entity>;
-  byKind: Map<EntityKind, Entity[]>;
-  /** `kind:lowercased name-or-alias-or-key` → entity, for tolerant resolution. */
-  byLabel: Map<string, Entity>;
-}
+export { resolveDirectoryEntity, resolveInDirectory } from './directory';
 
 let index: EntityIndex | null = null;
-
-/**
- * A label as the index keys it: lower case, with the Turkish dotted and
- * dotless i folded to "i" — "Bakır".toUpperCase().toLowerCase() is "bakir",
- * so without this a yearbook name typed in capitals resolves to nothing.
- */
-function labelKey(label: string): string {
-  return label
-    .toLowerCase()
-    .replace(/ı/g, 'i')
-    .replace(/\u0307/g, '');
-}
-
-function indexOf(all: Entity[]): EntityIndex {
-  const byId = new Map<string, Entity>();
-  const byKind = new Map<EntityKind, Entity[]>();
-  const byLabel = new Map<string, Entity>();
-  for (const entity of all) {
-    byId.set(entity.id, entity);
-    const kind = byKind.get(entity.kind);
-    if (kind) kind.push(entity);
-    else byKind.set(entity.kind, [entity]);
-    // First writer wins, so a later alias collision cannot silently displace a
-    // real key — the entity test holds ids unique, aliases are best effort.
-    for (const label of [entity.key, entity.name, ...entity.aka]) {
-      const at = `${entity.kind}:${labelKey(label)}`;
-      if (!byLabel.has(at)) byLabel.set(at, entity);
-    }
-  }
-  return { all, byId, byKind, byLabel };
-}
 
 /**
  * Two passes. The directory first; then the derived sources (company stubs),
@@ -73,7 +25,7 @@ function indexOf(all: Entity[]): EntityIndex {
  */
 function entityIndex(): EntityIndex {
   if (!index) {
-    const directory = ENTITY_SOURCES.flatMap((source) => source.build());
+    const directory = directoryIndex().all;
     index = indexOf(directory);
     const derived = DERIVED_SOURCES.flatMap((source) => source.build());
     if (derived.length) index = indexOf([...directory, ...derived]);
@@ -98,32 +50,6 @@ export function resolveEntity(id: string): Entity | undefined {
 /** Resolve within a kind, tolerating the name as well as the key, via `aka`. */
 export function resolveIn(kind: Entity['kind'], keyOrName: string): Entity | undefined {
   return entityIndex().byLabel.get(`${kind}:${labelKey(keyOrName)}`);
-}
-
-/**
- * The same, but only an entity the corpus profiles: a stub (a firm known only
- * from the relations that name it) does not answer. The graph's producers use
- * this, so the graph a stub is derived from never depends on whether the stubs
- * were built yet.
- */
-export function resolveInDirectory(kind: Entity['kind'], keyOrName: string): Entity | undefined {
-  const hit = resolveIn(kind, keyOrName);
-  return hit && !isDerived(hit) ? hit : undefined;
-}
-
-/**
- * Built in the derived pass (a stub, or a tier B company from lib/universe),
- * so never part of what the graph resolves against: the graph must read the
- * same whether or not the derived pass has run.
- */
-function isDerived(entity: Entity): boolean {
-  return isStub(entity) || isIdentified(entity);
-}
-
-/** Resolve by id, profiled entities only (see `resolveInDirectory`). */
-export function resolveDirectoryEntity(id: string): Entity | undefined {
-  const hit = resolveEntity(id);
-  return hit && !isDerived(hit) ? hit : undefined;
 }
 
 /**

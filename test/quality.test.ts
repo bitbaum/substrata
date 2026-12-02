@@ -40,6 +40,11 @@ const FAILURE_BASELINE: Record<string, number> = {
   'usgs-producers/whole-cells': 5,
   // High-purity quartz, neon, boron: no USGS or EIA world table read yet.
   'usgs-mcs/resource-has-table': 3,
+  // 2026-12-02, recounted on that day's corpus (test/quality-entities.test.ts
+  // recounts them independently). Ratchet: lower as profiles gain a source and
+  // entities gain a sourced relationship; never raise.
+  'entities/profile-sourced': 209,
+  'entities/sourced-relationship': 1270,
 };
 
 const pure = pureResults();

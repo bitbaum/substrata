@@ -120,10 +120,13 @@ box, and add `/api/cron/source` to whatever schedule
 `/opt/_appcron/run.sh` already runs `/api/cron/sweep` on. The generic deploy
 workflow does not do either automatically.
 
-A second leg — a weekly GitHub Actions run of the CLI scripts writing
-`research/evidence.json` / `research/events.json` — was removed on 2026-09-25
-with the scripts and files: it kept a second copy of each queue that went
-stale while the box timers ran. The database queues are the only ones.
+A second leg (a weekly scheduled CI run of the CLI scripts, writing
+`research/evidence.json` and `research/events.json`) was planned, built and
+removed on 2026-09-25 together with the scripts and files: neither file exists
+in the repository now. It kept a second copy of each queue that went stale
+while the box timers ran. The box timers and the database queues are the only
+mechanism. (GitHub Actions is disabled on this repository; the checks and the
+deploy run through the fleet forge and the shared self-host pipeline.)
 
 ## Work log
 

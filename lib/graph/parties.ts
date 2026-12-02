@@ -15,7 +15,7 @@
  * country chapters write it; any other public body is skipped rather than
  * guessed at.
  */
-import { resolveDirectoryEntity, resolveEntity, resolveInDirectory } from '@/lib/entities/registry';
+import { resolveDirectoryEntity, resolveInDirectory } from '@/lib/entities/directory';
 import { aliasEntry } from './aliases';
 import { entityId, type EntityId } from '@/lib/entities/types';
 
@@ -107,7 +107,7 @@ export function resolveParty(
   if (government) {
     const country = government[2]
       ? resolveInDirectory('country', government[2].replace(/^the /i, ''))?.id
-      : context.iso2 && resolveEntity(entityId('country', context.iso2.toLowerCase()))?.id;
+      : context.iso2 && resolveDirectoryEntity(entityId('country', context.iso2.toLowerCase()))?.id;
     return country ? { id: country, minted: false } : { skip: 'public body' };
   }
   if (PUBLIC_BODY.test(name) && !looksLikeOrganisation(name)) return { skip: 'public body' };

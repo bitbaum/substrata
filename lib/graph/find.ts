@@ -15,10 +15,11 @@
  * Every other node that also matched is returned, so the answer can say so
  * rather than silently choose.
  */
-import { resolveInDirectory } from '@/lib/entities/registry';
+import { resolveInDirectory } from '@/lib/entities/directory';
 import { matchKey } from './alias-match';
 import { canonicalId } from './aliases';
-import { graphNode, graphStore, type GraphNode, type GraphStore } from './store';
+import { graphNode } from './node';
+import { graphStore, type GraphNode, type GraphStore } from './store';
 
 export interface FoundNode {
   node: GraphNode;

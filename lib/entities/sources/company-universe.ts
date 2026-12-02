@@ -8,25 +8,14 @@ import { THEMES } from '@/config/universe-themes';
 import { allAreas } from '@/lib/registry/areas';
 import { registeredCompany } from '@/lib/registry/load';
 import { KIND_LABEL } from '@/lib/registry/schema';
-import { universeEntries } from '@/lib/universe/store';
 import type { UniverseEntry } from '@/lib/universe/types';
-import { graphNode } from '@/lib/graph/index';
+import { directoryNode as graphNode } from '@/lib/graph/store';
 import { printedAs } from '@/lib/graph/aliases';
 import { marketHref } from '../../links';
+import { identifiedEntries } from './company-identified';
 import { stubRelations, stubSummary } from './company-stubs';
-import { participantBySlug } from '../../participants';
+
 import { IDENTIFIED_EVIDENCE, entityId, type Entity } from '../types';
-
-/** Admitted tier B entries that are not directory companies. */
-export function identifiedEntries(): UniverseEntry[] {
-  return universeEntries().filter((e) => e.tier === 'B' && !participantBySlug(e.slug));
-}
-
-let slugs: Set<string> | null = null;
-export function identifiedSlugs(): Set<string> {
-  if (!slugs) slugs = new Set(identifiedEntries().map((e) => e.slug));
-  return slugs;
-}
 
 /** A registered company in its own words: what it is, its kind and areas. Null for a migrated row with no summary. */
 function registeredSummary(e: UniverseEntry): string | null {
