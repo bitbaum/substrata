@@ -11,6 +11,12 @@ export const maxDuration = 290;
  */
 export const PRICES_RUN_BUDGET_MS = 200_000;
 export const PRICES_PORTION_MS = 140_000;
+/**
+ * The answer is sent by this time even if work is still stuck (a database call
+ * waiting on a lock does not see the abort signal): curl then gets a reason
+ * instead of timing out at 300s with status 28.
+ */
+export const PRICES_HARD_DEADLINE_MS = 240_000;
 
 /**
  * The daily market-data run, called by a systemd timer through
@@ -32,18 +38,34 @@ export async function POST(request: Request) {
   const signal = request.signal ? AbortSignal.any([request.signal, runTimeout]) : runTimeout;
   const pricesTimeout = AbortSignal.timeout(PRICES_PORTION_MS);
   const pricesSignal = AbortSignal.any([signal, pricesTimeout]);
-  try {
+  let phase = 'prices';
+  const work = (async () => {
     const prices = await fetchAllPrices(
       {},
       { deadline: started + PRICES_PORTION_MS, signal: pricesSignal },
     );
+    phase = 'facts';
     const facts = await refreshMarketFacts({
       deadline: started + PRICES_RUN_BUDGET_MS,
       signal,
     });
     return Response.json({ ok: true, prices, facts });
+  })();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const hardStop = new Promise<Response>((resolve) => {
+    timer = setTimeout(() => {
+      console.error(`market data run still in ${phase} at the hard deadline; answering without it`);
+      resolve(Response.json({ error: 'Market data run stalled.', phase }, { status: 504 }));
+    }, PRICES_HARD_DEADLINE_MS);
+  });
+  try {
+    return await Promise.race([work, hardStop]);
   } catch (error) {
-    console.error('market data run failed', error instanceof Error ? error.name : 'unknown');
+    console.error('market data run failed', phase, error instanceof Error ? error.name : 'unknown');
     return Response.json({ error: 'Market data run failed.' }, { status: 503 });
+  } finally {
+    clearTimeout(timer);
+    // A late rejection after the hard stop must not become an unhandled one.
+    work.catch(() => {});
   }
 }
