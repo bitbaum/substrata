@@ -29,16 +29,42 @@ test('the page keeps its last content clear of the feedback launcher', () => {
 
 // Helvetica advance widths, per 1000 em (the first face in --font-sans).
 const ADV: Record<string, number> = {
-  B: 667, o: 556, t: 278, l: 222, e: 556, n: 556, c: 500, k: 500, s: 500, M: 833, a: 556,
-  p: 556, r: 333, m: 833, d: 556, i: 222, N: 722, w: 722, u: 556, h: 556, y: 500,
+  B: 667,
+  o: 556,
+  t: 278,
+  l: 222,
+  e: 556,
+  n: 556,
+  c: 500,
+  k: 500,
+  s: 500,
+  M: 833,
+  a: 556,
+  p: 556,
+  r: 333,
+  m: 833,
+  d: 556,
+  i: 222,
+  N: 722,
+  w: 722,
+  u: 556,
+  h: 556,
+  y: 500,
 };
 const labelPx = (text: string, size: number, tracking: number) =>
   [...text].reduce((w, ch) => w + ((ADV[ch] ?? 600) * size) / 1000 + tracking * size, 0);
 
 test('every bottom tab label fits its column whole at 320px', () => {
   const tabbar = css('shell-overlays.css');
-  assert.match(tabbar, /\.shell-tabbar\s*\{[^}]*padding:\s*0 0 env\(safe-area-inset-bottom/, 'no side padding');
-  const narrow = /@media \(max-width: 359px\)\s*\{\s*\.shell-tab span\s*\{\s*letter-spacing:\s*(-[\d.]+)em/.exec(tabbar);
+  assert.match(
+    tabbar,
+    /\.shell-tabbar\s*\{[^}]*padding:\s*0 0 env\(safe-area-inset-bottom/,
+    'no side padding',
+  );
+  const narrow =
+    /@media \(max-width: 359px\)\s*\{\s*\.shell-tab span\s*\{\s*letter-spacing:\s*(-[\d.]+)em/.exec(
+      tabbar,
+    );
   assert.ok(narrow, 'a narrow-phone rule tightens the tab label');
   const tracking = Number(narrow[1]);
   assert.ok(tracking >= -0.05, 'tracking stays readable');
