@@ -1,7 +1,7 @@
 import Link from '@/components/link';
 import { Page, Shell } from '@/components/portal/Shell';
 import { resolveEntity } from '@/lib/entities/registry';
-import { connectionsOf } from '@/lib/relations/registry';
+import { mapConnections } from '@/lib/map-connections';
 import { notFound } from 'next/navigation';
 import { EntityIndex } from './EntityIndex';
 import './tree.css';
@@ -30,7 +30,7 @@ export default async function Connections({
     );
   const entity = resolveEntity(params.entity);
   if (!entity) notFound();
-  const edges = connectionsOf(entity.id);
+  const edges = mapConnections(entity.id);
   const relations = [...new Set(edges.map((e) => e.label))].sort();
   const relation = relations.find((r) => r === params.relation);
   const visible = edges.filter((e) => !relation || e.label === relation);

@@ -1,7 +1,7 @@
 import Link from '@/components/link';
 import { allEntities } from '@/lib/entities/registry';
 import { ENTITY_KINDS } from '@/lib/entities/types';
-import { connectionsOf } from '@/lib/relations/registry';
+import { mapConnections } from '@/lib/map-connections';
 
 export function EntityIndex({
   query = '',
@@ -57,7 +57,7 @@ export function EntityIndex({
             >
               <strong>{e.name}</strong>
               <small className="block">
-                {e.kind} · {connectionsOf(e.id).length} connections
+                {e.kind} · {mapConnections(e.id).length} connections
               </small>
             </Link>
           </li>
