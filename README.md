@@ -240,8 +240,8 @@ A non-draft pull request is merged by the fleet forge merge check
 CD is the shared self-host pipeline
 (`bitbaum/loki/.github/workflows/selfhost-deploy.yml`), which waits
 for this commit's CI, builds, rsyncs to bitbaum and health-checks before
-declaring done. Port and hostname come from `scripts/hetzner/apps.conf` in
-loki — the SSOT for what runs on the box.
+declaring done. Port and hostname come from `scripts/hetzner/apps.conf` in the
+`bitbaum/loki` repository (not in this one) — the SSOT for what runs on the box.
 
 ## Take it
 

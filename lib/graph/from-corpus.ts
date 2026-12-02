@@ -19,7 +19,7 @@
  */
 import { FACILITIES } from '@/config/substrata-facilities';
 import { OWNERSHIP, type Holder } from '@/config/substrata-ownership';
-import { resolveInDirectory } from '@/lib/entities/registry';
+import { resolveInDirectory } from '@/lib/entities/directory';
 import { entityId, type EntityId } from '@/lib/entities/types';
 import { holderVerdict } from './holder-kind';
 import { resolveParty } from './parties';

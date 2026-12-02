@@ -1,3 +1,44 @@
+# Substrata
+
+Open-source research on the physical chokepoints behind faster technological
+progress. Live at https://substrata.orangecat.ch (beta). `README.md` has the
+product and the shape of the corpus; this file is for agents working in the repo.
+
+## Run it
+
+Node >= 20 and pnpm (`packageManager` in `package.json`). `pnpm install`, then
+`pnpm run dev` for the Next.js dev server, or `pnpm run build` and
+`pnpm run start`. Database-backed routes need `DATABASE_URL`; the pure corpus
+pages and the tests do not.
+
+## Verify
+
+`pnpm run verify` is the whole gate: format check, type-check, lint,
+file-input check and `pnpm run test` (`node --test` over `test/*.test.ts`).
+Run a single file with `node --import tsx --test test/<name>.test.ts`.
+Data-quality criteria and their ratchet: `config/substrata-quality.ts`,
+`lib/quality/`, `test/quality.test.ts`; the live view is `/data/quality`.
+
+## Repo layout
+
+- `config/` the research corpus and site as data (the source of truth).
+- `research/` committed research files (series, listings, USGS tables, relations).
+- `lib/` joins, stores and engines; `lib/entities` identity, `lib/graph` the
+  sourced relation graph, `lib/relations` directory joins, `lib/quality` checks.
+- `app/` Next.js routes, including `app/api/cron/*` (called by box timers).
+- `components/` UI; `test/` the suite; `scripts/` research, quality and DB tools
+  (`scripts/db/*.sql` migrations); `deploy/systemd/` timer units; `docs/` design
+  and operations notes.
+
+## Deploys
+
+Open a non-draft pull request. The fleet forge check (`forge/verify`) verifies
+it on its merge result and merges it. The push to `main` triggers
+`.github/workflows/deploy.yml`: apply pending DB scripts and timer units, then
+the shared self-host pipeline in `bitbaum/loki` builds, swaps and health-checks
+on the box (see `README.md`, "Deployment"; `docs/operations/data-layer.md`).
+Do not merge by hand.
+
 <!-- fleet:rules:begin — generated from bitbaum/fleet templates/agent-rules.md; edit it there, not here -->
 
 ## Org rules

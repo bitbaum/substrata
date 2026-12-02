@@ -328,6 +328,35 @@ export const QUALITY_DATASETS: readonly QualityDataset[] = [
       consistency: { na: 'No other dataset states the same facts.' },
     },
   },
+  {
+    id: 'entities',
+    label: 'Entity profiles and their connections',
+    files: [
+      'lib/entities/sources/',
+      'config/substrata-relations.ts',
+      'research/usgs-relations.json',
+    ],
+    page: '/connections',
+    freshness: {},
+    criteria: {
+      completeness:
+        'Every entity in the registry has at least one sourced relationship: a relation from the connection index (lib/relations/registry) with a source, or a corpus join whose evidence is "sourced", or a relation in the graph (lib/graph) graded stated or better with a printed source. Counted over all entities, stubs and identified companies included.',
+      correctness: {
+        na: 'An entity row restates what its dataset says; each dataset is held to its own correctness rule above, so re-deriving it here would measure the same thing twice.',
+      },
+      provenance:
+        'Every profile — a directory entity that is neither a stub nor identified-only — lists at least one primary source URL in its sources. A stub or identified-only entity is a pointer, not a profile, and is not held to this rule.',
+      freshness: {
+        na: 'Entities carry no read date of their own; the datasets they are projected from do, and are held to their own age above.',
+      },
+      links: {
+        na: 'The source URLs on profiles are not yet in the link rotation (lib/quality/targets.ts): a gap, tracked by extending the targets, not a limit of the rule.',
+      },
+      consistency: {
+        na: 'Whether an entity agrees with other datasets is measured per dataset above (producers, dependencies, events); this dataset only counts what is sourced.',
+      },
+    },
+  },
 ];
 
 export function qualityDataset(id: string): QualityDataset | undefined {

@@ -25,7 +25,7 @@
  * rule stops the build rather than reaching a page.
  */
 import { RELATIONS } from '@/config/substrata-relations';
-import { resolveDirectoryEntity, resolveEntity } from '@/lib/entities/registry';
+import { resolveDirectoryEntity } from '@/lib/entities/directory';
 import type { EntityId } from '@/lib/entities/types';
 import usgsFile from '@/research/usgs-relations.json';
 import derivedFile from '@/research/derived-relations.json';
@@ -161,15 +161,18 @@ export function graphStore(): GraphStore {
   return store;
 }
 
-/** A node as a page can name it: the directory entity, else the name its source printed. */
-export function graphNode(id: string, s: GraphStore = graphStore()): GraphNode {
-  const entity = resolveEntity(id);
+/**
+ * A node as the directory alone can name it: the profiled entity, else the name
+ * its source printed. The derived company sources use this while they build,
+ * so they never need the full registry (lib/graph/node.ts has that one).
+ */
+export function directoryNode(id: string, s: GraphStore = graphStore()): GraphNode {
   const minted = s.nodes.get(id);
   const profiled = resolveDirectoryEntity(id);
   const kind = id.slice(0, id.indexOf(':'));
   return {
     id: id as EntityId,
-    name: entity?.name ?? minted?.name ?? id.slice(id.indexOf(':') + 1),
+    name: profiled?.name ?? minted?.name ?? id.slice(id.indexOf(':') + 1),
     inDirectory: Boolean(profiled),
     kind,
     iso2: minted?.iso2 ?? (kind === 'country' ? [id.slice(id.indexOf(':') + 1)] : []),

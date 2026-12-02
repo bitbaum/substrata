@@ -15,12 +15,14 @@
  * as operator of …". Its evidence is `stub`, so search ranks it below a
  * profiled company and the page says plainly that no profile is held.
  */
-import { graphNode, graphStore, isCounted, type Relation } from '@/lib/graph/index';
+import { directoryNode as graphNode, graphStore } from '@/lib/graph/store';
+import type { Relation } from '@/lib/graph/types';
+import { isCounted } from '@/lib/graph/validate';
 import { printedAs } from '@/lib/graph/aliases';
 import { countryNameOf } from '@/lib/world/pages';
 import { marketHref } from '../../links';
 import { STUB_EVIDENCE, type Entity, type EntityId } from '../types';
-import { identifiedSlugs } from './company-universe';
+import { identifiedSlugs } from './company-identified';
 
 /** Counted relations touching `id`, both directions, in id order. */
 export function stubRelations(id: string): Relation[] {

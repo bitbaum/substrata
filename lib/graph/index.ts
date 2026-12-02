@@ -5,12 +5,14 @@
  * Design: docs/architecture/2026-10-24-research-systems.md §2–3.
  * How to add an edge: lib/graph/README.md.
  */
-import { graphNode, graphStore, type GraphNode, type GraphStore } from './store';
+import { graphNode } from './node';
+import { graphStore, type GraphNode, type GraphStore } from './store';
 import type { EvidenceGrade, Relation, RelationOrigin, RelationType } from './types';
 import { atLeast, countedShare, isCounted } from './validate';
 
 export type { GraphNode } from './store';
-export { graphNode, graphStore } from './store';
+export { graphStore } from './store';
+export { graphNode } from './node';
 export { atLeast, countedShare, isCounted, relationId } from './validate';
 export * from './types';
 

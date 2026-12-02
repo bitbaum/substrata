@@ -3,6 +3,7 @@
  * what the page computes on each view, and what each scheduled run records.
  */
 import { corpusChecks } from './checks-corpus';
+import { entityChecks } from './checks-entities';
 import { crossChecks } from './checks-cross';
 import { listingChecks } from './checks-listings';
 import { miscChecks } from './checks-misc';
@@ -23,6 +24,7 @@ export function pureResults(now = new Date()): CheckResult[] {
     ...listingChecks(now),
     ...resourceChecks(),
     ...crossChecks(),
+    ...entityChecks(),
     ...placeChecks(),
     ...miscChecks(now),
   ];
