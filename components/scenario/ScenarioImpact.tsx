@@ -38,10 +38,10 @@ export function ExposedTable({ rows }: { rows: ExposedCompany[] }) {
                   <span className="xray-strong">{c.name}</span>
                 )}
               </td>
-              <td>
+              <td data-label="Listing">
                 <Ticker listing={c.listing} compact />
               </td>
-              <td className="xray-how">
+              <td className="xray-how" data-label="How it is exposed">
                 {c.exposures.map((e) => (
                   <span key={`${e.kind}-${e.bottleneck}`} className={`xray-chip is-${e.kind}`}>
                     {EXPOSURE_LABEL[e.kind]} · {e.bottleneck}

@@ -65,7 +65,7 @@ export function DirectHits({
                   {h.bottleneck}
                 </Link>
               </td>
-              <td>
+              <td data-label="Result">
                 <span className={`scenario-status is-${h.status}`}>
                   {h.locationOnly
                     ? h.status === 'no-maker-left'
@@ -82,19 +82,19 @@ export function DirectHits({
                   </span>
                 )}
               </td>
-              <td>
+              <td data-label="Makers lost">
                 <Names names={h.lost} />
               </td>
-              <td>
+              <td data-label="Partly in it">
                 <Names names={h.partial} />
               </td>
-              <td>
+              <td data-label="Makers remaining">
                 {h.remaining.length > 0 && (
                   <Figure method="scenario-propagation">{String(h.remaining.length)}</Figure>
                 )}{' '}
                 <Names names={h.remaining} />
               </td>
-              <td>
+              <td data-label="Parts lost">
                 <Names names={h.partsLost} />
               </td>
             </tr>
