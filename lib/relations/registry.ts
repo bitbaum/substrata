@@ -118,6 +118,7 @@ export function allRelations(): Relation[] {
   for (const programme of RESEARCH_PROGRAMMES) {
     for (const layer of programme.layers) {
       const to = entityId('loop', layer.id);
+      add('includes-loop', entityId('loop', programme.id), to, 'research programme model');
       for (const name of layer.gatedBy) {
         // The loop is the thing everything else serves, so this is the edge that
         // makes the web answer "why does this matter" rather than only "what is

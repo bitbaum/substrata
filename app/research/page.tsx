@@ -60,6 +60,12 @@ export default function ResearchPage() {
             ))}
           </details>
           <div className="mt-5 flex flex-wrap gap-4 text-sm">
+            <Link
+              className="link-target text-accent hover:underline"
+              href={`/connections?entity=loop:${programme.id}`}
+            >
+              Explore {programme.process.name.toLowerCase()} connections →
+            </Link>
             <a
               href={correctionUrl(programme.title)}
               className="text-accent underline-offset-4 hover:underline"

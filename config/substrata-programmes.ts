@@ -68,6 +68,7 @@ export interface Deliverable {
 }
 
 export interface ResearchProgramme {
+  process: { name: string; aliases: string[]; href: string };
   id: string;
   title: string;
   /** The question, in one sentence a reader can disagree with. */
@@ -85,6 +86,11 @@ export interface ResearchProgramme {
 export const RESEARCH_PROGRAMMES: readonly ResearchProgramme[] = [
   {
     id: 'substrate-of-recursion',
+    process: {
+      name: 'Recursive self-improvement',
+      aliases: ['RSI', 'recursive self improvement'],
+      href: '/research',
+    },
     title: 'The substrate of recursion',
     question:
       'Which bottleneck sets the pace of recursive self-improvement — and where in the chain does it bind?',
