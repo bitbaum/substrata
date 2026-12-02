@@ -217,6 +217,10 @@ html {
   color-scheme: dark;
   scroll-padding-top: 8rem;
 }
+/* Focus, tab and #anchor scrolls keep a control clear of the sticky top bar. */
+:is(a, button, input, select, textarea, summary, [tabindex]):not([tabindex='-1']) {
+  scroll-margin-top: calc(var(--spacing-topbar) + 1.5rem);
+}
 html[data-theme='light'] {
   color-scheme: light;
 }
