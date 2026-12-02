@@ -24,6 +24,9 @@
 .shell-page {
   flex: 1;
   min-width: 0;
+  /* The feedback launcher floats bottom-right above the tab bar; the last
+     cards and copy of a page scroll fully clear of it (button + a gap). */
+  padding-bottom: calc(var(--widget-reserve, 0px) + 0.5rem);
 }
 .shell-skip {
   position: absolute;
