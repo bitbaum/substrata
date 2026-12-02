@@ -324,10 +324,23 @@
 .shell-topbar-link {
   display: none;
 }
+/* The actions never shrink or wrap: the search box is the part that gives
+   way (its label ellipsises down to the icon), so "Sign in" stays one line
+   at every width, scrollbar or not. */
 .shell-topbar-end {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.5rem;
+}
+.shell-topbar-end > * {
+  flex-shrink: 0;
+}
+.shell-ask,
+.shell-join,
+.shell-topbar-link,
+.account-menu-summary {
+  white-space: nowrap;
 }
 @media (min-width: 768px) {
   .shell-topbar {

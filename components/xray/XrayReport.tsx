@@ -148,18 +148,18 @@ export function XrayReport({
                     </Link>
                     <span className="xray-sub">{HORIZON_LABEL[r.horizon]}</span>
                   </td>
-                  <td>
+                  <td data-label="Share of weight">
                     <Figure method="xray-weight">{pct(r.weight)}</Figure>
                   </td>
-                  <td>
+                  <td data-label="Binding">
                     <Score r={r} />
                   </td>
-                  <td>
+                  <td data-label={`Pressure · ${data.pressureWindowDays}d`}>
                     <a href={methodHref('net-pressure')} className="xray-pressure">
                       {r.netPressure > 0 ? `+${r.netPressure}` : String(r.netPressure)}
                     </a>
                   </td>
-                  <td className="xray-how">
+                  <td className="xray-how" data-label="Holdings and how">
                     {r.holdings.map((h) => (
                       <span key={h.label} className={`xray-chip is-${h.relation}`}>
                         {h.label} · {RELATION_LABEL[h.relation]}
