@@ -1,6 +1,7 @@
 import { portalTotals } from '@/lib/bottlenecks';
 import { database } from '@/lib/db';
 import { authEnabled } from '@/lib/auth';
+import { releaseCommit } from '@/lib/release';
 import { freeChain, usableChain } from '@bitbaum/ai-kit';
 export const dynamic = 'force-dynamic';
 
@@ -21,10 +22,13 @@ export async function GET() {
   }
   const aiConfigured = usableChain(freeChain('SUBSTRATA'), process.env).length > 0;
   const ok = databaseReady && authEnabled && aiConfigured;
+  // Which build answers; informational only, never part of `ok` or the status.
+  const commit = releaseCommit();
   return Response.json(
     {
       ok,
       service: 'substrata',
+      commit,
       database: databaseReady ? 'ready' : 'unavailable',
       accounts: authEnabled ? 'configured' : 'unavailable',
       ai: aiConfigured ? 'configured; request required to verify availability' : 'unavailable',
