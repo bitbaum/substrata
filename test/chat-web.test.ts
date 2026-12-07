@@ -19,7 +19,7 @@ function env(extra: Record<string, string> = {}): NodeJS.ProcessEnv {
 test('looking up is off unless it is configured, and says which', () => {
   assert.equal(webLookupEnabled(env()), false);
   assert.equal(webLookupEnabled(env({ SEARXNG_URL: '  ' })), false);
-  assert.equal(webLookupEnabled(env({ SEARXNG_URL: 'http://127.0.0.1:8899' })), true);
+  assert.equal(webLookupEnabled(env({ SEARXNG_URL: 'http://127.0.0.1:8888' })), true);
 });
 
 test('a Brave or Tavily key alone also counts — webSearch() will actually use it', () => {
