@@ -54,6 +54,7 @@ export async function POST(request: Request) {
     const outcome = await draftLeads(leads, byokAsk(reader.key), {
       model: byokModelLabel(reader.key),
       budgetMs: BUDGET_MS,
+      signal: request.signal,
     });
     return Response.json({
       drafted: outcome.drafted,

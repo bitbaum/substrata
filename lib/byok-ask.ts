@@ -17,7 +17,7 @@ export function byokModelLabel(config: Pick<ByokConfig, 'vendor' | 'model'>): st
   return `${config.vendor}/${config.model} (reader's key)`;
 }
 
-export function byokAsk(config: ByokConfig): Ask {
+export function byokAsk(config: ByokConfig, timeoutMs = 30_000): Ask {
   const { chain, env, extraHeaders } = byokChain(config, BYOK_SITE);
   if (chain.length === 0) throw new ByokError(config.vendor, 'That key names no model.');
   return async (messages) => {
@@ -28,7 +28,7 @@ export function byokAsk(config: ByokConfig): Ask {
         extraHeaders,
         messages,
         maxTokens: 2_000,
-        timeoutMs: 45_000,
+        timeoutMs,
       });
       return result.text;
     } catch (error) {

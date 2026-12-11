@@ -64,7 +64,7 @@ const last = (path: Dependency[]) => path[path.length - 1];
  * the entries before it, so every sentence is quoted once and the result stays
  * inside the tool budget.
  */
-function walkFrom(starts: string[], direction: 'upstream' | 'downstream', ledger: Ledger) {
+function walkFrom(starts: string[], direction: 'upstream' | 'downstream') {
   const reached = direction === 'upstream' ? upstreamOf(starts) : downstreamOf(starts);
   return reached.slice(0, 7).map((r) => {
     const start = direction === 'upstream' ? r.path[0].from : r.path[0].on;
@@ -105,7 +105,7 @@ export const DEPENDENCY_TOOLS: readonly ChatTool[] = [
           company: company.name,
           page: `/markets/${company.slug}`,
           direct: direct.map((d) => dependencyRow(d, env.ledger)),
-          further_upstream: walkFrom(needs, 'upstream', env.ledger),
+          further_upstream: walkFrom(needs, 'upstream'),
           note: direct.length ? NOTE : 'No dependency row is recorded for this company.',
           not_recorded: direct.length ? undefined : DEPENDENCY_GAPS,
         };
@@ -115,7 +115,7 @@ export const DEPENDENCY_TOOLS: readonly ChatTool[] = [
         bottleneck: b.name,
         page: `/bottlenecks/${b.slug}`,
         direction,
-        reached: walkFrom([b.name], direction, env.ledger),
+        reached: walkFrom([b.name], direction),
         companies_on_it: participants(companiesOn(b.name)),
         note: NOTE,
       };

@@ -22,6 +22,8 @@ import { draftLead, type Ask, type DraftLead, type DraftOutcome } from './event-
 /** A failed look (page unreadable, quote refused) is retried, but not forever. */
 export const MAX_ATTEMPTS = 3;
 const RETRY_AFTER_HOURS = 6;
+/** Minimum remaining milliseconds required to start drafting another lead. */
+export const LEAD_HEADROOM_MS = 40_000;
 
 export interface DraftResult {
   id: string;
@@ -38,6 +40,13 @@ export interface DraftRunOutcome {
   modelCalls: number;
   stopped: string | null;
   results: DraftResult[];
+}
+
+export interface DraftLeadsOptions {
+  model: string;
+  budgetMs?: number;
+  deadline?: number;
+  signal?: AbortSignal;
 }
 
 /**
@@ -108,10 +117,11 @@ async function save(
 export async function draftLeads(
   leads: readonly DraftLead[],
   ask: Ask,
-  { model, budgetMs }: { model: string; budgetMs: number },
+  opts: DraftLeadsOptions,
 ): Promise<DraftRunOutcome> {
   const db = database();
   const started = Date.now();
+  const deadline = opts.deadline ?? started + (opts.budgetMs ?? 100_000);
   const outcome: DraftRunOutcome = {
     drafted: 0,
     unusable: 0,
@@ -128,7 +138,11 @@ export async function draftLeads(
   const known = new Map(EVENTS.map((e) => [e.source, e.id]));
 
   for (const lead of leads) {
-    if (Date.now() - started > budgetMs) {
+    if (opts.signal?.aborted) {
+      outcome.stopped = 'aborted';
+      break;
+    }
+    if (deadline - Date.now() < LEAD_HEADROOM_MS) {
       outcome.stopped = 'time';
       break;
     }
@@ -141,7 +155,7 @@ export async function draftLeads(
       outcome.results.push({ id: lead.id, status: 'duplicate', reason });
       continue;
     }
-    const page = await readPage(lead.url, { timeoutMs: 15_000, maxChars: 60_000 });
+    const page = await readPage(lead.url, { timeoutMs: 10_000, maxChars: 60_000 });
     if (!page.ok) {
       const reason = 'The page could not be fetched.';
       await save(lead, { status: 'could_not_read', reason }, null, null);
@@ -159,7 +173,7 @@ export async function draftLeads(
         error instanceof ByokError ? error.message : 'The model did not answer. Try again later.';
       break;
     }
-    await save(lead, result, page.text, model);
+    await save(lead, result, page.text, opts.model);
     if (result.status === 'drafted') outcome.drafted += 1;
     else outcome.unusable += 1;
     outcome.results.push({ id: lead.id, status: result.status, reason: result.reason });

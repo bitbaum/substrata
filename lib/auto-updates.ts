@@ -16,13 +16,13 @@ import { utcDayKey } from '@bitbaum/ai-kit';
 import { byokAsk, byokModelLabel } from './byok-ask';
 import { openStoredKey } from './byok-vault';
 import { database } from './db';
-import { draftLeads, leadsToDraft } from './event-draft-run';
+import { draftLeads, leadsToDraft, LEAD_HEADROOM_MS } from './event-draft-run';
 import { parseFollows, railsOf } from './follows';
 
 /** Leads per reader per hourly run, so one reader's backlog cannot hold up the next. */
 export const AUTO_DRAFTS_PER_RUN = 5;
 /** The box wrapper gives a run 300 s; stop starting drafts well before. */
-const RUN_BUDGET_MS = 200_000;
+export const RUN_BUDGET_MS = 180_000;
 
 export interface AutoUpdateOutcome {
   readers: number;
@@ -57,14 +57,22 @@ async function optedIn(): Promise<{ actorId: string; topics: unknown }[]> {
   return rows.map((r) => ({ actorId: r.actor_id, topics: r.topics }));
 }
 
-export async function runAutoUpdates(now = new Date()): Promise<AutoUpdateOutcome> {
+export async function runAutoUpdates(
+  now = new Date(),
+  signal?: AbortSignal,
+): Promise<AutoUpdateOutcome> {
   const started = Date.now();
+  const deadline = started + RUN_BUDGET_MS;
   const day = utcDayKey(now);
   const outcome: AutoUpdateOutcome = { readers: 0, drafted: 0, modelCalls: 0, skipped: [] };
 
   for (const reader of await optedIn()) {
-    const left = RUN_BUDGET_MS - (Date.now() - started);
-    if (left < 30_000) {
+    if (signal?.aborted) {
+      outcome.skipped.push('aborted');
+      break;
+    }
+    const left = deadline - Date.now();
+    if (left < LEAD_HEADROOM_MS) {
       outcome.skipped.push('time');
       break;
     }
@@ -86,13 +94,22 @@ export async function runAutoUpdates(now = new Date()): Promise<AutoUpdateOutcom
     if (leads.length === 0) continue;
     const result = await draftLeads(leads, byokAsk(key), {
       model: byokModelLabel(key),
-      budgetMs: left - 20_000,
+      deadline,
+      signal,
     });
     await addToday(reader.actorId, day, result.modelCalls);
     outcome.drafted += result.drafted;
     outcome.modelCalls += result.modelCalls;
     // A refusal is the reader's vendor talking; it ends THEIR turn, not the run.
-    if (result.stopped) outcome.skipped.push('a reader key refused');
+    if (result.stopped === 'time') {
+      outcome.skipped.push('time');
+      break;
+    } else if (result.stopped === 'aborted') {
+      outcome.skipped.push('aborted');
+      break;
+    } else if (result.stopped) {
+      outcome.skipped.push('a reader key refused');
+    }
   }
   return outcome;
 }
