@@ -24,6 +24,10 @@ name: Re-check data
 #                                because OpenFIGI's keyless search allows five a
 #                                minute — so it runs on the monthly schedule and
 #                                on a dispatch only when asked (input `listings`).
+#   universe.ts                  fund holdings, EDGAR, GLEIF, Wikidata into
+#                                research/universe.json (45-day limit). After the
+#                                listings, which it reads. Until 2026-12 this ran
+#                                only by hand, and main went red by the calendar.
 #
 # Where the result goes: a dispatch with `branch` set commits onto that branch
 # (so a PR that needs fresh data gets it); otherwise onto a new branch
@@ -98,6 +102,9 @@ jobs:
       - name: Listings
         if: github.event_name == 'schedule' || inputs.listings
         run: pnpm run research:listings 2>&1 | tee -a report.txt
+
+      - name: Company universe
+        run: pnpm exec tsx scripts/research/universe.ts 2>&1 | tee -a report.txt
 
       - name: Report
         run: |

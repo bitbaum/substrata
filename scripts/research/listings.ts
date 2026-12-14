@@ -245,7 +245,9 @@ async function main() {
     );
     writeFileSync(OUT, `${JSON.stringify({ version: 1, checkedOn: today, listings }, null, 2)}\n`);
   }
-  writeFileSync(OUT, `${JSON.stringify({ version: 1, checkedOn: today, listings }, null, 2)}\n`);
+  // --revalidate searched nothing, so it may not claim the file was checked today.
+  const checkedOn = mode === 'revalidate' ? previous.checkedOn : today;
+  writeFileSync(OUT, `${JSON.stringify({ version: 1, checkedOn, listings }, null, 2)}\n`);
 }
 
 void main();
