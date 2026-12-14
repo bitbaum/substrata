@@ -224,7 +224,9 @@ export const DATASETS: readonly Dataset[] = [
     id: 'listings',
     label: 'Tickers and listings',
     file: 'research/listings.json',
-    refresh: 'pnpm run research:listings -- --revalidate',
+    // The full search (~70 min): --revalidate re-applies the rule to stored rows
+    // without searching again, so it moves no row's date.
+    refresh: 'pnpm run research:listings',
     checkedOn: day(listings.checkedOn),
     maxAgeDays: 30,
   },
