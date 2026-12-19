@@ -2,28 +2,21 @@
  * Fetching the science feeds into research_science_items.
  *
  * A run takes the bottlenecks searched longest ago and queries every source
- * for each. The free tiers set the pace: OpenAlex allows about a hundred
- * unkeyed calls a day and each bottleneck costs two, so a bottleneck is
- * searched at most once every REFRESH_HOURS; arXiv asks for three seconds
- * between requests. Requires scripts/db/007-science-pipeline.sql.
+ * for each (`collect` in @bitbaum/sciencekit, which keeps each source's pace).
+ * The free tiers set the rhythm: OpenAlex allows about a hundred unkeyed calls
+ * a day and each bottleneck costs two, so a bottleneck is searched at most once
+ * every REFRESH_HOURS. Requires scripts/db/007-science-pipeline.sql.
  */
-import { SCIENCE_QUERIES, type ScienceQuery } from '@/config/substrata-pipeline';
+import { collect } from '@bitbaum/sciencekit';
+import { SCIENCE_QUERIES } from '@/config/substrata-pipeline';
 import { database } from './db';
 import { MIN_RELEVANCE, placeItem, relevance, titleKey, type ScienceItem } from './science';
-import { USER_AGENT, arxivUrl, openAlexUrl, parseArxiv, parseOpenAlex } from './science-sources';
-import {
-  USASPENDING_URL,
-  nsfUrl,
-  openAireUrl,
-  parseNsf,
-  parseOpenAire,
-  parseUsaSpending,
-  usaSpendingBody,
-} from './science-grants';
 
 export const BOTTLENECKS_PER_RUN = 2;
 export const REFRESH_HOURS = 20;
-const ARXIV_GAP_MS = 3_100;
+
+/** Who is asking, sent to every source (OpenAlex's polite pool asks for an address). */
+const IDENTITY = { contact: 'cato@orangecat.ch', name: 'Substrata science pipeline' };
 
 /**
  * Stop starting new bottlenecks after this long; the box wrapper allows 300s.
@@ -35,129 +28,6 @@ export const SCIENCE_RUN_BUDGET_MS = 200_000;
 export interface FetchScienceOptions {
   budgetMs?: number;
   signal?: AbortSignal;
-}
-
-function timeoutSignal(timeoutMs: number, parentSignal?: AbortSignal): AbortSignal {
-  const timeout = AbortSignal.timeout(timeoutMs);
-  return parentSignal ? AbortSignal.any([parentSignal, timeout]) : timeout;
-}
-
-/** One retry: the grant APIs drop a request now and then under no load at all. */
-async function get(
-  url: string,
-  init: RequestInit = {},
-  tries = 2,
-  signal?: AbortSignal,
-  timeoutMs = 15_000,
-): Promise<Response> {
-  try {
-    const response = await fetch(url, {
-      ...init,
-      headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', ...init.headers },
-      signal: timeoutSignal(timeoutMs, signal),
-    });
-    if (!response.ok) throw new Error(`${new URL(url).hostname} ${response.status}`);
-    return response;
-  } catch (error) {
-    if (tries <= 1 || signal?.aborted) throw error;
-    await new Promise((r) => setTimeout(r, 2_000));
-    return get(url, init, tries - 1, signal, timeoutMs);
-  }
-}
-
-/** Every source for one bottleneck. A source that fails is named, and the others still count. */
-export async function collect(
-  q: ScienceQuery,
-  now: Date = new Date(),
-  options: { signal?: AbortSignal; remainingMs?: () => number } = {},
-): Promise<{ items: ScienceItem[]; failed: string[] }> {
-  const failed: string[] = [];
-  const attempt = async (name: string, run: () => Promise<ScienceItem[]>) => {
-    if (options.signal?.aborted || (options.remainingMs && options.remainingMs() < 1_000)) {
-      return [];
-    }
-    try {
-      return await run();
-    } catch (error) {
-      failed.push(`${name} (${error instanceof Error ? error.message.slice(0, 60) : 'error'})`);
-      return [];
-    }
-  };
-  const reqTimeout = () => Math.min(15_000, options.remainingMs ? options.remainingMs() : 15_000);
-  const batches = await Promise.all([
-    attempt('openalex', async () => [
-      ...parseOpenAlex(
-        await (
-          await get(openAlexUrl(q, now, 'recent'), {}, 2, options.signal, reqTimeout())
-        ).json(),
-      ),
-      ...parseOpenAlex(
-        await (await get(openAlexUrl(q, now, 'cited'), {}, 2, options.signal, reqTimeout())).json(),
-      ),
-    ]),
-    attempt('nsf', async () => {
-      const out: ScienceItem[] = [];
-      for (const phrase of q.phrases) {
-        if (options.signal?.aborted || (options.remainingMs && options.remainingMs() < 1_000))
-          break;
-        out.push(
-          ...parseNsf(
-            await (await get(nsfUrl(phrase, now), {}, 2, options.signal, reqTimeout())).json(),
-          ),
-        );
-      }
-      return out;
-    }),
-    attempt('openaire', async () => {
-      const out: ScienceItem[] = [];
-      for (const phrase of q.phrases) {
-        if (options.signal?.aborted || (options.remainingMs && options.remainingMs() < 1_000))
-          break;
-        out.push(
-          ...parseOpenAire(
-            await (await get(openAireUrl(phrase, now), {}, 2, options.signal, reqTimeout())).json(),
-          ),
-        );
-      }
-      return out;
-    }),
-    attempt('doe', async () =>
-      parseUsaSpending(
-        await (
-          await get(
-            USASPENDING_URL,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: usaSpendingBody(q, now),
-            },
-            2,
-            options.signal,
-            reqTimeout(),
-          )
-        ).json(),
-      ),
-    ),
-  ]);
-  // arXiv last and alone: it is the one source that asks for a pause.
-  const arxiv =
-    options.signal?.aborted || (options.remainingMs && options.remainingMs() < 4_000)
-      ? []
-      : await attempt('arxiv', async () => {
-          await new Promise((r) => setTimeout(r, ARXIV_GAP_MS));
-          return parseArxiv(
-            await (
-              await get(
-                arxivUrl(q),
-                { headers: { Accept: 'application/atom+xml' } },
-                2,
-                options.signal,
-                reqTimeout(),
-              )
-            ).text(),
-          );
-        });
-  return { items: [...batches.flat(), ...arxiv], failed };
 }
 
 export interface ScienceRun {
@@ -250,7 +120,13 @@ export async function fetchScience(
   for (const name of names) {
     if (Date.now() - started > budgetMs || signal?.aborted) break;
     const q = SCIENCE_QUERIES[name];
-    const { items, failed } = await collect(q, now, { signal, remainingMs: remaining });
+    const { items, failed } = await collect(q, {
+      ...IDENTITY,
+      now,
+      signal,
+      remainingMs: remaining,
+      apiKey: process.env.OPENALEX_API_KEY,
+    });
     outcome.fetched += items.length;
     outcome.failed.push(...failed.map((f) => `${name}: ${f}`));
     for (const item of items) {

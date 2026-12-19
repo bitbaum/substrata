@@ -52,6 +52,7 @@
     "@bitbaum/design-tokens": "^1.7.1",
     "@bitbaum/geo-kit": "^0.8.1",
     "@bitbaum/mail-kit": "^0.4.0",
+    "@bitbaum/sciencekit": "^0.1.0",
     "@bitbaum/searchkit": "^0.2.3",
     "@bitbaum/threadkit": "^0.1.2",
     "@bitbaum/whenkit": "^0.3.3",
