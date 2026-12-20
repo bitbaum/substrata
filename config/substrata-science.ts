@@ -16,6 +16,7 @@
  * the coverage universe, so this file cannot quietly invent a constraint.
  *
  * Created: 2026-09-15
+ * Re-judged: 2026-12-20 (every hand-written row, against current sources)
  */
 
 import type { IndustryId, TechnologyId } from './substrata-taxonomy';
@@ -63,7 +64,8 @@ export interface ScienceEntry {
   judgedOn: string;
 }
 
-const ON = '2026-09-15';
+// Every hand-written row was re-judged against current sources on this date.
+const ON = '2026-12-20';
 
 export const SCIENCE: readonly ScienceEntry[] = [
   {
@@ -87,11 +89,11 @@ export const SCIENCE: readonly ScienceEntry[] = [
     ],
     readiness: 6,
     readinessWhy:
-      'Canon commercialised the FPA-1200NZ2C in October 2023 and shipped one to the Texas Institute for Electronics in 2024, at 14 nm minimum linewidth — equivalent to a 5 nm node. That is a real machine doing real patterning, but not volume logic production: throughput, defectivity and the supply of 1:1 imprint masks are the open questions, and a stamp touching the wafer fails differently from light.',
-    source: 'https://global.canon/en/news/2023/20231013.html',
+      'Canon commercialised the FPA-1200NZ2C in October 2023 and shipped one to the Texas Institute for Electronics in 2024, at 14 nm minimum linewidth — equivalent to a 5 nm node. That is a real machine doing real patterning, but not volume logic production: throughput, defectivity and the supply of 1:1 imprint masks are the open questions, and a stamp touching the wafer fails differently from light. In July 2026 Canon said it had moved to production validation on customer wafers under line-like conditions; no chipmaker has announced volume production on it.',
+    source: 'https://global.canon/en/ir/conference/pdf/conf2026q2e-note.pdf',
     nextMilestone:
       'A logic or memory maker putting NIL into volume production on a product line, rather than a research institute or a pilot.',
-    judgedOn: '2026-09-18',
+    judgedOn: ON,
   },
   {
     id: 'amorphous-transformer-cores',
@@ -114,7 +116,7 @@ export const SCIENCE: readonly ScienceEntry[] = [
       'https://library.e.abb.com/public/f28b7caf32af14e8c1257a25002f2717/40-47%202m221_EN_72dpi.pdf',
     nextMilestone:
       'An amorphous core qualified in a large power transformer rather than a distribution unit, which is the class the queue is actually for.',
-    judgedOn: '2026-09-18',
+    judgedOn: ON,
   },
   {
     id: 'hts-fusion-magnets',
@@ -160,9 +162,9 @@ export const SCIENCE: readonly ScienceEntry[] = [
     ],
     readiness: 6,
     readinessWhy:
-      'Designs are licensed or in licensing and first units are under construction; none is yet delivering power at scale in a Western market.',
+      'Designs are licensed or in licensing and first units are under construction; none is yet delivering power in a Western market. The furthest along, the first BWRX-300 at Darlington, will miss its October 2030 date and its budget, OPG said with its third-quarter 2026 results, and is being reassessed.',
     source:
-      'https://www.energy.gov/ne/articles/nrc-dockets-construction-permit-application-tva-small-modular-reactor',
+      'https://www.nucnet.org/news/opg-begins-comprehensive-assessment-as-canada-smr-project-faces-delays-and-budget-overruns-11-4-2026',
     nextMilestone: 'A commercial unit delivering power to a datacentre-scale load.',
     judgedOn: ON,
   },
@@ -202,11 +204,11 @@ export const SCIENCE: readonly ScienceEntry[] = [
           'A second chemical route to the same step, from a different and less concentrated supply base.',
       },
     ],
-    readiness: 6,
+    readiness: 7,
     readinessWhy:
-      'Demonstrated on production-class tools and being qualified; qualification is per process and per factory, which is the slow part.',
+      'Scored 6 until re-read: a leading memory maker chose it as the production tool of record for its most advanced DRAM in 2025. Logic is still research (28 nm pitch at imec; a 2026 IBM programme for beyond 1 nm), and qualification is per process and per factory, which is the slow part.',
     source:
-      'https://investor.lamresearch.com/2025-01-14-Lam-Research-Establishes-28nm-Pitch-in-High-Resolution-Patterning-Through-Dry-Photoresist-Technology',
+      'https://www.prnewswire.com/news-releases/breakthrough-euv-dry-photoresist-technology-from-lam-research-adopted-by-leading-memory-manufacturer-302363785.html',
     nextMilestone: 'A leading-edge node qualifying it for a production layer.',
     judgedOn: ON,
   },
@@ -231,8 +233,9 @@ export const SCIENCE: readonly ScienceEntry[] = [
     ],
     readiness: 7,
     readinessWhy:
-      'In production for some image sensors and logic stacks; ramping for memory stacks.',
-    source: 'https://www.sony-semicon.com/en/feature/2022120204.html',
+      'In production for some image sensors and logic stacks. Memory has slipped, not ramped: SK hynix keeps its existing bonding for HBM4E and points hybrid bonding at HBM5, which analysts place around 2029–2030.',
+    source:
+      'https://www.igorslab.de/en/sk-hynix-delays-hybrid-bonding-hbm4e-mr-muf-hbm5-turning-point/',
     nextMilestone: 'A memory generation shipping in volume on hybrid bonding.',
     judgedOn: ON,
   },
@@ -272,9 +275,8 @@ export const SCIENCE: readonly ScienceEntry[] = [
     ],
     readiness: 8,
     readinessWhy:
-      'In production at several makers and expanding; the market is currently oversupplied rather than short.',
-    source:
-      'https://www.wolfspeed.com/company/news-events/news/wolfspeed-announces-the-commercial-launch-of-200mm-silicon-carbide-materials-portfolio-unlocking-the-industrys-ability-to-manufacture-at-scale/',
+      'In production at several makers; Infineon moved its Wolfspeed supply from 150 mm to 200 mm in October 2026. Supply is ample rather than short, and Wolfspeed reports substrate prices pressed by Chinese competition.',
+    source: 'https://www.infineon.com/press-release/2026/infpr202610-008',
     nextMilestone: 'Whether 300 mm follows, and whether demand returns to absorb the capacity.',
     judgedOn: ON,
   },
@@ -340,11 +342,11 @@ export const SCIENCE: readonly ScienceEntry[] = [
         mechanism: 'Cuts demand per factory and decouples supply from one region’s steel industry.',
       },
     ],
-    readiness: 6,
+    readiness: 7,
     readinessWhy:
-      'Scored 8 here until the source was read. Two years after the shortage, a leading memory maker was still calling its own system an industry first, recovering 72.7% with 77% as a target — which is a working pilot at one firm, not an industry that has adopted it.',
+      'Raised from 6 in December 2026: Samsung commercialised recovery at its Pyeongtaek P4 fab, aiming to reuse more than 80% of its neon, and plans it for further lines. Earlier: scored 8 here until the source was read. Two years after the shortage, a leading memory maker was still calling its own system an industry first, recovering 72.7% with 77% as a target — which was a working pilot at one firm. Two makers running it in production fabs is not yet an industry.',
     source:
-      'https://news.skhynix.com/en/sk-hynix-teams-up-with-local-partners-to-develop-pioneering-neon-gas-recycling-tech/',
+      'https://www.gasworld.com/story/samsung-ramps-up-neon-recycling-to-strengthen-supply-security/2263649.article/',
     nextMilestone:
       'Whether recycling holds through the next demand step, or the 2022 squeeze repeats.',
     judgedOn: ON,
