@@ -10,8 +10,14 @@ import { NOT_SEARCHED_WHY, SCIENCE_QUERIES, stageForReadiness } from '../config/
 import { SCIENCE } from '../config/substrata-science';
 import { BOTTLENECKS } from '../lib/bottlenecks';
 import { MIN_RELEVANCE, placeItem, relevance, titleKey, type ScienceItem } from '../lib/science';
-import { invertedToText, parseArxiv, parseOpenAlex } from '../lib/science-sources';
-import { parseNsf, parseOpenAire, parseUsaSpending } from '../lib/science-grants';
+import {
+  invertedToText,
+  parseArxiv,
+  parseNsf,
+  parseOpenAire,
+  parseOpenAlex,
+  parseUsaSpending,
+} from '@bitbaum/sciencekit';
 import { funnelFor, judgementsFor, matchDirectory } from '../lib/science-pipeline';
 import { cellStatus } from '../components/science/StageBar';
 import { scienceItems } from '../lib/desk-science';
