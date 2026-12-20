@@ -38,6 +38,9 @@ importers:
       '@bitbaum/mail-kit':
         specifier: ^0.4.0
         version: 0.4.0
+      '@bitbaum/sciencekit':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@bitbaum/searchkit':
         specifier: ^0.2.4
         version: 0.2.4(react@19.3.1)
@@ -398,6 +401,10 @@ packages:
     peerDependenciesMeta:
       nodemailer:
         optional: true
+
+  '@bitbaum/sciencekit@0.1.0':
+    resolution: {integrity: sha512-sq7Y7i7cVhVQQ7SqqEGXgWYBXZ0FaxTEbMcIdNvAXz55ILoXm6gduF020F4zgneV2cZ4+gAm+/JIzE4A3JV0eA==}
+    engines: {node: '>=20'}
 
   '@bitbaum/searchkit@0.2.4':
     resolution: {integrity: sha512-swZA3604+48e97ARPnp4RACUS4/b1ckQXAxG0pkrnKoJFqTVuYPLIVIRBUjdth/dWNoDi6qp649WmXMeISkBHg==}
@@ -3541,6 +3548,8 @@ snapshots:
   '@bitbaum/listkit@0.2.3': {}
 
   '@bitbaum/mail-kit@0.4.0': {}
+
+  '@bitbaum/sciencekit@0.1.0': {}
 
   '@bitbaum/searchkit@0.2.4(react@19.3.1)':
     optionalDependencies:

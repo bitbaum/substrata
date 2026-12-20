@@ -1,15 +1,32 @@
 /**
- * Science pipeline items: the shape every feed is parsed into, how an item is
- * judged relevant to a bottleneck, and which pipeline stage it is evidence
- * for. Pure, so the rules are tests rather than impressions of a page.
+ * Science pipeline items: which pipeline stage an item is evidence for, and
+ * how a source or kind is named on a page. Pure, so the rules are tests rather
+ * than impressions of a page.
  *
- * The fetch and the table are `lib/science-store.ts`; the parsers per source
- * are `lib/science-sources.ts`.
+ * The item shape, the parsers per source, the fetch and the relevance rules
+ * are `@bitbaum/sciencekit` (moved there from here, December 2026); the table
+ * is `lib/science-store.ts`.
  */
-import type { PipelineStage, ScienceQuery } from '@/config/substrata-pipeline';
+import type { PipelineStage } from '@/config/substrata-pipeline';
+import {
+  mentions,
+  normalise,
+  type ScienceItem as KitItem,
+  type ScienceSource,
+} from '@bitbaum/sciencekit';
 
-export const SCIENCE_SOURCES = ['openalex', 'arxiv', 'nsf', 'openaire', 'doe'] as const;
-export type ScienceSource = (typeof SCIENCE_SOURCES)[number];
+export {
+  MIN_RELEVANCE,
+  SCIENCE_SOURCES,
+  normalise,
+  relevance,
+  snippet,
+  titleKey,
+  type Institution,
+  type ItemKind,
+  type Relevance,
+  type ScienceSource,
+} from '@bitbaum/sciencekit';
 
 export const SOURCE_LABEL: Record<ScienceSource, string> = {
   openalex: 'OpenAlex',
@@ -19,103 +36,18 @@ export const SOURCE_LABEL: Record<ScienceSource, string> = {
   doe: 'US DOE, via USAspending',
 };
 
-export type ItemKind = 'paper' | 'preprint' | 'grant' | 'patent';
-
-export const KIND_LABEL: Record<ItemKind, string> = {
+export const KIND_LABEL: Record<KitItem['kind'], string> = {
   paper: 'Paper',
   preprint: 'Preprint',
   grant: 'Grant',
   patent: 'Patent',
 };
 
-export interface Institution {
-  name: string;
-  /** As the source types it: OpenAlex says "education", "company", "facility"… */
-  type: string | null;
-  country: string | null;
-}
-
-export interface ScienceItem {
-  /** Source-scoped id: "openalex:W123", "arxiv:2609.01234", "nsf:2412345". */
-  id: string;
-  source: ScienceSource;
-  kind: ItemKind;
-  title: string;
-  abstract: string;
-  venue: string | null;
-  year: number | null;
-  /** ISO date, as the source reports it. */
-  publishedOn: string | null;
-  url: string;
-  doi: string | null;
-  pdfUrl: string | null;
-  /** As reported by the source on the day it was fetched. Null where the source has none. */
-  citations: number | null;
-  institutions: Institution[];
-  funder: string | null;
-  /** The funding programme or scheme, where the source names one ("SBIR Phase II", "HORIZON-RIA"). */
-  programme: string | null;
-  amount: number | null;
-  currency: string | null;
-}
-
-/** Lower case, punctuation to spaces: "Nd-Fe-B" and "Nd Fe B" read the same. */
-export function normalise(text: string): string {
-  return ` ${text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()} `;
-}
-
-function has(haystack: string, phrase: string): boolean {
-  const needle = normalise(phrase);
-  if (needle.trim().length === 0) return false;
-  // A plural still names the thing: "coated conductors" is about coated conductor.
-  const stem = needle.trimEnd();
-  return [needle, `${stem}s `, `${stem}es `].some((form) => haystack.includes(form));
-}
-
-export interface Relevance {
-  score: number;
-  matched: string[];
-}
-
 /**
- * How strongly an item is about a bottleneck: 3 per query phrase in the title,
- * 1 per phrase in the abstract, 1 per context word in the title. Kept at 2 or
- * more — one phrase in the abstract alone is how an astrophysics preprint
- * about "extreme ultraviolet" emission lands under lithography.
+ * An item as Substrata keeps it: the package's shape without `authors`, which
+ * the table has no column for.
  */
-export function relevance(
-  item: Pick<ScienceItem, 'title' | 'abstract'>,
-  q: ScienceQuery,
-): Relevance {
-  const title = normalise(item.title);
-  const abstract = normalise(item.abstract);
-  let score = 0;
-  const matched: string[] = [];
-  for (const phrase of q.phrases) {
-    const inTitle = has(title, phrase);
-    const inAbstract = has(abstract, phrase);
-    if (inTitle) score += 3;
-    if (inAbstract) score += 1;
-    if (inTitle || inAbstract) matched.push(phrase);
-  }
-  for (const word of q.context) {
-    if (has(title, word)) score += 1;
-  }
-  // A word that marks another field using the same phrase ("hybrid bonding" in welding).
-  if ((q.exclude ?? []).some((word) => has(title, word) || has(abstract, word)))
-    return { score: 0, matched };
-  return { score, matched };
-}
-
-export const MIN_RELEVANCE = 2;
-
-/** One key per work, across sources: a preprint and its journal version share a title. */
-export function titleKey(title: string): string {
-  return normalise(title).trim().split(' ').slice(0, 14).join(' ');
-}
+export type ScienceItem = Omit<KitItem, 'authors'>;
 
 const LAB = [
   'we demonstrate',
@@ -160,7 +92,7 @@ export function placeItem(
   item: Pick<ScienceItem, 'kind' | 'source' | 'title' | 'abstract' | 'programme' | 'institutions'>,
 ): StagePlacement {
   const text = normalise(`${item.title} ${item.abstract} ${item.programme ?? ''}`);
-  const any = (words: string[]) => words.find((w) => has(text, w));
+  const any = (words: string[]) => words.find((w) => mentions(text, w));
   if (item.kind === 'patent') return { stage: 'applied', why: 'A patent claims an invention.' };
   if (item.kind === 'grant') {
     if (/\b(sbir|sttr)\b.*\bphase (ii|2)\b|\bphase (ii|2)\b/.test(text))
@@ -179,11 +111,4 @@ export function placeItem(
   const lab = any(LAB);
   if (lab) return { stage: 'applied', why: `Says "${lab.trim()}".` };
   return { stage: 'fundamental', why: 'No laboratory or pilot wording.' };
-}
-
-/** A first slice of an abstract that ends on a word. */
-export function snippet(text: string, max = 280): string {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  if (clean.length <= max) return clean;
-  return `${clean.slice(0, clean.lastIndexOf(' ', max)).replace(/[,;:.]$/, '')}…`;
 }
