@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
 import { defineBackOffice, prepared, screenOf, type Provider } from '@bitbaum/adminkit';
+import { numbersScreen, usageReport } from '@bitbaum/adminkit/numbers';
+import { Numbers } from '@bitbaum/adminkit/numbers/react';
 import { backOfficePage } from '@bitbaum/adminkit/react';
 import { freeChain, usableChain } from '@bitbaum/ai-kit';
 
@@ -7,17 +9,18 @@ import Link from '@/components/link';
 import { Page, Shell } from '@/components/portal/Shell';
 import { mailConfigured } from '@/lib/auth';
 import { portalTotals } from '@/lib/bottlenecks';
-import { database } from '@/lib/db';
+import { accountsDatabase, database } from '@/lib/db';
 import { reviewQueue } from '@/lib/event-draft-store';
 import { access, caller, signedIn } from '@/lib/manage/access';
 import { accounts, aiThisMonth, asking, thumbsDown } from '@/lib/manage/data';
+import { usageFacts } from '@/lib/manage/usage';
 import { SITE } from '@/lib/site';
 import { invite, remove, revoke } from '../actions';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Manage', robots: { index: false, follow: false } };
 
-const office = defineBackOffice({ product: SITE.name });
+const office = defineBackOffice({ product: SITE.name, screens: [numbersScreen(SITE.name)] });
 const BASE = '/manage';
 const query = (text: string, params?: unknown[]) => database().query(text, params);
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
@@ -194,6 +197,14 @@ export default async function Manage({
           },
         ],
       };
+    },
+    own: {
+      numbers: async () => {
+        const facts = await usageFacts(query, (text, params) =>
+          accountsDatabase().query(text, params),
+        ).catch(() => null);
+        return <Numbers report={facts && usageReport(facts, new Date())} base={BASE} Link={Link} />;
+      },
     },
   });
   if (!page) notFound();

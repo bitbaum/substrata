@@ -5,11 +5,14 @@ import { PGlite } from '@electric-sql/pglite';
 import { createManagers, isNamedOwner } from '@bitbaum/accountkit/auth/managers';
 
 import { accounts, aiThisMonth, asking, thumbsDown } from '../lib/manage/data';
+import { usageFacts } from '../lib/manage/usage';
 
 /** The back office's files applied twice to a real in-memory Postgres (every one must be re-runnable). */
 async function setUp() {
   const pg = new PGlite();
   for (const name of [
+    '001-research-service.sql',
+    '005-desk.sql',
     '008-ai-spend.sql',
     '015-chat-review.sql',
     '017-accounts.sql',
@@ -75,5 +78,22 @@ test('empty tables are zeroes, not errors', async () => {
   assert.deepEqual(await accounts(query), { now: 0, before: 0, all: 0 });
   assert.deepEqual(await aiThisMonth(query), { calls: 0, held: 0 });
   assert.deepEqual(await thumbsDown(query), []);
+  await pg.close();
+});
+
+test('the Numbers screen has everybody with an account, and acts that name nobody', async () => {
+  const { pg, query } = await setUp();
+  await pg.exec(`INSERT INTO users (id, email, name) VALUES ('r', 'r@example.org', 'Reader')`);
+  await pg.exec(`INSERT INTO chat_turns (id, conversation_id, role, content, failed) VALUES
+    (gen_random_uuid(), gen_random_uuid(), 'user', 'Who makes helium?', false),
+    (gen_random_uuid(), gen_random_uuid(), 'assistant', 'Few do.', false)`);
+  await pg.exec(`INSERT INTO research_desk_marks VALUES ('r', 'event:1', 'saved')`);
+  const facts = await usageFacts(query, query);
+  assert.equal(facts.people[0]?.name, 'Reader');
+  assert.deepEqual(facts.use.map(({ actor, what, times }) => [actor, what, times]).sort(), [
+    [null, 'Asked a question', 1],
+    [null, 'Marked something saved on their desk', 1],
+  ]);
+  assert.doesNotMatch(JSON.stringify(facts.use), /helium|event:1/);
   await pg.close();
 });
