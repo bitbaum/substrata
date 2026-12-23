@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { authSchema } from '@bitbaum/accountkit/auth/schema';
 import { isDeliverable } from '@bitbaum/accountkit/auth';
+import { isStaff } from '@bitbaum/accountkit/auth/roles';
 import { createAuthRuntime } from '@bitbaum/accountkit/auth/next';
 import { createAuthMailer } from '@bitbaum/accountkit/auth/mail';
 import { accountsDatabase } from './db';
@@ -57,11 +58,20 @@ export const authEnabled = authStatus().ready;
 export interface SubstrataSession {
   /** The id every desk, follow and saved key uses (see above). */
   actorId: string;
+  /** What this person is here (accountkit's roles): `admin` and `staff` run Substrata. */
+  role: unknown;
   user: { name: string | null; email: string | null; image: string | null };
 }
 
-export function isReviewer(actorId: string | undefined) {
-  return !!actorId && (process.env.SUBSTRATA_REVIEWER_ACTOR_IDS ?? '').split(',').includes(actorId);
+/**
+ * Who may decide on leads at /review: everybody who runs Substrata (/manage),
+ * and the accounts named in SUBSTRATA_REVIEWER_ACTOR_IDS from before there
+ * was a back office.
+ */
+export function isReviewer(who: { actorId: string; role: unknown } | null | undefined): boolean {
+  if (!who?.actorId) return false;
+  if (isStaff(who.role)) return true;
+  return (process.env.SUBSTRATA_REVIEWER_ACTOR_IDS ?? '').split(',').includes(who.actorId);
 }
 
 /** The signed-in reader, or null. */
@@ -71,6 +81,7 @@ export async function auth(): Promise<SubstrataSession | null> {
   const { user } = session;
   return {
     actorId: user.actorId,
+    role: user.role,
     user: {
       name: user.name || null,
       email: isDeliverable(user.email) ? user.email : null,

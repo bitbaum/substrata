@@ -17,14 +17,14 @@ export const metadata = { title: 'Review' };
 
 async function reviewer() {
   const session = await auth();
-  return isReviewer(session?.actorId);
+  return isReviewer(session);
 }
 
 /** A verdict on the producer-sourcing queue; event leads are decided in `./actions.ts`. */
 async function decideSource(form: FormData) {
   'use server';
   const session = await auth();
-  if (!isReviewer(session?.actorId)) throw new Error('Not a reviewer');
+  if (!isReviewer(session)) throw new Error('Not a reviewer');
   const id = form.get('id');
   const verdict = form.get('verdict');
   if (typeof id !== 'string') throw new Error('No candidate named');

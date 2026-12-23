@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
  */
 export async function GET() {
   const session = await auth();
-  if (!isReviewer(session?.actorId)) return new Response('Not found', { status: 404 });
+  if (!isReviewer(session)) return new Response('Not found', { status: 404 });
   const events = await acceptedAwaitingCommit();
   return new Response(`${JSON.stringify(events, null, 2)}\n`, {
     headers: {

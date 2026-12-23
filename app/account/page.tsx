@@ -179,7 +179,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     .filter((b) => b.horizon === 'now')
     .sort((a, b) => b.binding - a.binding)
     .slice(0, 8);
-  const reviewer = isReviewer(actorId);
+  const reviewer = isReviewer(session);
 
   return (
     <Shell>

@@ -12,6 +12,8 @@ export interface Reader {
   name: string | null;
   image: string | null;
   reviewer: boolean;
+  /** Runs Substrata: the back office is in their menu. */
+  manages: boolean;
   /** False when sign-in is not configured on this deployment. */
   authEnabled: boolean;
 }
@@ -21,6 +23,7 @@ export const ANONYMOUS: Reader = {
   name: null,
   image: null,
   reviewer: false,
+  manages: false,
   authEnabled: false,
 };
 
@@ -66,6 +69,7 @@ export function AccountMenuView({ reader }: { reader: Reader }) {
     ACCOUNT_NAV.desk,
     ACCOUNT_NAV.settings,
     ...(reader.reviewer ? [ACCOUNT_NAV.inbox] : []),
+    ...(reader.manages ? [ACCOUNT_NAV.manage] : []),
   ];
 
   return (
