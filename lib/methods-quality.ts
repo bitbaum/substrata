@@ -23,7 +23,7 @@ export const QUALITY_METHODS = {
   'quality-counts': {
     title: 'Rows, sourced, verified, stale, broken links',
     formula:
-      'Rows: judged by the dataset’s first provenance check. Sourced: share of those that pass it. Verified: rows re-derived from their source by a network look, over every row such a look covers. Stale: rows past their declared age. Broken: source links that failed three tries.',
+      'Rows: judged by the dataset’s first provenance check; each criterion beside it names its own count of rows held and rows looked at. Sourced: share of those that pass it. Verified: rows re-derived from their source by a network look, over every row such a look covers. Stale: rows past their declared age. Broken: source links that failed three tries.',
     explanation:
       'Verified counts only what the scheduled run has confirmed against the live source — a quote found on its page, a ticker found in the SEC file or at OpenFIGI, a USGS value on its PDF row. It starts low and rises as the rotation covers the dataset; it is not a judgement of the rows not yet looked at.',
     code: ['lib/quality/report.ts', 'lib/quality/network-results.ts', 'lib/quality/targets.ts'],

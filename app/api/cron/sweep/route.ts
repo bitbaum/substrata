@@ -22,6 +22,7 @@ export async function POST(request: Request) {
   if (!secret) {
     // Unconfigured is not "allowed": an open sweep endpoint spends web and
     // model budget for anyone who finds it.
+    console.error('sweep refused: CRON_SECRET is not set in the app environment');
     return Response.json({ error: 'Sweep is not configured.' }, { status: 503 });
   }
   if (request.headers.get('authorization') !== `Bearer ${secret}`) {
@@ -32,7 +33,11 @@ export async function POST(request: Request) {
     const outcome = await runScheduledSweep({ signal: request.signal });
     return Response.json({ ok: true, ...outcome });
   } catch (error) {
-    console.error('sweep failed', error instanceof Error ? error.name : 'unknown');
-    return Response.json({ error: 'Sweep failed.' }, { status: 503 });
+    // The timer's curl only sees the status, so the journal line says why
+    // (2026-11-20: a 503 whose log said only "Error").
+    const reason =
+      error instanceof Error ? `${error.name}: ${error.message}`.slice(0, 300) : 'unknown error';
+    console.error(`sweep failed: ${reason}`);
+    return Response.json({ error: 'Sweep failed.', reason }, { status: 503 });
   }
 }
