@@ -181,6 +181,7 @@ export const ROUTES = [
   '/xray',
   '/scenarios',
   '/review',
+  '/manage',
   '/data',
   '/data/series',
   '/data/freshness',
