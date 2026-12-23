@@ -259,6 +259,7 @@ export const ACCOUNT_NAV = {
     hint: 'What your desk shows, how often it updates, and your own AI key.',
   },
   inbox: { label: 'Inbox', href: '/review', hint: 'Contributions waiting on a reviewer.' },
+  manage: { label: 'Manage', href: '/manage', hint: 'For the people who run this site.' },
 } satisfies Record<string, NavLink>;
 
 /** One view per reader (config/audiences.ts). Homepage chooser and palette. */

@@ -32,6 +32,7 @@ export function AppFrame({
   name,
   signedIn: serverSignedIn,
   reviewer: serverReviewer,
+  manages: serverManages = false,
   readerFromClient = false,
   account,
   footer,
@@ -40,6 +41,8 @@ export function AppFrame({
   name: string;
   signedIn: boolean;
   reviewer: boolean;
+  /** Runs Substrata: the palette offers the back office. */
+  manages?: boolean;
   /** The page was cached, so the session was not read: ask the browser's own. */
   readerFromClient?: boolean;
   account: ReactNode;
@@ -50,6 +53,7 @@ export function AppFrame({
   const client = useReader(readerFromClient);
   const signedIn = readerFromClient ? Boolean(client?.signedIn) : serverSignedIn;
   const reviewer = readerFromClient ? Boolean(client?.reviewer) : serverReviewer;
+  const manages = readerFromClient ? Boolean(client?.manages) : serverManages;
   const isChat = pathname === '/chat' || pathname.startsWith('/chat/');
   const isAuth =
     pathname === '/sign-in' ||
@@ -59,7 +63,10 @@ export function AppFrame({
     pathname.startsWith('/account/sign-in-error');
   const [palette, setPalette] = useState(false);
   const [more, setMore] = useState(false);
-  const entries = useMemo(() => paletteEntries({ signedIn, reviewer }), [signedIn, reviewer]);
+  const entries = useMemo(
+    () => paletteEntries({ signedIn, reviewer, manages }),
+    [signedIn, reviewer, manages],
+  );
   const closePalette = useCallback(() => setPalette(false), []);
   const closeMore = useCallback(() => setMore(false), []);
   const openPalette = useCallback(() => {

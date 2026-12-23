@@ -89,7 +89,11 @@ test('a page sits in one section, and personal pages in none', () => {
 });
 
 test('the long tail is one keystroke away: the palette holds every nav path', () => {
-  const offered = new Set(paletteEntries({ signedIn: true, reviewer: true }).map((e) => e.href));
+  const offered = new Set(
+    paletteEntries({ signedIn: true, reviewer: true, manages: true }).map((e) => e.href),
+  );
+  const reader = paletteEntries({ signedIn: true, reviewer: true }).map((e) => e.href);
+  assert.ok(!reader.includes(ACCOUNT_NAV.manage.href), 'the back office is offered to a reader');
   for (const path of navPaths()) assert.ok(offered.has(path), `${path} is not in the palette`);
   const anonymous = paletteEntries({ signedIn: false, reviewer: false }).map((e) => e.href);
   assert.ok(!anonymous.includes(ACCOUNT_NAV.inbox.href), 'the inbox is offered to non-reviewers');

@@ -1,4 +1,5 @@
 import { authEnabled, currentSession, isReviewer } from '@/lib/auth';
+import { isStaff } from '@bitbaum/accountkit/auth/roles';
 import { AccountMenuView, type Reader } from './AccountMenuView';
 
 /** The account menu for a page rendered per request: the session is read here. */
@@ -13,7 +14,8 @@ export function readerFrom(session: Awaited<ReturnType<typeof currentSession>>):
     signedIn: Boolean(session?.actorId),
     name: session?.user?.name ?? session?.user?.email ?? null,
     image: session?.user?.image ?? null,
-    reviewer: isReviewer(session?.actorId),
+    reviewer: isReviewer(session),
+    manages: isStaff(session?.role),
     authEnabled,
   };
 }

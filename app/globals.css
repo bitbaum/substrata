@@ -2,6 +2,7 @@
 @import '@bitbaum/chatkit/styles.css';
 @import '@bitbaum/chartkit/styles.css';
 @import '@bitbaum/accountkit/styles.css';
+@import '@bitbaum/adminkit/styles.css';
 /* The renderers live in the sitekit package now; Tailwind must scan them or
    their semantic classes are never emitted. */
 @source '../node_modules/sitekit/dist';
@@ -179,6 +180,19 @@
   --acct-focus: var(--color-accent);
   --acct-radius-sm: 0.4rem;
   --acct-font: var(--font-sans);
+
+  /* The back office (@bitbaum/adminkit, /manage), on the same tokens. */
+  --adk-bg: var(--color-surface-page);
+  --adk-raised: var(--color-surface-raised);
+  --adk-fg: var(--color-fg-primary);
+  --adk-fg-2: var(--color-fg-secondary);
+  --adk-fg-3: var(--color-fg-tertiary);
+  --adk-line: var(--color-border-subtle);
+  --adk-line-strong: var(--color-border-strong);
+  --adk-danger: var(--color-status-negative);
+  --adk-focus: var(--color-accent);
+  --adk-radius: 0.25rem;
+  --adk-font: var(--font-sans);
 }
 
 html[data-theme='light'] {

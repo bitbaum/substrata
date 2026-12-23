@@ -163,7 +163,9 @@ test('every navigation entry resolves to a route that exists', () => {
   for (const href of navPaths()) {
     const path = href.replace(/^\//, '');
     assert.ok(
-      documents.has(path) || existsSync(`app/${path}/page.tsx`),
+      documents.has(path) ||
+        existsSync(`app/${path}/page.tsx`) ||
+        existsSync(`app/${path}/[[...screen]]/page.tsx`),
       `navigation points at a missing route: ${href}`,
     );
   }

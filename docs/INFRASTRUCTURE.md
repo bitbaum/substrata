@@ -204,7 +204,13 @@ from before accounts stay theirs. OrangeCat's client must list
 `https://substrata.orangecat.ch/api/auth/oauth2/callback/orangecat` as a
 redirect URI (`scripts/provision-service.py` registers it). An account is
 required for saved interests; reading, questions and contributions are public.
-`SUBSTRATA_REVIEWER_ACTOR_IDS` grants private inbox access at `/review`.
+`/manage` is the back office (`@bitbaum/adminkit`): what needs doing, the thumbs
+down under Ask's answers, who runs the site, what works, and the counts. Who gets
+in is the role on the account; everybody else gets a 404. The first admin is the
+owner named by `OWNER_EMAILS` (a confirmed address) or `OWNER_ACTOR_IDS`, once,
+on their first visit; the rest are invited from its People screen by a link that
+works once. Everybody who runs the site may also decide on leads at `/review`;
+`SUBSTRATA_REVIEWER_ACTOR_IDS` still grants that alone.
 Reviewer identities are resolved from the existing owner identity during setup.
 
 Only explicit contribution submissions are stored. Questions go to the AI

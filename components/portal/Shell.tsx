@@ -16,6 +16,7 @@ import { SiteFooter } from 'sitekit/react';
 import { siteChrome } from '@/config/site-content';
 import { FOOTER_NAV } from '@/config/site-nav';
 import { currentSession, isReviewer } from '@/lib/auth';
+import { isStaff } from '@bitbaum/accountkit/auth/roles';
 import { SITE, correctionUrl } from '@/lib/site';
 import { AppFrame } from '@/components/shell/AppFrame';
 import { ClientAccountMenu } from '@/components/shell/ClientAccountMenu';
@@ -88,7 +89,8 @@ export async function Shell({
     <AppFrame
       name={chrome.name}
       signedIn={Boolean(actorId)}
-      reviewer={isReviewer(actorId)}
+      reviewer={isReviewer(session)}
+      manages={isStaff(session?.role)}
       account={<AccountMenu />}
       footer={foot}
     >

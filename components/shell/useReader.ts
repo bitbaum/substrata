@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import type { Reader } from '@/components/portal/AccountMenuView';
+import { ANONYMOUS, type Reader } from '@/components/portal/AccountMenuView';
 
 let inFlight: Promise<Reader> | null = null;
 
@@ -16,7 +16,7 @@ function readReader(): Promise<Reader> {
     .catch(() => {
       inFlight = null;
       // Unreachable means anonymous: the research is public, the menu is not.
-      return { signedIn: false, name: null, image: null, reviewer: false, authEnabled: false };
+      return ANONYMOUS;
     });
   return inFlight;
 }

@@ -46,7 +46,7 @@ export default async function DeskSettingsPage({
   const { saved } = await searchParams;
   const now = new Date();
   const actorId = session.actorId;
-  const reviewer = isReviewer(actorId);
+  const reviewer = isReviewer(session);
   const follows = await readFollows(actorId);
   const rails = railsOf(follows);
   const onDesk = new Set(rails.map((b) => b.slug));

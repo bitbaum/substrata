@@ -12,7 +12,7 @@ import { recordVerdict } from '@/lib/sweep-review';
 
 async function reviewerId(): Promise<string> {
   const session = await auth();
-  if (!isReviewer(session?.actorId)) throw new Error('Not a reviewer');
+  if (!isReviewer(session)) throw new Error('Not a reviewer');
   return session!.actorId!;
 }
 

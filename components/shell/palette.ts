@@ -34,14 +34,22 @@ function entries(group: string, links: readonly NavLink[]): PaletteEntry[] {
 export function paletteEntries({
   signedIn,
   reviewer,
+  manages = false,
 }: {
   signedIn: boolean;
   reviewer: boolean;
+  /** Runs Substrata: the back office is offered. */
+  manages?: boolean;
 }): PaletteEntry[] {
   // The desk is offered to everyone: signed out, it says what it is and how
   // to sign in. Settings and the inbox need a session.
   const account = signedIn
-    ? [ACCOUNT_NAV.desk, ACCOUNT_NAV.settings, ...(reviewer ? [ACCOUNT_NAV.inbox] : [])]
+    ? [
+        ACCOUNT_NAV.desk,
+        ACCOUNT_NAV.settings,
+        ...(reviewer ? [ACCOUNT_NAV.inbox] : []),
+        ...(manages ? [ACCOUNT_NAV.manage] : []),
+      ]
     : [ACCOUNT_NAV.desk];
   const all = [
     ...entries('Account', account),
