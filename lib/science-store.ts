@@ -44,6 +44,13 @@ export function cleanDate(d: string | null | undefined): string | null {
   return match ? match[0] : null;
 }
 
+/** An amount nobody stated stays unknown: Number(null) is 0, and 0 is a claim. */
+export function cleanAmount(n: unknown): number | null {
+  if (n === null || n === undefined || n === '') return null;
+  const num = Number(n);
+  return Number.isFinite(num) ? num : null;
+}
+
 export function cleanInt(n: unknown): number | null {
   if (n === null || n === undefined || n === '') return null;
   const num = Number(n);
@@ -92,7 +99,7 @@ async function save(bottleneck: string, item: ScienceItem, score: number, matche
       JSON.stringify(item.institutions.slice(0, 12)),
       item.funder,
       item.programme,
-      Number.isFinite(Number(item.amount)) ? Number(item.amount) : null,
+      cleanAmount(item.amount),
       item.currency,
       score,
       matched,

@@ -312,7 +312,7 @@ test('the scheduled science fetch enforces a runtime budget within the 300s box 
   );
 });
 
-import { cleanDate, cleanInt } from '../lib/science-store';
+import { cleanAmount, cleanDate, cleanInt } from '../lib/science-store';
 
 test('science store sanitizes date and integer fields for database resilience', () => {
   assert.equal(cleanDate('2025-01-15T00:00:00Z'), '2025-01-15');
@@ -327,4 +327,11 @@ test('science store sanitizes date and integer fields for database resilience', 
   assert.equal(cleanInt(NaN), null);
   assert.equal(cleanInt('abc'), null);
   assert.equal(cleanInt(null), null);
+
+  // An amount nobody stated is unknown, not a grant of 0.
+  assert.equal(cleanAmount(null), null);
+  assert.equal(cleanAmount(undefined), null);
+  assert.equal(cleanAmount(''), null);
+  assert.equal(cleanAmount(0), 0);
+  assert.equal(cleanAmount('1250000.5'), 1250000.5);
 });
