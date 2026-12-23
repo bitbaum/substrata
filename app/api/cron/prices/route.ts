@@ -27,9 +27,18 @@ export const PRICES_HARD_DEADLINE_MS = 240_000;
  * holders snapshots oldest first (research_market_fact_runs). Requires
  * scripts/db/016-market-data.sql.
  */
+/** Why a step threw, for the app journal and the 503 body (the caller holds the secret). */
+function why(error: unknown): string {
+  if (!(error instanceof Error)) return 'unknown error';
+  return `${error.name}: ${error.message}`.slice(0, 300);
+}
+
 export async function POST(request: Request) {
   const secret = process.env.CRON_SECRET;
-  if (!secret) return Response.json({ error: 'Price fetch is not configured.' }, { status: 503 });
+  if (!secret) {
+    console.error('market data run refused: CRON_SECRET is not set in the app environment');
+    return Response.json({ error: 'Price fetch is not configured.' }, { status: 503 });
+  }
   if (request.headers.get('authorization') !== `Bearer ${secret}`) {
     return Response.json({ error: 'Not authorised.' }, { status: 401 });
   }
@@ -61,8 +70,12 @@ export async function POST(request: Request) {
   try {
     return await Promise.race([work, hardStop]);
   } catch (error) {
-    console.error('market data run failed', phase, error instanceof Error ? error.name : 'unknown');
-    return Response.json({ error: 'Market data run failed.' }, { status: 503 });
+    // Say which half threw and why: the timer's curl only sees the status.
+    console.error(`market data run failed at ${phase}: ${why(error)}`);
+    return Response.json(
+      { error: 'Market data run failed.', phase, reason: why(error) },
+      { status: 503 },
+    );
   } finally {
     clearTimeout(timer);
     // A late rejection after the hard stop must not become an unhandled one.

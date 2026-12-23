@@ -41,8 +41,8 @@ export function DatasetSection({ card, runs }: { card: DatasetCard; runs: RunRec
         </p>
       </header>
       <p className="quality-counts">
-        <Figure method="quality-counts">{String(counts.rows)}</Figure> rows ·{' '}
-        <Figure method="quality-counts">{pctText(counts.sourcedPct)}</Figure> sourced ·{' '}
+        <Figure method="quality-counts">{String(counts.rows)}</Figure> rows judged for provenance ·{' '}
+        <Figure method="quality-counts">{pctText(counts.sourcedPct)}</Figure> of them sourced ·{' '}
         {counts.verifiedOf > 0 ? (
           <>
             <Figure method="quality-counts">{pctText(counts.verifiedPct)}</Figure> of{' '}
@@ -85,6 +85,12 @@ export function DatasetSection({ card, runs }: { card: DatasetCard; runs: RunRec
                     </Figure>
                   )}
                 </span>
+                {s.score !== null && (
+                  <span className="quality-held">
+                    {' '}
+                    {s.passed} of {s.checked} rows held
+                  </span>
+                )}
               </dt>
               <dd>{typeof rule === 'string' ? rule : <>Not measured: {rule.na}</>}</dd>
             </div>
