@@ -30,6 +30,12 @@ async function actor(): Promise<string> {
 
 const STATES: MarkState[] = ['read', 'saved', 'hidden'];
 
+/** The signed-in reviewer's id, or null for a reader who may not review. */
+async function reviewer(): Promise<string | null> {
+  const session = await auth();
+  return isReviewer(session) ? session!.actorId : null;
+}
+
 export async function toggleMark(form: FormData) {
   const actorId = await actor();
   const key = String(form.get('key') ?? '');
@@ -63,8 +69,8 @@ export async function markAllRead() {
 }
 
 export async function verdict(form: FormData) {
-  const actorId = await actor();
-  if (!isReviewer(actorId)) return;
+  const actorId = await reviewer();
+  if (!actorId) return;
   const id = String(form.get('id') ?? '');
   const value = form.get('verdict');
   if (!/^[0-9a-f]{12}$/.test(id) || (value !== 'accepted' && value !== 'rejected')) return;
@@ -146,8 +152,8 @@ export async function saveSettings(form: FormData) {
 }
 
 export async function saveSweep(form: FormData) {
-  const actorId = await actor();
-  if (!isReviewer(actorId)) return;
+  const actorId = await reviewer();
+  if (!actorId) return;
   const words = lines(form.get('eventWords'));
   await saveSweepSettings(
     parseSweepSettings({
