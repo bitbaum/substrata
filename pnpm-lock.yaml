@@ -15,8 +15,8 @@ importers:
         specifier: ^0.40.0
         version: 0.40.0(c057c55eeb21cf253c0e692b68d88718)
       '@bitbaum/adminkit':
-        specifier: ^0.9.1
-        version: 0.9.1(@bitbaum/chartkit@0.10.2(react@19.3.1))(react@19.3.1)
+        specifier: ^0.10.0
+        version: 0.10.0(@bitbaum/chartkit@0.10.2(react@19.3.1))(react@19.3.1)
       '@bitbaum/ai-kit':
         specifier: ^1.43.0
         version: 1.43.0(react@19.3.1)
@@ -333,8 +333,8 @@ packages:
       next:
         optional: true
 
-  '@bitbaum/adminkit@0.9.1':
-    resolution: {integrity: sha512-2QpQ+bCaunxPc4bmwuiYNPoBE4VSQSkRvWG+8Iiw1fbjHeSTSzX/CI/7N080Wl4uiupRz+1VjqGTH4obol8Gqw==}
+  '@bitbaum/adminkit@0.10.0':
+    resolution: {integrity: sha512-JBossSdMsYSOfCRbBBvhn0YUv5v189uS9V93asYF6r6zLEPemt8kii4ltoZyG8UQbZxbmbJKFJqLoyCGo3XQqA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@bitbaum/chartkit': '>=0.10.0'
@@ -3526,7 +3526,7 @@ snapshots:
       drizzle-orm: 0.45.4(@electric-sql/pglite@0.5.16)(@types/pg@8.23.1)(kysely@0.29.7)(pg@8.23.1)
       next: 16.4.6(@babel/core@7.29.7)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@bitbaum/adminkit@0.9.1(@bitbaum/chartkit@0.10.2(react@19.3.1))(react@19.3.1)':
+  '@bitbaum/adminkit@0.10.0(@bitbaum/chartkit@0.10.2(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
     optionalDependencies:
