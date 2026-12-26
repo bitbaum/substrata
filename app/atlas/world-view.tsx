@@ -191,7 +191,12 @@ export function WorldView({
                     </p>
                   )}
                 </div>
-                <Link className="atlas-close" href={worldHref} aria-label="Close this country">
+                <Link
+                  className="atlas-close"
+                  href={worldHref}
+                  aria-label="Close this country"
+                  data-fc-avoid=""
+                >
                   ×
                 </Link>
               </div>
