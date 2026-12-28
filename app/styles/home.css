@@ -35,6 +35,14 @@
 .home-ask .ck-input {
   min-height: 4.5rem;
 }
+/* What Ask keeps and who answers, said before anyone types (lib/chat/notice.ts). */
+.home-ask-kept {
+  margin: 0.5rem 0 0;
+  font-size: var(--text-label);
+  line-height: 1.5;
+  color: var(--color-fg-tertiary);
+  text-wrap: pretty;
+}
 .home-asks-label {
   margin: 1rem 0 0.5rem;
   font-family: var(--font-mono);

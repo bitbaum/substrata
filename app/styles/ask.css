@@ -415,6 +415,10 @@
 .ask-footnote-button:hover {
   color: var(--color-fg-primary);
 }
+/* What Ask keeps, on its own line under "Free models …" (lib/chat/notice.ts). */
+.ask-kept {
+  display: block;
+}
 
 .ask-aside {
   margin-top: 0.5rem;

@@ -9,6 +9,7 @@ import { askComposerProps } from '@/components/portal/chat/askComposer';
 import type { WireAttachment } from '@/lib/chat/image';
 import { OPEN_EVENT } from '@/lib/ask-bridge';
 import { savePending, sendHref } from '@/lib/chat/handoff';
+import { ASK_KEPT, answeredBy } from '@/lib/chat/notice';
 import { askHref, type HomeAsk } from '@/lib/home-asks';
 
 /**
@@ -22,6 +23,16 @@ export function AskBox({ asks }: { asks: readonly HomeAsk[] }) {
   const router = useRouter();
   const input = useRef<HTMLTextAreaElement>(null);
   const [note, setNote] = useState('');
+  // Which providers answer: the list /chat shows, read once the box is on screen.
+  const [models, setModels] = useState<{ id: string; label: string }[]>([]);
+  useEffect(() => {
+    void fetch('/api/chat')
+      .then((r) => r.json())
+      .then((j) => {
+        if (Array.isArray(j.models)) setModels(j.models);
+      })
+      .catch(() => undefined);
+  }, []);
 
   // Anything on the page that says "open Ask" lands in this box.
   useEffect(() => {
@@ -62,6 +73,9 @@ export function AskBox({ asks }: { asks: readonly HomeAsk[] }) {
           {note}
         </p>
       )}
+      <p className="home-ask-kept">
+        {answeredBy(models)} {ASK_KEPT}
+      </p>
       <p className="home-asks-label">Or start from one of these</p>
       <ul className="home-asks">
         {asks.map((a) => (

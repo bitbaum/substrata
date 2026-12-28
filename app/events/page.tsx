@@ -119,8 +119,8 @@ export default async function EventsPage({
           </h1>
           <p className="mt-2 text-base leading-relaxed text-fg-secondary">
             What changed in the supply chains behind compute, power and machines. The newest finds
-            come first, marked not yet checked; below them, events a person has read, each with the
-            sentence that says so.
+            come first, marked not yet checked; below them, accepted events, each with the sentence
+            that says so.
           </p>
           <p className="mt-3 font-mono text-xs text-fg-tertiary">
             {freshness?.lastRunAt

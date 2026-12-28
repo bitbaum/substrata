@@ -329,8 +329,8 @@ export const RESEARCH_PROGRAMMES: readonly ResearchProgramme[] = [
         status: 'in-progress',
         detail:
           'The research engine searches for a source for each unverified row and files ' +
-          'what it finds as a candidate. A row flips to sourced only when a person ' +
-          'reads and attaches the source, so the engine speeds the work without lowering the bar.',
+          'what it finds as a candidate. A row flips to sourced only when the source is ' +
+          'attached in a commit, so the engine speeds the search and cannot publish by itself.',
       },
       {
         id: 'lead-time-clock',

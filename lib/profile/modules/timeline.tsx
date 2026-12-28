@@ -47,7 +47,7 @@ const timeline: ProfileModule<Timeline> = {
       return (
         <Empty
           what={`Nothing recorded about ${data.noun} yet.`}
-          next="Events are added when a source is read and accepted by hand."
+          next="Events are added when a source is accepted at the review page or committed."
           topic={data.name}
         />
       );

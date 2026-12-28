@@ -79,7 +79,7 @@ export const METHODS = {
     formula:
       'Producer rows counted by verification state from the corpus: sourced (an accepted primary source is linked) or unverified (none yet). Unchecked pages: open rows in the producer-sourcing queue, counted live from the database.',
     explanation:
-      'A sourced row establishes the specific claim next to its link (that this company makes this thing). It does not verify the rest of the company profile. A page the sourcing engine found is a lead until a person reads it; it never changes a row\u2019s state.',
+      'A sourced row establishes the specific claim next to its link (that this company makes this thing). It does not verify the rest of the company profile. A page the sourcing engine found is a lead until it is accepted; it never changes a row\u2019s state.',
     code: ['config/substrata-evidence.ts', 'lib/atlas.ts', 'lib/source-store.ts'],
   },
   organisations: {
@@ -102,7 +102,7 @@ export const METHODS = {
     formula:
       'Accepted events that name this organisation, plus (counted separately) accepted events on a bottleneck it holds that do not name it.',
     explanation:
-      'Both are read and accepted by a person with a source. The second group is news about what the organisation holds, not about the organisation, and is labelled so on the page.',
+      'Both are accepted with a source and the sentence that says so. The second group is news about what the organisation holds, not about the organisation, and is labelled so on the page.',
     code: ['lib/company-profile.ts', 'config/substrata-events.ts'],
   },
   'rules-tracked': {
@@ -124,7 +124,7 @@ export const METHODS = {
     title: 'Recent events',
     formula: 'Accepted events whose date falls within the last N days of today.',
     explanation:
-      'Events are dated observations (capacity, prices, outages, filings) read and accepted by a person, each with its source. Leads found by the automated sweep are not events until accepted.',
+      'Events are dated observations (capacity, prices, outages, filings) each accepted with its source. Leads found by the automated sweep are not events until accepted.',
     code: ['config/substrata-events.ts'],
   },
   'sweep-candidates': {

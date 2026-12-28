@@ -26,10 +26,10 @@ that is actually holding others up, and how would you know?**
 Every row is in one of three states, and the site shows which on the row
 itself. This matters more than anything else here.
 
-- **Verified.** A person opened a source that says so, and the link is on the
-  page. Only these are findings.
-- **Source found.** Software located a page that appears to say so, and nobody
-  has read it yet. Useful, not a finding.
+- **Verified.** The row links a source that says so, committed to the public
+  repository or accepted at the review page. Only these are findings.
+- **Source found.** Software located a page that appears to say so, and it has
+  not been accepted. Useful, not a finding.
 - **Unverified.** Neither. Usually a lead from trade knowledge that is probably
   right and has not been checked.
 

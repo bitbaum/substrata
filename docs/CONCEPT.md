@@ -369,7 +369,7 @@ What can be charged for, in rough order of how soon it is real:
 - **Diligence renderings** for customer 2, which are mostly the science and
   readiness modules with a covering judgement.
 
-Not now, and the repository should keep saying so: no prices, no advice, no
+Not now, and the repository should keep saying so: no quotes, no advice, no
 positions, no desk. Note that none of the four items above requires a licence
 — another argument for not anchoring on the one rendering that does.
 

@@ -264,7 +264,7 @@ export const TIERS: readonly { tier: Tier; label: string; means: string; becomes
     means:
       'Identity, theme and materiality are each cited. Its page shows them and makes no claim about its role in any chain.',
     becomes:
-      'Rises to A when a person verifies a chain role (a producers or participants row with a source).',
+      'Rises to A when a chain role is verified (a producers or participants row with a source).',
   },
   {
     tier: 'C',
