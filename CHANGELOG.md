@@ -2,6 +2,13 @@
 
 What changed on substrata.orangecat.ch, newest first, in the words of someone using it. Every entry corresponds to a merged pull request and the numbers are the ones in the commits; fixes are listed with the same weight as features. This file is what the fleet map (`loki.orangecat.ch/api/fleet/map`) reads, and `/changelog` on the site renders from the map.
 
+## 2026-12-28
+
+### Fixed
+- About said "No prices" and that no page carries an indicative level, while the front page shows share closes and the data pages carry price series. It now says what is true: Substrata does not quote, broker or deal, and the prices on its pages were published elsewhere first, each with its source and date.
+- Ask stores every question and answer for a nightly review and sends each question to outside model providers, and no page said so. Every Ask box now says it in one line (the front page, the panel and the chat page), naming the providers, and About has a new part, "What the site keeps".
+- About, the glossary, Learn and the method notes said a person opened the source behind every verified row, and that the automated searches never publish. The repository cannot show who read a source, and the newest finds are shown on the front page and under News, marked not yet checked. The pages now say what makes a row verified: its source link, committed to the public repository or accepted at the review page.
+
 ## 2026-11-29
 
 ### Fixed

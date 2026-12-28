@@ -14,7 +14,14 @@
  */
 
 import { COMPANY } from './substrata';
-import { METHOD, STARTED, WHAT_EXISTS_NOT, WHAT_IT_IS, WHO_MAKES_IT } from './substrata-about';
+import {
+  METHOD,
+  STARTED,
+  WHAT_EXISTS_NOT,
+  WHAT_IT_IS,
+  WHAT_IT_KEEPS,
+  WHO_MAKES_IT,
+} from './substrata-about';
 import { INVESTMENT_THESIS } from './substrata-acting';
 import { callsTesting } from './substrata-calls';
 import { JOIN } from './substrata-join';
@@ -64,7 +71,7 @@ function aboutPage(): SitePage {
           {
             label: 'Events recorded',
             value: String(EVENTS.length),
-            note: 'each read and accepted by hand before publication',
+            note: 'each with the sentence from its source that says so',
           },
           {
             label: 'Building since',
@@ -90,6 +97,11 @@ function aboutPage(): SitePage {
         kind: 'definitions',
         heading: 'What this is not',
         items: WHAT_EXISTS_NOT.map((item) => ({ term: item.term, detail: item.detail })),
+      },
+      {
+        kind: 'definitions',
+        heading: 'What the site keeps',
+        items: WHAT_IT_KEEPS.map((item) => ({ term: item.term, detail: item.detail })),
       },
       {
         kind: 'prose',

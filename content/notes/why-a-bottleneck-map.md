@@ -56,8 +56,8 @@ rows are sourced as a fraction rather than rounding it up.
 > A map of this kind is only worth reading if it is honest about what it has
 > not checked.
 
-That is also the reason there are no prices here, and no recommendations about
-what to buy. Both would require confidence this research has not yet earned.
+That is also the reason there are no recommendations here about what to buy.
+That would require confidence this research has not yet earned.
 
 ## What would show this is the wrong map
 

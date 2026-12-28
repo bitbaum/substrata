@@ -77,8 +77,8 @@ export default async function DataPage() {
           ) : sweep.lastRunAt === null ? (
             <p>
               The research sweep has no completed run on record. Everything on this site is a
-              standing record accepted by hand; nothing here has been checked against the web on a
-              schedule yet.
+              standing record committed to the repository; nothing here has been checked against the
+              web on a schedule yet.
             </p>
           ) : (
             <p>
@@ -112,10 +112,10 @@ export default async function DataPage() {
             </p>
           )}
           <p>
-            A lead found by the sweep is not a published record and never appears on a page. The
-            corpus is files in version control, and a row reaches this site when a person has read
-            the source and committed it. That is slower than a feed, on purpose: it is the
-            difference between something that was checked and something that was merely found.
+            A lead found by the sweep is not a published record: where a page shows one, it is
+            marked not yet checked. The corpus is files in version control, and a row joins it when
+            its source is committed or accepted at the review page. That is slower than a feed, on
+            purpose: it is the difference between a finding and something merely found.
           </p>
           <h2 id="ai-budget">Who spent the AI budget</h2>
           <AiSpend report={spend} />

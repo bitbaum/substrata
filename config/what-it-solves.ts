@@ -110,7 +110,7 @@ export const PROBLEM_SCALES: readonly ProblemScale[] = [
         who: 'Writers and researchers',
         problem: '“I need a fact I can cite and data I can reuse, not a hunch.”',
         gives:
-          'Every row says whether a person checked its source, and links it when one did. The whole map is one JSON document, series download as CSV, and the code is MIT-licensed.',
+          'Every row says whether it has a source, and links it when it does. The whole map is one JSON document, series download as CSV, and the code is MIT-licensed.',
         href: '/data',
         cta: 'See what is sourced',
       },

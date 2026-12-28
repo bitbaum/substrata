@@ -53,11 +53,12 @@ export const WHO_MAKES_IT = [
       'If that is your work, the Join page says which rows would benefit most.',
   },
   {
-    term: 'Research assisted by software, checked by people',
+    term: 'Research assisted by software, published through a gate',
     detail:
-      'Automated agents search for sources and file candidates; they never publish. A person ' +
-      'reads the source before a row is marked verified, and the site shows which rows have had ' +
-      'that read and which have not. The automation widens the search. It does not lower the bar.',
+      'Automated searches file what they find into a review queue. A find reaches a page only ' +
+      'marked not yet checked, never as a finding. A row becomes verified when its source link ' +
+      'is committed to the public repository or accepted at the review page. Contributors do ' +
+      'that with AI agents, and the site does not record who read which source.',
   },
   {
     term: `Built in public since ${STARTED}`,
@@ -98,9 +99,10 @@ export const METHOD = [
   {
     term: 'Evidence has three states, and only one is a finding',
     detail:
-      'Verified means a person opened a source that says so, and the link is on the page. ' +
-      'Source found means an agent located a page that appears to say so and nobody has ' +
-      'checked it yet. Unverified means neither. Only verified rows are findings.',
+      'Verified means the row links a source that says so, committed to the public repository ' +
+      'or accepted at the review page. Source found means software located a page that appears ' +
+      'to say so and it has not been accepted. Unverified means neither. Only verified rows ' +
+      'are findings.',
   },
   {
     term: 'Scores are judgements, and they are dated',
@@ -128,11 +130,11 @@ export const WHAT_EXISTS_NOT = [
       'project is not licensed for and does not do.',
   },
   {
-    term: 'No prices, no lot sizes, no quotes',
+    term: 'No quotes, no lot sizes, no offers',
     detail:
       'Substrata does not trade, broker, quote or arrange the movement of anything it covers. ' +
-      'No page carries an indicative level, because a page that does reads as an invitation to ' +
-      'deal whatever the small print says.',
+      'The prices on its pages were published elsewhere first: end-of-day share closes and ' +
+      'price series, each with its source and date. None is a level anyone here deals at.',
   },
   {
     term: 'No positions to disclose',
@@ -155,6 +157,34 @@ export const WHAT_EXISTS_NOT = [
       'Nothing on the weapons or nuclear-fuel-cycle path is covered, and no page is written to ' +
       'help anyone acquire a controlled material. Several materials here are export-controlled; ' +
       'that is a fact about them and a reason to cover them carefully.',
+  },
+];
+
+/**
+ * What the site keeps of a reader, each line checked against the code that
+ * does it: the Ask log (lib/chat-review/log.ts, scripts/db/015-chat-review.sql),
+ * the model chain (lib/chat-agent/turn.ts) and X-ray (app/api/xray/route.ts).
+ */
+export const WHAT_IT_KEEPS = [
+  {
+    term: 'Ask keeps your questions',
+    detail:
+      'Every question to Ask and its answer are stored, with the page it was asked from and a ' +
+      'random thread id; no name, account or address goes with them. An automated review reads ' +
+      'them each night to find what Ask got wrong. Attachments are not stored.',
+  },
+  {
+    term: 'Ask sends them to outside models',
+    detail:
+      'To be answered, a question and its attachments go to a model provider: Groq or ' +
+      'OpenRouter on the free models, or the vendor of your own key if you add one. When Ask ' +
+      'looks something up, search words go to a web search service.',
+  },
+  {
+    term: 'X-ray keeps nothing',
+    detail:
+      'Holdings pasted into X-ray are analysed in memory and discarded: no database write and ' +
+      'no log line.',
   },
 ];
 

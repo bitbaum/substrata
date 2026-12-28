@@ -44,9 +44,10 @@ export const EVIDENCE = {
   label: 'Evidence',
   short: 'Verified, source found, or unverified',
   long:
-    'Verified means a person opened a source that says so and the link is on the page. Source ' +
-    'found means an automated search located a page that appears to say so and nobody has read ' +
-    'it yet. Unverified means neither. Only verified rows are findings.',
+    'Verified means the row links a source that says so, committed to the public repository or ' +
+    'accepted at the review page. Source found means an automated search located a page that ' +
+    'appears to say so and it has not been accepted. Unverified means neither. Only verified ' +
+    'rows are findings.',
 } as const;
 
 export const EVIDENCE_LABEL: Record<Verification, string> = {

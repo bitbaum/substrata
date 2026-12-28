@@ -9,6 +9,7 @@ import { HOME_LINK } from '@/config/site-nav';
 import type { CheckRequest } from '@/lib/ask-bridge';
 import { handedOver, SEND_PARAM } from '@/lib/chat/handoff';
 import { logIdFor } from '@/lib/chat/log-id';
+import { ASK_KEPT, providerList, providerNames } from '@/lib/chat/notice';
 import { useAiKey } from './ai-key/useAiKey';
 import { AskPanel } from './AskPanel';
 import { AnswerFooter } from './chat/AnswerFooter';
@@ -42,7 +43,8 @@ const logIds = new Map<string, string>();
  * Two frames, one chat: `compact` is the panel over a page (AskPanel), the
  * page is /chat. Both read the same device store and the same open chat, so
  * Expand is only a bigger frame. Readers keep their chats on this device;
- * Substrata keeps no conversations on its server.
+ * the server keeps every turn under random ids for the nightly review
+ * (lib/chat-review/log.ts), and the line under the composer says so.
  */
 export function ResearchChat({
   topic,
@@ -102,13 +104,14 @@ export function ResearchChat({
   );
 
   const toggleKey = () => setKeyOpen((v) => !v);
+  const freeAt = providerList(providerNames(models));
   const who = keys.active ? (
     `Answering with your own AI: ${keys.active.label}`
   ) : ai === 'down' ? (
     'The assistant is unavailable just now'
   ) : (
     <>
-      Free models, shared ·{' '}
+      {freeAt ? `Free models at ${freeAt}, shared` : 'Free models, shared'} ·{' '}
       <button type="button" className="ask-footnote-button" onClick={toggleKey}>
         Use your own AI key
       </button>
@@ -174,6 +177,7 @@ export function ResearchChat({
         footnote={
           <>
             {who}
+            <span className="ask-kept">{ASK_KEPT}</span>
             <span className="companion-beside">
               <ComposerBeside
                 chat={contribution}

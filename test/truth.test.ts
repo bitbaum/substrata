@@ -85,6 +85,19 @@ const BANNED: { pattern: RegExp; why: string }[] = [
     why: 'a count written into copy goes stale (Join said 92 rows when the data had 90); compute it',
   },
   {
+    // 2026-12-28: About said "No prices … No page carries an indicative level"
+    // while the front page showed share closes and /data/series price series.
+    pattern: /\bno prices\b|carries an indicative level/i,
+    why: 'the site shows share closes and published price series: say what it does not do (quote, broker, deal)',
+  },
+  {
+    // 2026-12-28: "a person opened a source" on every verified row. The
+    // repository shows the link and the commit or the review decision, not a reader.
+    pattern:
+      /\ba person (opened|reads|read|has read) (a|the) source\b|\bread and accepted by (a person|hand)\b/i,
+    why: 'the repository cannot show who read a source: say what makes a row verified (its link, committed or accepted at review)',
+  },
+  {
     pattern: /\bfive companies make\b/i,
     why: 'claimed an exhaustive supplier list the wafer row itself says it does not establish',
   },

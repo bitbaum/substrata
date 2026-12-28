@@ -62,13 +62,13 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   {
     term: 'Sweep',
     detail:
-      'An automated pass that searches for recent pages about each bottleneck and files them as candidates. It never publishes anything. A person reads a candidate before it becomes an event, and most candidates turn out to be market-research pages rather than news.',
+      'An automated pass that searches for recent pages about each bottleneck and files them as candidates. A candidate becomes an event only when it is accepted at the review page; until then a page shows it, if at all, marked not yet checked. Most candidates turn out to be market-research pages rather than news.',
     seeAlso: ['Event'],
   },
   {
     term: 'Event',
     detail:
-      'Something that happened to a bottleneck, on a date, with a sentence from the source that says so, marked as making things tighter or easier. Accepted by hand.',
+      'Something that happened to a bottleneck, on a date, with a sentence from the source that says so, marked as making things tighter or easier.',
     seeAlso: ['Sweep'],
   },
   {
@@ -212,7 +212,7 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   {
     term: 'Verified, source found, unverified',
     detail:
-      'The three states every row on this site can be in. Verified means a person opened a source that says so and the link is on the page. Source found means software located a page that appears to say so and nobody has read it yet. Unverified means neither. Only verified rows are findings.',
+      'The three states every row on this site can be in. Verified means the row links a source that says so, committed to the public repository or accepted at the review page. Source found means software located a page that appears to say so and it has not been accepted. Unverified means neither. Only verified rows are findings.',
   },
 ];
 
