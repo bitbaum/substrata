@@ -82,6 +82,34 @@ export function datasetState(
 }
 
 /**
+ * A dataset is named in the checks this many days before the build fails on
+ * it (test/freshness.test.ts). On 2026-12-29 the claims passed their limit and
+ * every pull request turned red with no word before: the date had been
+ * running out in plain sight for a month.
+ */
+export const DUE_WARNING_DAYS = 7;
+
+/** Days until the build fails on a dataset: 1 on its last allowed day, 0 or less once it is stale. */
+export function daysUntilStale(
+  dataset: Pick<Dataset, 'checkedOn' | 'maxAgeDays'>,
+  now = new Date(),
+): number {
+  return dataset.maxAgeDays + 1 - ageDays(dataset.checkedOn, now);
+}
+
+/** The datasets the build will fail on within `withinDays`, soonest first. Stale ones are the gate's, not this list's. */
+export function dueSoon<T extends Pick<Dataset, 'checkedOn' | 'maxAgeDays'>>(
+  datasets: readonly T[],
+  now = new Date(),
+  withinDays = DUE_WARNING_DAYS,
+): { dataset: T; days: number }[] {
+  return datasets
+    .map((dataset) => ({ dataset, days: daysUntilStale(dataset, now) }))
+    .filter(({ days }) => days >= 1 && days <= withinDays)
+    .sort((a, b) => a.days - b.days);
+}
+
+/**
  * The review queue, judged on the oldest OPEN lead (expired leads never reach
  * here): late past `lateDays`, stale past `staleDays` — which only a broken
  * expiry or queue can produce, see config/substrata-freshness.ts.

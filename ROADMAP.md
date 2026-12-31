@@ -17,6 +17,7 @@ A producer row starts unsourced and renders as unverified, never as a finding. T
 Every dataset is held to six written criteria — completeness, correctness, provenance, freshness, link health, consistency. The pure checks run in `verify` and each check's failure count may only fall; the network checks run every six hours into a scorecard at `/data/quality`.
 - [x] Six criteria declared per dataset, pure checks in the build, network checks on a rotation
 - [x] Freshness page that fails the build on a stale committed dataset
+- [x] A warning on every pull request seven days before a dataset passes its limit
 - [ ] Every pure check at zero failures
 - [ ] Link health and quote checks green across the whole corpus
 

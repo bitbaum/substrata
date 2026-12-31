@@ -13,7 +13,16 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { DATASETS, FEEDS } from '../config/substrata-freshness';
-import { ageDays, datasetState, feedState, queueState, worstOf } from '../lib/freshness/status';
+import {
+  ageDays,
+  datasetState,
+  daysUntilStale,
+  dueSoon,
+  DUE_WARNING_DAYS,
+  feedState,
+  queueState,
+  worstOf,
+} from '../lib/freshness/status';
 import { failureNote, feedSql } from '../lib/freshness/read';
 
 test('no committed dataset is older than its declared maximum age', () => {
@@ -23,6 +32,38 @@ test('no committed dataset is older than its declared maximum age', () => {
       `${d.file} (${d.label}): checked ${d.checkedOn}, ${ageDays(d.checkedOn, now)} days ago, allowed ${d.maxAgeDays}. Refresh: ${d.refresh}`,
   );
   assert.deepEqual(stale, [], `Stale data would ship:\n  ${stale.join('\n  ')}`);
+});
+
+test('a dataset about to pass its limit is named in the checks a week before it turns them red', (t) => {
+  // The gate above says nothing until the day it fails, and from that day no
+  // pull request can merge. This says it earlier, where a pull request shows
+  // it: a warning on the run and on the Checks tab, never a failure.
+  for (const { dataset: d, days } of dueSoon(DATASETS)) {
+    const line = `${d.file} (${d.label}): checked ${d.checkedOn}, allowed ${d.maxAgeDays} days. In ${days} ${days === 1 ? 'day' : 'days'} every pull request fails on it. Refresh: ${d.refresh}`;
+    t.diagnostic(line);
+    if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Data due for a re-check::${line}`);
+  }
+  // The warning can fire: the claims as they stood in December 2026, checked
+  // on 28 November with 30 days allowed, red from 29 December.
+  const claims = { checkedOn: '2026-11-28', maxAgeDays: 30 };
+  const on = (day: string) => new Date(`${day}T12:00:00Z`);
+  assert.equal(DUE_WARNING_DAYS, 7);
+  assert.deepEqual(dueSoon([claims], on('2026-12-21')), []);
+  assert.deepEqual(dueSoon([claims], on('2026-12-22')), [{ dataset: claims, days: 7 }]);
+  assert.deepEqual(dueSoon([claims], on('2026-12-28')), [{ dataset: claims, days: 1 }]);
+  assert.equal(datasetState(claims, on('2026-12-28')), 'late');
+  // From the day it is stale the gate speaks, and this list leaves it alone.
+  assert.equal(daysUntilStale(claims, on('2026-12-29')), 0);
+  assert.equal(datasetState(claims, on('2026-12-29')), 'stale');
+  assert.deepEqual(dueSoon([claims], on('2026-12-29')), []);
+  // Soonest first, and a row with no date is the other tests' to refuse.
+  const later = { checkedOn: '2026-11-30', maxAgeDays: 30 };
+  assert.deepEqual(
+    dueSoon([later, claims, { checkedOn: '', maxAgeDays: 30 }], on('2026-12-27')).map(
+      (r) => r.days,
+    ),
+    [2, 4],
+  );
 });
 
 test('every dataset states a real date and a positive age limit', () => {

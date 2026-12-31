@@ -2,6 +2,16 @@
 
 What changed on substrata.orangecat.ch, newest first, in the words of someone using it. Every entry corresponds to a merged pull request and the numbers are the ones in the commits; fixes are listed with the same weight as features. This file is what the fleet map (`loki.orangecat.ch/api/fleet/map`) reads, and `/changelog` on the site renders from the map.
 
+## 2026-12-31
+
+### Fixed
+- Every quote behind the key-number series was re-read on its page today: all 574 were found, and no series is listed as unconfirmed. The claims that rest on those series are current again. They had passed their 30-day limit on 29 December, and from that day no change to the site could be merged.
+- Eight ASML figures (EUV system sales, systems with revenue recognised and systems shipped, 2022 to 2024) now link to the results presentations as ASML furnished them to the SEC. The address they linked to, media.asml.com, no longer answers. The numbers and the quoted lines are the same. The count of High-NA systems shipped by the end of 2024 is still 3 and now quotes ASML's press release of the same day.
+- The July 2026 figure for US semiconductor employment was preliminary when it was first read. The Bureau of Labor Statistics has since made it final, unchanged at 182.1 thousand, and the quote now matches the page.
+
+### Added
+- A committed dataset that will pass its age limit within seven days is named as a warning on every pull request, with the command that refreshes it. Until now the first word of it was the day every pull request turned red.
+
 ## 2026-12-28
 
 ### Fixed
