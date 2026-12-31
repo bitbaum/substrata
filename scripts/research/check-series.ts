@@ -22,11 +22,16 @@
  * records verdicts in the database; it never writes this file.
  * That the quote states the value is a pure check in lib/quality/checks-series.ts.
  * PDFs need `pdftotext` (poppler) on the PATH.
+ *
+ * A page that answers HTTP 403 is asked once more with `curl`, when it is
+ * installed (lib/quality/curl-fetch.ts says why); the report names every host
+ * read that way. A page curl cannot read either stays unreachable.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
 import { corpusSeries } from '../../lib/series';
-import { pageText, quoteOnPage } from '../../lib/quality/page-text';
+import { pageTextOrCurl } from '../../lib/quality/curl-fetch';
+import { quoteOnPage } from '../../lib/quality/page-text';
 import { updateUnconfirmed, type Unconfirmed } from '../../lib/freshness/unconfirmed';
 
 const FILE = new URL('../../research/series.json', import.meta.url);
@@ -71,9 +76,14 @@ async function main() {
     ?.slice(7)
     .split(',');
   const pages = new Map<string, Promise<string>>();
+  const byCurl = new Set<string>();
   const read = (url: string, agent: string) => {
     const key = `${agent} ${url}`;
-    if (!pages.has(key)) pages.set(key, pageText(url, agent));
+    if (!pages.has(key))
+      pages.set(
+        key,
+        pageTextOrCurl(url, agent, (u) => byCurl.add(new URL(u).host)),
+      );
     return pages.get(key)!;
   };
   let ok = 0;
@@ -105,6 +115,8 @@ async function main() {
   }
   console.log(`${ok} quotes found on their pages; ${problems.length} not`);
   for (const line of problems) console.log(line);
+  if (byCurl.size > 0)
+    console.log(`answered HTTP 403 and read with curl instead: ${[...byCurl].sort().join(', ')}`);
   if (write) {
     const today = new Date().toISOString().slice(0, 10);
     const text = readFileSync(FILE, 'utf8');

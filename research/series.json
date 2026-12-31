@@ -1,47 +1,6 @@
 {
   "version": 1,
-  "unconfirmed": [
-    {
-      "id": "share-unfilled-us-semiconductor-jobs-that-are",
-      "reason": "1 of 1 points not confirmed: www.semiconductors.org answered HTTP 403",
-      "triedOn": "2026-12-14"
-    },
-    {
-      "id": "share-unfilled-us-semiconductor-jobs-that-are-four-year",
-      "reason": "1 of 1 points not confirmed: www.semiconductors.org answered HTTP 403",
-      "triedOn": "2026-12-14"
-    },
-    {
-      "id": "tsmc-advanced-packaging-share-revenue",
-      "reason": "2 of 2 points not confirmed: investor.tsmc.com answered HTTP 403",
-      "triedOn": "2026-12-14"
-    },
-    {
-      "id": "tsmc-capex-share-advanced-packaging-masks-others",
-      "reason": "1 of 1 points not confirmed: investor.tsmc.com answered HTTP 403",
-      "triedOn": "2026-12-14"
-    },
-    {
-      "id": "tsmc-capital-expenditures",
-      "reason": "2 of 3 points not confirmed: investor.tsmc.com answered HTTP 403",
-      "triedOn": "2026-12-14"
-    },
-    {
-      "id": "us-employment-semiconductor-related-device-manufacturing",
-      "reason": "1 of 8 points not confirmed: quote not on data.bls.gov",
-      "triedOn": "2026-12-14"
-    },
-    {
-      "id": "us-semiconductor-industry-workforce",
-      "reason": "2 of 2 points not confirmed: www.semiconductors.org answered HTTP 403",
-      "triedOn": "2026-12-14"
-    },
-    {
-      "id": "us-semiconductor-jobs-at-risk-going-unfilled",
-      "reason": "1 of 1 points not confirmed: www.semiconductors.org answered HTTP 403",
-      "triedOn": "2026-12-14"
-    }
-  ],
+  "unconfirmed": [],
   "series": [
     {
       "id": "ge-vernova-gas-power-equipment-backlog-slot-reservation",
@@ -53,7 +12,7 @@
       "direction": "up-tightens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-03-31",
@@ -121,7 +80,7 @@
       "kind": "backlog",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-03-31",
@@ -188,7 +147,7 @@
       "kind": "backlog",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-03-31",
@@ -255,7 +214,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2026-Q3",
@@ -298,7 +257,7 @@
       "kind": "orders",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022",
@@ -351,7 +310,7 @@
       "kind": "orders",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022",
@@ -404,7 +363,7 @@
       "kind": "backlog",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022-12-31",
@@ -467,7 +426,7 @@
       "kind": "backlog",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-03-31",
@@ -580,7 +539,7 @@
       "kind": "orders",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-06-30",
@@ -603,7 +562,7 @@
       "kind": "backlog",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-03-31",
@@ -636,7 +595,7 @@
       "kind": "orders",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-03",
@@ -669,7 +628,7 @@
       "kind": "queue",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022-12-31",
@@ -720,7 +679,7 @@
       "kind": "queue",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022-12-31",
@@ -770,7 +729,7 @@
       "direction": "up-tightens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2008",
@@ -819,7 +778,7 @@
       "kind": "lead-time",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022",
@@ -852,7 +811,7 @@
       "kind": "queue",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022-12-31",
@@ -905,7 +864,7 @@
       "kind": "lead-time",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2010",
@@ -929,7 +888,7 @@
       "kind": "lead-time",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024",
@@ -954,7 +913,7 @@
       "direction": "up-tightens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -997,7 +956,7 @@
       "kind": "lead-time",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-Q2",
@@ -1019,7 +978,7 @@
       "kind": "other",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -1042,7 +1001,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -1064,7 +1023,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024",
@@ -1087,7 +1046,7 @@
       "kind": "price",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -1110,7 +1069,7 @@
       "kind": "price",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -1132,7 +1091,7 @@
       "kind": "price",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024",
@@ -1155,7 +1114,7 @@
       "kind": "other",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -1178,7 +1137,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-08",
@@ -1200,7 +1159,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-09",
@@ -1233,7 +1192,7 @@
       "kind": "other",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2023",
@@ -1256,7 +1215,7 @@
       "kind": "other",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024",
@@ -1280,7 +1239,7 @@
       "direction": "up-loosens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024",
@@ -1303,7 +1262,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2019",
@@ -1326,7 +1285,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2020",
@@ -1348,7 +1307,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-08",
@@ -1382,7 +1341,7 @@
       "direction": "up-tightens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-12-31",
@@ -1443,7 +1402,7 @@
       "kind": "backlog",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-12-31",
@@ -1495,7 +1454,7 @@
       "kind": "backlog",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-12-31",
@@ -1537,7 +1496,7 @@
       "kind": "lead-time",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-Q2",
@@ -1559,7 +1518,7 @@
       "kind": "backlog",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-12-31",
@@ -1632,7 +1591,7 @@
       "kind": "backlog",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022-12-31",
@@ -1695,7 +1654,7 @@
       "kind": "trade",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -1754,7 +1713,7 @@
       "kind": "price",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -1818,7 +1777,7 @@
       "direction": "up-tightens",
       "describes": "Germanium, filed under gallium: China controls exports of both under one 2023 announcement (see the policy page), and both are recovered as by-products of other metals.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -1892,7 +1851,7 @@
       "direction": "up-tightens",
       "describes": "Germanium, filed under gallium: China controls exports of both under one 2023 announcement (see the policy page), and both are recovered as by-products of other metals.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -1966,7 +1925,7 @@
       "direction": "neutral",
       "describes": "Germanium, filed under gallium: China controls exports of both under one 2023 announcement (see the policy page), and both are recovered as by-products of other metals.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2030,7 +1989,7 @@
       "direction": "up-tightens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2093,7 +2052,7 @@
       "kind": "trade",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2156,7 +2115,7 @@
       "kind": "output",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2221,7 +2180,7 @@
       "headline": true,
       "describes": "Oxide, not metal: USGS publishes no dysprosium metal price.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2295,7 +2254,7 @@
       "direction": "up-tightens",
       "describes": "Oxide, not metal; terbium is the other heavy rare earth in high-temperature magnets.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2369,7 +2328,7 @@
       "direction": "up-loosens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2438,7 +2397,7 @@
       "kind": "trade",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2497,7 +2456,7 @@
       "kind": "price",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2561,7 +2520,7 @@
       "direction": "up-tightens",
       "describes": "Ordinary refined tin, not seven-nines EUV droplet grade: there is no public price series for that grade.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2635,7 +2594,7 @@
       "direction": "up-tightens",
       "describes": "Ordinary refined tin, not seven-nines EUV droplet grade: there is no public price series for that grade.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2709,7 +2668,7 @@
       "direction": "up-tightens",
       "describes": "Unfabricated ruthenium; no public price exists for sputtering or ALD grade.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2782,7 +2741,7 @@
       "kind": "trade",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2842,7 +2801,7 @@
       "direction": "up-loosens",
       "describes": "All ground high-purity quartz sold or used in the US, a USGS estimate rounded to 100,000 t — not crucible grade only.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -2905,7 +2864,7 @@
       "kind": "price",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2020",
@@ -2969,7 +2928,7 @@
       "direction": "neutral",
       "describes": "All grades of neon, not only excimer-laser grade.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -3033,7 +2992,7 @@
       "direction": "up-tightens",
       "describes": "All grades of neon, not only excimer-laser grade.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -3097,7 +3056,7 @@
       "direction": "up-tightens",
       "describes": "All grades of neon, not only excimer-laser grade.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021",
@@ -3161,7 +3120,7 @@
       "direction": "up-tightens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-06-30",
@@ -3254,7 +3213,7 @@
       "kind": "price",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-06-30",
@@ -3357,7 +3316,7 @@
       "kind": "price",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -3379,7 +3338,7 @@
       "kind": "price",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-03",
@@ -3503,7 +3462,7 @@
       "direction": "up-tightens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2009-04",
@@ -3636,7 +3595,7 @@
       "kind": "price",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-Q1",
@@ -3709,7 +3668,7 @@
       "kind": "output",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-Q1",
@@ -3803,7 +3762,7 @@
       "direction": "up-loosens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-04",
@@ -3882,7 +3841,7 @@
       "direction": "up-loosens",
       "describes": "Germanium, filed under gallium: China controls exports of both under one 2023 announcement (see the policy page), and both are recovered as by-products of other metals.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-04",
@@ -3936,7 +3895,7 @@
       "direction": "up-loosens",
       "describes": "Germanium, filed under gallium: China controls exports of both under one 2023 announcement (see the policy page), and both are recovered as by-products of other metals.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-09",
@@ -3979,7 +3938,7 @@
       "kind": "trade",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022",
@@ -4032,7 +3991,7 @@
       "kind": "trade",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2023",
@@ -4076,7 +4035,7 @@
       "direction": "up-loosens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-03",
@@ -4135,7 +4094,7 @@
       "kind": "trade",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-06",
@@ -4167,7 +4126,7 @@
       "direction": "up-loosens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -4182,8 +4141,8 @@
         {
           "date": "2024",
           "value": 44,
-          "source": "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/q-results/2024/q4/2025_01_29-presentation-press-conference-q4fy2024_final.pdf",
-          "publisher": "ASML Q4 2024 press conference presentation",
+          "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796625000003/a2025_01x29presentationi.htm",
+          "publisher": "ASML Q4 2024 results presentation (as furnished to the SEC, Form 6-K)",
           "published": "2025-01-29",
           "quote": "EUV system sales reduced 9% to €8.3 billion, recognized revenue on 44 EUV systems (NXE & EXE)",
           "primary": true
@@ -4191,8 +4150,8 @@
         {
           "date": "2023",
           "value": 53,
-          "source": "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/q-results/2023/q4/presentation-q4fy2023-press-conference-153ucf.pdf",
-          "publisher": "ASML Q4 2023 press conference presentation",
+          "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796624000003/presentationinvestorrela.htm",
+          "publisher": "ASML Q4 2023 results presentation (as furnished to the SEC, Form 6-K)",
           "published": "2024-01-24",
           "quote": "EUV system sales grew 30% to €9.1 billion, recognized revenue on 53 systems and shipped 42 systems",
           "primary": true
@@ -4200,8 +4159,8 @@
         {
           "date": "2022",
           "value": 40,
-          "source": "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/q-results/2022/q4/presentation-investor-relations-q4-2022-gt4d78.pdf",
-          "publisher": "ASML Q4 2022 investor relations presentation",
+          "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796623000003/presentationinvestorrela.htm",
+          "publisher": "ASML Q4 2022 results presentation (as furnished to the SEC, Form 6-K)",
           "published": "2023-01-25",
           "quote": "EUV system sales grew 12% to €7.0 billion, recognized 40 systems and shipped 54",
           "primary": true
@@ -4235,7 +4194,7 @@
       "kind": "output",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -4249,8 +4208,8 @@
         {
           "date": "2024",
           "value": 8.3,
-          "source": "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/q-results/2024/q4/2025_01_29-presentation-press-conference-q4fy2024_final.pdf",
-          "publisher": "ASML Q4 2024 press conference presentation",
+          "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796625000003/a2025_01x29presentationi.htm",
+          "publisher": "ASML Q4 2024 results presentation (as furnished to the SEC, Form 6-K)",
           "published": "2025-01-29",
           "quote": "EUV system sales reduced 9% to €8.3 billion, recognized revenue on 44 EUV systems (NXE & EXE)",
           "primary": true
@@ -4258,8 +4217,8 @@
         {
           "date": "2023",
           "value": 9.1,
-          "source": "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/q-results/2023/q4/presentation-q4fy2023-press-conference-153ucf.pdf",
-          "publisher": "ASML Q4 2023 press conference presentation",
+          "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796624000003/presentationinvestorrela.htm",
+          "publisher": "ASML Q4 2023 results presentation (as furnished to the SEC, Form 6-K)",
           "published": "2024-01-24",
           "quote": "EUV system sales grew 30% to €9.1 billion, recognized revenue on 53 systems and shipped 42 systems",
           "primary": true
@@ -4267,8 +4226,8 @@
         {
           "date": "2022",
           "value": 7.0,
-          "source": "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/q-results/2022/q4/presentation-investor-relations-q4-2022-gt4d78.pdf",
-          "publisher": "ASML Q4 2022 investor relations presentation",
+          "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796623000003/presentationinvestorrela.htm",
+          "publisher": "ASML Q4 2022 results presentation (as furnished to the SEC, Form 6-K)",
           "published": "2023-01-25",
           "quote": "EUV system sales grew 12% to €7.0 billion, recognized 40 systems and shipped 54",
           "primary": true
@@ -4302,13 +4261,13 @@
       "kind": "output",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2023",
           "value": 42,
-          "source": "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/q-results/2023/q4/presentation-q4fy2023-press-conference-153ucf.pdf",
-          "publisher": "ASML Q4 2023 press conference presentation",
+          "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796624000003/presentationinvestorrela.htm",
+          "publisher": "ASML Q4 2023 results presentation (as furnished to the SEC, Form 6-K)",
           "published": "2024-01-24",
           "quote": "EUV system sales grew 30% to €9.1 billion, recognized revenue on 53 systems and shipped 42 systems",
           "primary": true
@@ -4316,8 +4275,8 @@
         {
           "date": "2022",
           "value": 54,
-          "source": "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/q-results/2022/q4/presentation-investor-relations-q4-2022-gt4d78.pdf",
-          "publisher": "ASML Q4 2022 investor relations presentation",
+          "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796623000003/presentationinvestorrela.htm",
+          "publisher": "ASML Q4 2022 results presentation (as furnished to the SEC, Form 6-K)",
           "published": "2023-01-25",
           "quote": "EUV system sales grew 12% to €7.0 billion, recognized 40 systems and shipped 54",
           "primary": true,
@@ -4352,7 +4311,7 @@
       "kind": "orders",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021-Q4",
@@ -4464,7 +4423,7 @@
       "kind": "orders",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2019",
@@ -4486,7 +4445,7 @@
       "kind": "orders",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-Q4",
@@ -4528,7 +4487,7 @@
       "kind": "backlog",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-12-31",
@@ -4581,7 +4540,7 @@
       "kind": "output",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -4634,7 +4593,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2026",
@@ -4657,7 +4616,7 @@
       "kind": "output",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-Q1",
@@ -4682,12 +4641,12 @@
         {
           "date": "2024-12-31",
           "value": 3,
-          "source": "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/q-results/2024/q4/2025_01_29-presentation-press-conference-q4fy2024_final.pdf",
-          "publisher": "ASML Q4 2024 press conference presentation",
+          "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796625000003/pressreleasequarterlyresul.htm",
+          "publisher": "ASML Q4 2024 financial results (press release as filed with the SEC, Form 6-K)",
           "published": "2025-01-29",
-          "quote": "We shipped three High NA systems, the first",
+          "quote": "We shipped a third High NA EUV system to a customer in the fourth quarter.",
           "primary": true,
-          "note": "Read as cumulative by end-2024; slide continues: two accepted by the customer and in operation"
+          "note": "Cumulative: third system. The sentence before it: revenue was recognized on two High NA EUV systems. Until 2026-12-31 this row quoted the press conference slides on media.asml.com, which no longer answers."
         }
       ]
     },
@@ -4700,7 +4659,7 @@
       "kind": "output",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -4753,7 +4712,7 @@
       "kind": "workforce",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -4775,7 +4734,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -4797,7 +4756,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-04-01",
@@ -4819,7 +4778,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021-Q4",
@@ -5003,7 +4962,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2021-Q4",
@@ -5188,7 +5147,7 @@
       "direction": "neutral",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2023-Q3",
@@ -5309,7 +5268,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2026-Q2",
@@ -5331,7 +5290,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-11-28",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -5372,7 +5331,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-11-28",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -5407,7 +5366,7 @@
       "headline": true,
       "describes": "TSMC does not publish CoWoS capacity; these are press estimates, labelled by when they were made.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024",
@@ -5441,7 +5400,7 @@
       "direction": "up-loosens",
       "describes": "TSMC does not publish CoWoS capacity; these are press estimates, labelled by when they were made.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-12",
@@ -5484,7 +5443,7 @@
       "kind": "other",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2026-06",
@@ -5517,7 +5476,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2027",
@@ -5541,7 +5500,7 @@
       "direction": "neutral",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2026-Q1",
@@ -5574,7 +5533,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2026-Q1",
@@ -5597,7 +5556,7 @@
       "kind": "output",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -5629,7 +5588,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-Q3",
@@ -5661,7 +5620,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-Q2",
@@ -5684,7 +5643,7 @@
       "kind": "lead-time",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-04",
@@ -5706,7 +5665,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-12",
@@ -5729,7 +5688,7 @@
       "kind": "output",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-02",
@@ -5752,7 +5711,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2023",
@@ -5795,7 +5754,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024",
@@ -5828,7 +5787,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-12",
@@ -5871,7 +5830,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-12",
@@ -5916,7 +5875,7 @@
       "headline": true,
       "describes": "Daqo sells mostly solar-grade polysilicon. Its price is a proxy for the polysilicon market, not an electronic-grade (11N) price.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2019-Q4",
@@ -6200,7 +6159,7 @@
       "direction": "up-loosens",
       "describes": "Daqo sells mostly solar-grade polysilicon. Its price is a proxy for the polysilicon market, not an electronic-grade (11N) price.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2019-Q4",
@@ -6483,7 +6442,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -6541,7 +6500,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-05",
@@ -6563,7 +6522,7 @@
       "kind": "workforce",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-12-31",
@@ -6586,7 +6545,7 @@
       "headline": true,
       "describes": "SEMI figures for silicon wafers of every diameter, not only 300 mm prime wafers.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2026-Q2",
@@ -6740,7 +6699,7 @@
       "direction": "up-loosens",
       "describes": "SEMI figures for silicon wafers of every diameter, not only 300 mm prime wafers.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -6784,7 +6743,7 @@
       "direction": "up-loosens",
       "describes": "SEMI figures for silicon wafers of every diameter, not only 300 mm prime wafers.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -6818,7 +6777,7 @@
       "direction": "up-tightens",
       "headline": true,
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-11-28",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2030",
@@ -6841,7 +6800,7 @@
       "kind": "workforce",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-11-28",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2023",
@@ -6874,7 +6833,7 @@
       "kind": "workforce",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-11-28",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2030",
@@ -6897,7 +6856,7 @@
       "kind": "workforce",
       "direction": "up-tightens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-11-28",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2030",
@@ -6920,7 +6879,7 @@
       "direction": "neutral",
       "describes": "Everyone employed in US semiconductor device manufacturing (NAICS 334413), not only process engineers.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-09-24",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2019-07",
@@ -6990,9 +6949,9 @@
           "value": 182.1,
           "source": "https://data.bls.gov/timeseries/CEU3133441301?output_view=data&include_graphs=false&from_year=2019&to_year=2026&annual_data=true",
           "publisher": "US BLS Current Employment Statistics, series CEU3133441301 (NAICS 334413)",
-          "quote": "2026 181.4 180.8 181.0 180.1 179.9 181.7 182.1(P)",
+          "quote": "2026 181.4 180.8 181.0 180.1 179.9 181.7 182.1",
           "primary": true,
-          "note": "Series title: \"All employees, thousands, semiconductor and related device manufacturing, not seasonally adjusted\". Quote is the table row Year Jan..Jul; value = July (7th). All employees, not only engineers. 2026 July preliminary. Accessed 2026-09-24."
+          "note": "Series title: \"All employees, thousands, semiconductor and related device manufacturing, not seasonally adjusted\". Quote is the table row Year Jan..Jul; value = July (7th). All employees, not only engineers. 2026 July was preliminary when first read on 2026-09-24 and is final, unchanged, since the re-read of 2026-12-31."
         }
       ]
     },
@@ -7006,7 +6965,7 @@
       "direction": "neutral",
       "describes": "All TSMC employees, not only process engineers.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-12-31",
@@ -7079,7 +7038,7 @@
       "kind": "workforce",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025-12-31",
@@ -7102,7 +7061,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2023",
@@ -7175,7 +7134,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -7197,7 +7156,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -7228,7 +7187,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -7259,7 +7218,7 @@
       "kind": "other",
       "direction": "neutral",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022",
@@ -7282,7 +7241,7 @@
       "direction": "neutral",
       "describes": "Conductive (N-type) and all-type SiC substrates. No dated figure was found for semi-insulating 200 mm substrates specifically.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -7306,7 +7265,7 @@
       "direction": "neutral",
       "describes": "Conductive (N-type) and all-type SiC substrates. No dated figure was found for semi-insulating 200 mm substrates specifically.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -7340,7 +7299,7 @@
       "direction": "neutral",
       "describes": "Conductive (N-type) and all-type SiC substrates. No dated figure was found for semi-insulating 200 mm substrates specifically.",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2025",
@@ -7363,7 +7322,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2022",
@@ -7431,7 +7390,7 @@
       "kind": "capacity",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-11-28",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2026",
@@ -7454,7 +7413,7 @@
       "kind": "other",
       "direction": "up-loosens",
       "check": "Read from the source by an agent; quote matched mechanically against the fetched page; not yet reviewed by a person",
-      "checkedOn": "2026-12-14",
+      "checkedOn": "2026-12-31",
       "points": [
         {
           "date": "2024-05",
