@@ -12,23 +12,23 @@ importers:
         specifier: ^1.7.21
         version: 1.7.21(@better-auth/core@1.7.21(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.12)(kysely@0.29.7)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.21(drizzle-orm@0.45.4(@electric-sql/pglite@0.5.16)(@types/pg@8.23.1)(kysely@0.29.7)(pg@8.23.1))(next@16.4.6(@babel/core@7.29.7)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(better-call@1.4.5(zod@4.6.7))(nanostores@1.5.5)
       '@bitbaum/accountkit':
-        specifier: ^0.48.0
-        version: 0.48.0(c057c55eeb21cf253c0e692b68d88718)
+        specifier: ^0.50.1
+        version: 0.50.1(c057c55eeb21cf253c0e692b68d88718)
       '@bitbaum/adminkit':
-        specifier: ^0.10.0
-        version: 0.10.0(@bitbaum/chartkit@0.10.2(react@19.3.1))(react@19.3.1)
+        specifier: ^0.12.0
+        version: 0.12.0(@bitbaum/chartkit@0.10.3(react@19.3.1))(react@19.3.1)
       '@bitbaum/ai-kit':
-        specifier: ^1.46.1
-        version: 1.46.1(react@19.3.1)
+        specifier: ^1.50.0
+        version: 1.50.0(react@19.3.1)
       '@bitbaum/bip-kit':
-        specifier: ^0.18.0
-        version: 0.18.0(react@19.3.1)
+        specifier: ^0.20.0
+        version: 0.20.0(react@19.3.1)
       '@bitbaum/chartkit':
-        specifier: ^0.10.2
-        version: 0.10.2(react@19.3.1)
+        specifier: ^0.10.3
+        version: 0.10.3(react@19.3.1)
       '@bitbaum/chatkit':
-        specifier: ^0.71.0
-        version: 0.71.0(react@19.3.1)
+        specifier: ^0.71.2
+        version: 0.71.2(react@19.3.1)
       '@bitbaum/datakit':
         specifier: ^0.1.0
         version: 0.1.0
@@ -42,8 +42,8 @@ importers:
         specifier: ^0.4.1
         version: 0.4.1
       '@bitbaum/sciencekit':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.3.0
+        version: 0.3.0(react@19.3.1)
       '@bitbaum/searchkit':
         specifier: ^0.2.5
         version: 0.2.5(react@19.3.1)
@@ -84,8 +84,8 @@ importers:
         specifier: ^4.0.1
         version: 4.0.1
       sitekit:
-        specifier: npm:@bitbaum/sitekit@^0.16.1
-        version: '@bitbaum/sitekit@0.16.1(react@19.3.1)'
+        specifier: npm:@bitbaum/sitekit@^0.21.0
+        version: '@bitbaum/sitekit@0.21.0(react@19.3.1)'
       topojson-client:
         specifier: ^3.1.0
         version: 3.1.0
@@ -310,8 +310,8 @@ packages:
   '@better-fetch/fetch@1.3.3':
     resolution: {integrity: sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg==}
 
-  '@bitbaum/accountkit@0.48.0':
-    resolution: {integrity: sha512-XwPGSr2UBjXt2oYny5B7iBmUj3v9tQ4OC8vkTxHxNAbZ7lNvOqLAMjA+GlkabNOVkJ9WKv/R308KtyiQ4xOOow==}
+  '@bitbaum/accountkit@0.50.1':
+    resolution: {integrity: sha512-9uvDTs4ghC1/MWXfsWUt72A77RGtgzUbXmiAGeCFQClI+gemwAwJefLmhYdOrANUIVFIGLBV7aXOQUCOPhLasw==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -333,8 +333,8 @@ packages:
       next:
         optional: true
 
-  '@bitbaum/adminkit@0.10.0':
-    resolution: {integrity: sha512-JBossSdMsYSOfCRbBBvhn0YUv5v189uS9V93asYF6r6zLEPemt8kii4ltoZyG8UQbZxbmbJKFJqLoyCGo3XQqA==}
+  '@bitbaum/adminkit@0.12.0':
+    resolution: {integrity: sha512-+OZbIomONOi8qufkPg8/Xg44apoOWUPr6+Go2RlYKW6sM7oHyHNI0bIiDRK/MVeO2Kmr/NB7MgdKZHtxsszaIA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@bitbaum/chartkit': '>=0.10.0'
@@ -343,8 +343,8 @@ packages:
       '@bitbaum/chartkit':
         optional: true
 
-  '@bitbaum/ai-kit@1.46.1':
-    resolution: {integrity: sha512-MADpq4sasV8xNwTaQFwCjv1znC/4yfyq6bQhhMfhQwcjF+FAPfYalMqmSlk2LkFNk60MvhITusPethdSXMWxKg==}
+  '@bitbaum/ai-kit@1.50.0':
+    resolution: {integrity: sha512-ivBDhKei8Gly2CTTTIsxN1+nZzTd96LyJ/S6qhoRCL0VJP61AmaVpZt+VfJSlck58uB8SDMkiya9/zajmVkaMA==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -353,8 +353,8 @@ packages:
       react:
         optional: true
 
-  '@bitbaum/bip-kit@0.18.0':
-    resolution: {integrity: sha512-C6f53Gloxnpy3dbc+EEOOmvTsAfXEmWoAQAo2f8Rx5ii2iJsMJ+B1NYiI1TB2DdGXSeDbfNLzGUdtzXqwI3eJQ==}
+  '@bitbaum/bip-kit@0.20.0':
+    resolution: {integrity: sha512-0ccdxYSPP3LGR9kTxzdrhs1uQnjmhoKsjFivhCLyezA3saO53EDBnxb6U/dkGRfiGGMjg62C8xsUjqRxZHxAdg==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -370,14 +370,14 @@ packages:
       shiki:
         optional: true
 
-  '@bitbaum/chartkit@0.10.2':
-    resolution: {integrity: sha512-7ud9pe9ACtnHrOzTuSjvdpwDSIt/zfiP4PAN9I/7D2BSC2xY7o3MZdluMKoYYHVz6XnBBrnp5HgJ9KEnfAazow==}
+  '@bitbaum/chartkit@0.10.3':
+    resolution: {integrity: sha512-drtUNCJMOg0oE1jVetjsrrz2a/78tvOUt0GLxsKXcSF3KEUXq0pyp+GqAGAWwr3B/8btkx3j4vsKe3po9IIteQ==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
 
-  '@bitbaum/chatkit@0.71.0':
-    resolution: {integrity: sha512-H0JrS/KdhQyJKBW2ZbA3A7Rzd7V9Euymbj3QzPQUO8YOicCnrFm9sqM/PU6igd8I6keLTNPS3yTtFOPQfWv6Dw==}
+  '@bitbaum/chatkit@0.71.2':
+    resolution: {integrity: sha512-xCZFRaQQAfhSfepMG9AB+w2XQ3x4ZTYJJfrN34WZkTEmm7AMm9v/9Tiuvr84zFxSynPJongnzZ5WD4tZBruXcQ==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -417,9 +417,14 @@ packages:
       nodemailer:
         optional: true
 
-  '@bitbaum/sciencekit@0.1.0':
-    resolution: {integrity: sha512-sq7Y7i7cVhVQQ7SqqEGXgWYBXZ0FaxTEbMcIdNvAXz55ILoXm6gduF020F4zgneV2cZ4+gAm+/JIzE4A3JV0eA==}
+  '@bitbaum/sciencekit@0.3.0':
+    resolution: {integrity: sha512-zyQAXeWz0NTD+/ErtEDra8fb+JMvviXVQlJTykIi/a8KF4GIoSvQTdpMVYSdPhRctWJnhVjVKPdhmsB5Lvap4g==}
     engines: {node: '>=20'}
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@bitbaum/searchkit@0.2.5':
     resolution: {integrity: sha512-cQtGbXD8eS2naDYT3NsxAzCFLPPjkNiUsZ/vphZ4+OikNuIVurA4RyuYskHN6OanI+zXTIWu7RUGKdS8mC4Vhw==}
@@ -429,8 +434,8 @@ packages:
       react:
         optional: true
 
-  '@bitbaum/sitekit@0.16.1':
-    resolution: {integrity: sha512-uiFr7XBvfG27iWiPIkahBgrMbqi4+zfxkbH06sY82NdSqw/yCmkmYwFDuIAw0PSDWqwJLqTjoRfuKh1AINEvaw==}
+  '@bitbaum/sitekit@0.21.0':
+    resolution: {integrity: sha512-gPVzw9Aurhpgw36SnIiPsTs5eOPpyFUJ4bcLuKuA+9EXXbuEvKm6xtKzFMPR+sMy/2BLIIRuqNYyKoC9U2FhQA==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -3513,7 +3518,7 @@ snapshots:
 
   '@better-fetch/fetch@1.3.3': {}
 
-  '@bitbaum/accountkit@0.48.0(c057c55eeb21cf253c0e692b68d88718)':
+  '@bitbaum/accountkit@0.50.1(c057c55eeb21cf253c0e692b68d88718)':
     dependencies:
       '@noble/curves': 2.4.0
       '@scure/base': 2.4.0
@@ -3528,13 +3533,13 @@ snapshots:
       drizzle-orm: 0.45.4(@electric-sql/pglite@0.5.16)(@types/pg@8.23.1)(kysely@0.29.7)(pg@8.23.1)
       next: 16.4.6(@babel/core@7.29.7)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@bitbaum/adminkit@0.10.0(@bitbaum/chartkit@0.10.2(react@19.3.1))(react@19.3.1)':
+  '@bitbaum/adminkit@0.12.0(@bitbaum/chartkit@0.10.3(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
     optionalDependencies:
-      '@bitbaum/chartkit': 0.10.2(react@19.3.1)
+      '@bitbaum/chartkit': 0.10.3(react@19.3.1)
 
-  '@bitbaum/ai-kit@1.46.1(react@19.3.1)':
+  '@bitbaum/ai-kit@1.50.0(react@19.3.1)':
     dependencies:
       '@mozilla/readability': 0.6.0
       ai-forms: 0.1.3(react@19.3.1)
@@ -3544,15 +3549,15 @@ snapshots:
     transitivePeerDependencies:
       - canvas
 
-  '@bitbaum/bip-kit@0.18.0(react@19.3.1)':
+  '@bitbaum/bip-kit@0.20.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
-  '@bitbaum/chartkit@0.10.2(react@19.3.1)':
+  '@bitbaum/chartkit@0.10.3(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
-  '@bitbaum/chatkit@0.71.0(react@19.3.1)':
+  '@bitbaum/chatkit@0.71.2(react@19.3.1)':
     dependencies:
       '@bitbaum/threadkit': 0.1.3
       pdfjs-dist: 6.4.299
@@ -3571,13 +3576,17 @@ snapshots:
 
   '@bitbaum/mail-kit@0.4.1': {}
 
-  '@bitbaum/sciencekit@0.1.0': {}
+  '@bitbaum/sciencekit@0.3.0(react@19.3.1)':
+    dependencies:
+      '@bitbaum/searchkit': 0.2.5(react@19.3.1)
+    optionalDependencies:
+      react: 19.3.1
 
   '@bitbaum/searchkit@0.2.5(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 
-  '@bitbaum/sitekit@0.16.1(react@19.3.1)':
+  '@bitbaum/sitekit@0.21.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
       zod: 4.6.7
